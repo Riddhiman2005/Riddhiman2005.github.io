@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riddhiman Bhattacharya - Misc.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F9FAFB; color: #1F2937; }
+        .font-jetbrains-mono { font-family: 'JetBrains Mono', monospace; }
+        .sticky-header { position: sticky; top: 0; z-index: 50; background-color: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #E5E7EB; }
+        .nav-link { @apply px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors; }
+        .nav-link-active { @apply bg-[#00AFFF] text-white hover:bg-[#0095DD] hover:text-white; }
+        .section-title-main { @apply text-3xl font-bold mb-12 text-center relative text-gray-900; }
+        .section-title-main::after { content: ''; @apply block w-20 h-1 bg-[#00AFFF] mx-auto mt-3 rounded; }
+    </style>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { 'theme-primary-bg': '#F9FAFB', 'theme-card-bg': '#FFFFFF', 'theme-text-primary': '#1F2937', 'theme-text-secondary': '#4B5563', 'theme-accent': '#00AFFF', 'theme-accent-hover': '#0095DD', 'theme-secondary-accent': '#F5A623', 'theme-border': '#E5E7EB' }, fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'], } } } }
+    </script>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="sticky-header">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-gray-900">Riddhiman Bhattacharya</a>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="research.html" class="nav-link">Research</a>
+                        <a href="projects.html" class="nav-link">Projects</a>
+                        <a href="publications.html" class="nav-link">Publications</a>
+                        <a href="experiences.html" class="nav-link">Experiences</a>
+                        <a href="misc.html" class="nav-link nav-link-active">Misc.</a>
+                    </div>
+                </div>
+                <div class="sm:hidden"> 
+                    <button type="button" class="text-gray-500 hover:text-gray-700 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false" id="mobile-menu-button">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div class="sm:hidden hidden bg-white border-b border-gray-200" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block nav-link">Home</a>
+                <a href="research.html" class="block nav-link">Research</a>
+                <a href="projects.html" class="block nav-link">Projects</a>
+                <a href="publications.html" class="block nav-link">Publications</a>
+                <a href="experiences.html" class="block nav-link">Experiences</a>
+                <a href="misc.html" class="block nav-link nav-link-active">Misc.</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div id="misc-content" class="max-w-3xl mx-auto text-left">
+            <h1 class="section-title-main">Misc.</h1>
+            <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                A collection of the things I read, think about and enjoy beyond my research.
+            </p>
+            <nav class="flex flex-wrap gap-1 mb-12" aria-label="On this page">
+                <a href="#interests" class="px-3 py-1 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900">Interests</a> <a href="#books" class="px-3 py-1 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900">Books</a> <a href="#cryptography" class="px-3 py-1 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900">Cryptography</a> <a href="#quotes" class="px-3 py-1 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900">Quotes</a> <a href="#more" class="px-3 py-1 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900">CV &amp; Contact</a>
+            </nav>
+
+            <section id="interests" class="scroll-mt-24 mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 pb-2 border-b-2 border-[#00AFFF]/30">Interests</h2>
+                <p class="text-gray-700 leading-relaxed mb-5">Outside my main research, these are the things I keep coming back to.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-full bg-[#00AFFF]/10 text-[#0077B3] text-sm font-medium">Cryptography</span>
+                    <span class="px-3 py-1 rounded-full bg-[#00AFFF]/10 text-[#0077B3] text-sm font-medium">Interest 2</span>
+                    <span class="px-3 py-1 rounded-full bg-[#00AFFF]/10 text-[#0077B3] text-sm font-medium">Interest 3</span>
+                    <span class="px-3 py-1 rounded-full bg-[#00AFFF]/10 text-[#0077B3] text-sm font-medium">Interest 4</span>
+                </div>
+            </section>
+
+            <section id="books" class="scroll-mt-24 mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 pb-2 border-b-2 border-[#00AFFF]/30">Books</h2>
+                <p class="text-gray-700 leading-relaxed mb-5">Books that shaped how I think, grouped by theme. I will keep adding to this list.</p>
+                <h3 class="text-lg font-semibold text-gray-900 mt-2 mb-2">Mathematics &amp; Mathematical Biology</h3>
+                <ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed">
+                    <li><span class="italic font-medium text-gray-900">Book Title</span> by Author Name &mdash; <span class="text-gray-600">one line on why you liked it</span></li>
+                    <li><span class="italic font-medium text-gray-900">Book Title</span> by Author Name &mdash; <span class="text-gray-600">one line on why you liked it</span></li>
+                </ul>
+                <h3 class="text-lg font-semibold text-gray-900 mt-6 mb-2">Popular Science</h3>
+                <ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed">
+                    <li><span class="italic font-medium text-gray-900">Book Title</span> by Author Name &mdash; <span class="text-gray-600">one line on why you liked it</span></li>
+                    <li><span class="italic font-medium text-gray-900">Book Title</span> by Author Name &mdash; <span class="text-gray-600">one line on why you liked it</span></li>
+                </ul>
+                <h3 class="text-lg font-semibold text-gray-900 mt-6 mb-2">Biographies of Scientists &amp; Mathematicians</h3>
+                <ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed">
+                    <li><span class="italic font-medium text-gray-900">Book Title</span> by Author Name &mdash; <span class="text-gray-600">one line on why you liked it</span></li>
+                    <li><span class="italic font-medium text-gray-900">Book Title</span> by Author Name &mdash; <span class="text-gray-600">one line on why you liked it</span></li>
+                </ul>
+                <h3 class="text-lg font-semibold text-gray-900 mt-6 mb-2">Beyond Science</h3>
+                <ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed">
+                    <li><span class="italic font-medium text-gray-900">Book Title</span> by Author Name &mdash; <span class="text-gray-600">one line on why you liked it</span></li>
+                </ul>
+            </section>
+
+            <section id="cryptography" class="scroll-mt-24 mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 pb-2 border-b-2 border-[#00AFFF]/30">Cryptography</h2>
+                <p class="text-gray-700 leading-relaxed mb-5">I am drawn to cryptography because it sits where number theory, algebra and computation meet. Below are the books, papers and tools I find most useful for learning it.</p>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">Books &amp; notes</h3>
+                <ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed">
+                    <li><span class="italic font-medium text-gray-900">Book Title</span> by Author Name &mdash; <span class="text-gray-600">one line on why you liked it</span></li>
+                    <li><span class="italic font-medium text-gray-900">Book Title</span> by Author Name &mdash; <span class="text-gray-600">one line on why you liked it</span></li>
+                </ul>
+                <h3 class="text-lg font-semibold text-gray-900 mt-6 mb-2">Links &amp; tools</h3>
+                <ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed">
+                    <li><a href="#" class="text-[#00AFFF] hover:underline" target="_blank" rel="noopener">Resource title</a> &mdash; <span class="text-gray-600">what it covers</span></li>
+                    <li><a href="#" class="text-[#00AFFF] hover:underline" target="_blank" rel="noopener">Resource title</a> &mdash; <span class="text-gray-600">what it covers</span></li>
+                </ul>
+            </section>
+
+            <section id="quotes" class="scroll-mt-24 mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 pb-2 border-b-2 border-[#00AFFF]/30">Quotes</h2>
+                <p class="text-gray-700 leading-relaxed mb-5">Lines I like to come back to.</p>
+                <div class="grid gap-4">
+                <blockquote class="bg-white border border-gray-200 border-l-4 border-l-[#00AFFF] rounded-lg p-5 shadow-sm">
+                    <p class="text-gray-800 italic leading-relaxed">&ldquo;Replace with a quote you like.&rdquo;</p>
+                    <footer class="mt-2 text-sm text-gray-500">&mdash; Author</footer>
+                </blockquote>
+                <blockquote class="bg-white border border-gray-200 border-l-4 border-l-[#00AFFF] rounded-lg p-5 shadow-sm">
+                    <p class="text-gray-800 italic leading-relaxed">&ldquo;Replace with another quote.&rdquo;</p>
+                    <footer class="mt-2 text-sm text-gray-500">&mdash; Author</footer>
+                </blockquote>
+                <blockquote class="bg-white border border-gray-200 border-l-4 border-l-[#00AFFF] rounded-lg p-5 shadow-sm">
+                    <p class="text-gray-800 italic leading-relaxed">&ldquo;Replace with another quote.&rdquo;</p>
+                    <footer class="mt-2 text-sm text-gray-500">&mdash; Author</footer>
+                </blockquote>
+                </div>
+            </section>
+
+            <section id="more" class="scroll-mt-24 mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 pb-2 border-b-2 border-[#00AFFF]/30">CV &amp; Contact</h2>
+
+                <div class="grid gap-6 sm:grid-cols-2">
+                <a href="cv.html" class="block bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="text-lg font-semibold text-gray-900">Curriculum Vitae</h3>
+                    <p class="mt-2 text-gray-600 leading-relaxed">My academic background, research experience, skills and achievements.</p>
+                    <span class="inline-block mt-3 text-sm font-medium text-[#00AFFF]">View CV &rarr;</span>
+                </a>
+                <a href="contact.html" class="block bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="text-lg font-semibold text-gray-900">Contact</h3>
+                    <p class="mt-2 text-gray-600 leading-relaxed">Questions, collaborations or just want to say hello? Here is how to reach me.</p>
+                    <span class="inline-block mt-3 text-sm font-medium text-[#00AFFF]">Get in touch &rarr;</span>
+                </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="border-t border-gray-200 py-10 text-center mt-20">
+        <p class="text-sm text-gray-500"> 
+            &copy; <span id="currentYear"></span> Riddhiman Bhattacharya. All rights reserved.
+        </p>
+        <p class="text-xs text-gray-400 mt-2">
+            Built with <a href="https://tailwindcss.com/" class="hover:text-[#00AFFF]">Tailwind CSS</a>.
+            Last updated: June, 2025.
+        </p>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        const menuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuButton.addEventListener('click', () => {
+            const expanded = menuButton.getAttribute('aria-expanded') === 'true' || false;
+            menuButton.setAttribute('aria-expanded', !expanded);
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
