@@ -1,0 +1,23 @@
+/* Shared site background: soft aurora glow + faint dot grid */
+html { background-color: #F6F9FE; }
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(60rem 40rem at 8% -8%,  rgba(0, 175, 255, 0.18), transparent 62%),
+        radial-gradient(50rem 36rem at 96% 8%,  rgba(245, 166, 35, 0.13), transparent 62%),
+        radial-gradient(56rem 42rem at 50% 112%, rgba(124, 92, 255, 0.11), transparent 62%),
+        radial-gradient(rgba(31, 41, 55, 0.07) 1px, transparent 1.2px),
+        linear-gradient(180deg, #FAFCFF 0%, #F3F7FD 100%);
+    background-size: auto, auto, auto, 24px 24px, auto;
+}
+
+/* The home hero had its own faint pattern; the shared background replaces it */
+.hero-bg-pattern { background-image: none !important; }
+
+/* Let the glow show through the page footer border */
+footer { background: transparent; }
