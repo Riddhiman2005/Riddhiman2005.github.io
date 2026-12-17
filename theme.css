@@ -1,5 +1,7 @@
 /* Shared site background: soft aurora glow + faint dot grid */
 html { background-color: #F6F9FE; }
+/* Body must be transparent so the glow layer behind it is visible */
+body { background-color: transparent !important; }
 
 body::before {
     content: "";
