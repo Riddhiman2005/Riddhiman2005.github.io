@@ -1,0 +1,140 @@
+/* Shared site background: soft aurora glow + faint dot grid */
+html { background-color: #F6F9FE; }
+/* Body must be transparent so the glow layer behind it is visible */
+body { background-color: transparent !important; }
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(60rem 40rem at 8% -8%,  rgba(0, 175, 255, 0.18), transparent 62%),
+        radial-gradient(50rem 36rem at 96% 8%,  rgba(245, 166, 35, 0.13), transparent 62%),
+        radial-gradient(56rem 42rem at 50% 112%, rgba(124, 92, 255, 0.11), transparent 62%),
+        radial-gradient(rgba(31, 41, 55, 0.07) 1px, transparent 1.2px),
+        linear-gradient(180deg, #FAFCFF 0%, #F3F7FD 100%);
+    background-size: auto, auto, auto, 24px 24px, auto;
+}
+
+/* The home hero had its own faint pattern; the shared background replaces it */
+.hero-bg-pattern { background-image: none !important; }
+
+/* Let the glow show through the page footer border */
+footer { background: transparent; }
+
+/* Home hero: make the long intro paragraph readable (works with any wording) */
+#home-hero p.text-lg {
+    color: #374151 !important;
+    font-size: 1.0625rem !important;
+    line-height: 1.85 !important;
+    text-align: justify !important;
+    text-justify: inter-word;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+    max-width: none !important;
+    width: 100%;
+    padding: 1.25rem 1.5rem;
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(0, 175, 255, 0.18);
+    border-left: 4px solid #00AFFF;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.18);
+}
+
+/* Let the hero use the full page width instead of a narrow column */
+#home-hero .max-w-3xl { max-width: 68rem !important; }
+#home-hero .max-w-2xl { max-width: 68rem !important; }
+
+
+/* =====================================================================
+   DYNAMIC PRESENTATION LAYER
+   Motion is disabled automatically for visitors who prefer reduced motion
+   ===================================================================== */
+html { scroll-behavior: smooth; }
+
+@keyframes rise      { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes reveal    { from { opacity: 0; transform: translateY(36px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes drift     { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(2.5%, -2%, 0) scale(1.06); } 100% { transform: translate3d(-2%, 2.5%, 0) scale(1.03); } }
+@keyframes float     { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes ringpulse { 0%,100% { box-shadow: 0 10px 25px -8px rgba(0,175,255,.45), 0 0 0 0 rgba(0,175,255,.35); }
+                       50%     { box-shadow: 0 14px 30px -8px rgba(0,175,255,.55), 0 0 0 14px rgba(0,175,255,0); } }
+@keyframes shimmer   { to { background-position: 200% center; } }
+@keyframes progress  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* 1. Slowly drifting background glow */
+body::before { inset: -10%; animation: drift 28s ease-in-out infinite alternate; will-change: transform; }
+
+/* 2. Entrance: page content rises in, one piece after another */
+main section > *,
+main > div > *,
+#home-hero .flex-col > * { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+main section > *:nth-child(1), main > div > *:nth-child(1), #home-hero .flex-col > *:nth-child(1) { animation-delay: .05s; }
+main section > *:nth-child(2), main > div > *:nth-child(2), #home-hero .flex-col > *:nth-child(2) { animation-delay: .15s; }
+main section > *:nth-child(3), main > div > *:nth-child(3), #home-hero .flex-col > *:nth-child(3) { animation-delay: .25s; }
+main section > *:nth-child(4), main > div > *:nth-child(4), #home-hero .flex-col > *:nth-child(4) { animation-delay: .35s; }
+main section > *:nth-child(5), main > div > *:nth-child(5), #home-hero .flex-col > *:nth-child(5) { animation-delay: .45s; }
+main section > *:nth-child(n+6), main > div > *:nth-child(n+6), #home-hero .flex-col > *:nth-child(n+6) { animation-delay: .55s; }
+
+/* 3. Cards and quotes fade up as they scroll into view (Chrome, Edge, Safari) */
+@supports (animation-timeline: view()) {
+    main article, main blockquote, main .grid > * {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 55%;
+    }
+}
+
+/* 4. Hover: cards lift and glow */
+main article, main blockquote, main a.block.bg-white {
+    transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease, border-color .3s ease;
+}
+main article:hover, main blockquote:hover, main a.block.bg-white:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0,175,255,.45);
+    box-shadow: 0 18px 36px -14px rgba(0,175,255,.35), 0 6px 14px -8px rgba(15,23,42,.15);
+}
+
+/* 5. Navigation: sliding underline and soft lift */
+.nav-link { position: relative; transition: color .2s ease, background-color .2s ease, transform .2s ease; }
+.nav-link:not(.nav-link-active)::after {
+    content: ""; position: absolute; left: 14%; right: 14%; bottom: 4px; height: 2px; border-radius: 2px;
+    background: #00AFFF; transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
+}
+.nav-link:not(.nav-link-active):hover::after { transform: scaleX(1); }
+.nav-link:hover { transform: translateY(-1px); }
+
+/* 6. Home hero: floating photo with pulsing ring, shimmering name */
+#home-hero img.rounded-full { animation: float 6s ease-in-out infinite, ringpulse 3.5s ease-in-out infinite; }
+#home-hero h1 > span {
+    background: linear-gradient(90deg, #00AFFF, #7C5CFF, #F5A623, #00AFFF);
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    animation: shimmer 7s linear infinite;
+}
+
+/* 7. Buttons */
+.btn, .btn-outline { transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease; }
+.btn:hover, .btn-outline:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -10px rgba(0,175,255,.55); }
+.icon-link, #home-hero a[aria-label], footer a { transition: transform .2s ease, color .2s ease; }
+.icon-link:hover { transform: translateY(-2px); }
+
+/* 8. Reading-progress bar along the top edge (where supported) */
+@supports (animation-timeline: scroll()) {
+    body::after {
+        content: ""; position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 100;
+        background: linear-gradient(90deg, #00AFFF, #7C5CFF, #F5A623);
+        transform-origin: left; transform: scaleX(0);
+        animation: progress linear both; animation-timeline: scroll(root);
+    }
+}
+
+/* Respect visitors who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    main section > *, main > div > *, main .grid > *, main article, main blockquote { opacity: 1 !important; transform: none !important; }
+}
