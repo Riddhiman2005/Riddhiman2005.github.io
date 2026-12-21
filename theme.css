@@ -45,9 +45,6 @@ footer { background: transparent; }
     box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.18);
 }
 
-/* Let the hero use the full page width instead of a narrow column */
-#home-hero .max-w-3xl { max-width: 68rem !important; }
-#home-hero .max-w-2xl { max-width: 68rem !important; }
 
 
 /* =====================================================================
@@ -137,4 +134,38 @@ main article:hover, main blockquote:hover, main a.block.bg-white:hover {
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     main section > *, main > div > *, main .grid > *, main article, main blockquote { opacity: 1 !important; transform: none !important; }
+}
+
+
+/* =====================================================================
+   FULL-WIDTH LAYOUT  (use the whole page instead of a narrow column)
+   ===================================================================== */
+.container { width: 100%; max-width: 84rem !important; }          /* header + all pages */
+main .max-w-3xl, #home-hero .max-w-3xl, #home-hero .max-w-2xl { max-width: none !important; }
+
+/* Card grids flow into as many columns as fit */
+main .grid.max-w-3xl, main .grid.gap-6, main .grid.gap-4 {
+    grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)) !important;
+}
+
+/* Misc page: long lists split into two columns on wide screens */
+#misc-content ul { columns: 2 24rem; column-gap: 3rem; }
+#misc-content li { break-inside: avoid; margin-bottom: .5rem; }
+
+/* Home hero: photo on the left, all text on the right (large screens) */
+@media (min-width: 1024px) {
+    #home-hero .flex-col {
+        display: grid !important;
+        grid-template-columns: 15rem minmax(0, 1fr);
+        column-gap: 3.5rem; row-gap: 0;
+        align-items: start !important; justify-items: stretch;
+    }
+    #home-hero .flex-col > * { grid-column: 2; }
+    #home-hero img.rounded-full {
+        grid-column: 1; grid-row: 1 / span 20; align-self: start;
+        width: 15rem !important; height: 15rem !important; margin: .5rem 0 0 !important; object-fit: cover;
+    }
+    #home-hero p.text-lg { width: auto; }
+    #home-hero .flex-col > div { justify-content: flex-start; }
+    #home-hero h1 { text-align: left; }
 }
