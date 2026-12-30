@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riddhiman Bhattacharya - Scalar Fields in de Sitter Space-time</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F9FAFB; color: #1F2937; }
+        .font-jetbrains-mono { font-family: 'JetBrains Mono', monospace; }
+        .sticky-header { position: sticky; top: 0; z-index: 50; background-color: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #E5E7EB; }
+        .nav-link { @apply px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors; }
+        .nav-link-active { @apply bg-[#00AFFF] text-white hover:bg-[#0095DD] hover:text-white; }
+        .section-title-main { @apply text-3xl font-bold mb-12 text-center relative text-gray-900; }
+        .section-title-main::after { content: ''; @apply block w-20 h-1 bg-[#00AFFF] mx-auto mt-3 rounded; }
+    </style>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { 'theme-primary-bg': '#F9FAFB', 'theme-card-bg': '#FFFFFF', 'theme-text-primary': '#1F2937', 'theme-text-secondary': '#4B5563', 'theme-accent': '#00AFFF', 'theme-accent-hover': '#0095DD', 'theme-secondary-accent': '#F5A623', 'theme-border': '#E5E7EB' }, fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'], } } } }
+    </script>
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body class="antialiased">
+
+    <header id="header" class="sticky-header">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-gray-900">Riddhiman Bhattacharya</a>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="research.html" class="nav-link">Research</a>
+                        <a href="projects.html" class="nav-link nav-link-active">Projects</a>
+                        <a href="publications.html" class="nav-link">Publications</a>
+                        <a href="experiences.html" class="nav-link">Experiences</a>
+                        <a href="misc.html" class="nav-link">Misc.</a>
+                    </div>
+                </div>
+                <div class="sm:hidden"> 
+                    <button type="button" class="text-gray-500 hover:text-gray-700 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false" id="mobile-menu-button">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div class="sm:hidden hidden bg-white border-b border-gray-200" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block nav-link">Home</a>
+                <a href="research.html" class="block nav-link">Research</a>
+                <a href="projects.html" class="block nav-link nav-link-active">Projects</a>
+                <a href="publications.html" class="block nav-link">Publications</a>
+                <a href="experiences.html" class="block nav-link">Experiences</a>
+                <a href="misc.html" class="block nav-link">Misc.</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+<style>
+.pj-crumb{font-size:.85rem;color:#6B7280;margin-bottom:1.25rem}
+.pj-crumb a{color:#0077B3}.pj-crumb a:hover{text-decoration:underline}
+.pj-hero{position:relative;overflow:hidden;border-radius:24px;padding:2.5rem 2.25rem;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(240,248,255,.75));border:1px solid rgba(0,175,255,.25);box-shadow:0 24px 50px -28px rgba(0,119,179,.45)}
+.pj-hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.pj-hero>*:not(canvas){position:relative}
+.pj-kicker{display:inline-block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#0077B3;background:rgba(0,175,255,.12);padding:.3rem .75rem;border-radius:999px}
+.pj-title{font-size:clamp(1.75rem,3.4vw,2.9rem);line-height:1.15;font-weight:800;color:#0F172A;margin:1rem 0 1.1rem;max-width:62rem}
+.pj-chip{display:inline-block;font-size:.8rem;font-weight:500;padding:.3rem .8rem;border-radius:999px;background:#fff;border:1px solid rgba(0,175,255,.35);color:#0077B3;margin:0 .4rem .4rem 0}
+.pj-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;margin-top:1.6rem}
+.pj-meta div{background:rgba(255,255,255,.8);border:1px solid #E5E7EB;border-radius:14px;padding:.85rem 1rem}
+.pj-meta dt{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:#6B7280}
+.pj-meta dd{margin:.2rem 0 0;font-weight:600;color:#111827;font-size:.95rem}
+.pj-btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.pj-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.2rem;border-radius:10px;font-weight:600;font-size:.9rem;border:2px solid #00AFFF;color:#0077B3;background:#fff;transition:transform .25s,box-shadow .25s}
+.pj-btn.primary{background:#00AFFF;color:#fff}
+.pj-btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px -10px rgba(0,175,255,.55)}
+.pj-btn[aria-disabled=true]{border-color:#CBD5E1;color:#94A3B8;background:#F8FAFC;cursor:not-allowed;box-shadow:none;transform:none}
+.pj-layout{display:grid;gap:3rem;margin-top:3rem}
+@media(min-width:1024px){.pj-layout{grid-template-columns:15rem minmax(0,1fr)}}
+.pj-toc{display:none}
+@media(min-width:1024px){.pj-toc{display:block;position:sticky;top:6rem;align-self:start}}
+.pj-toc p{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:#6B7280;margin:0 0 .75rem}
+.pj-toc a{display:block;padding:.45rem .9rem;border-left:3px solid #E5E7EB;font-size:.9rem;color:#4B5563;transition:all .2s}
+.pj-toc a:hover{color:#0077B3;border-color:#7DD3FC}
+.pj-toc a.on{color:#0077B3;font-weight:600;border-color:#00AFFF;background:linear-gradient(90deg,rgba(0,175,255,.1),transparent)}
+.pj-sec{margin-bottom:4rem;scroll-margin-top:6rem}
+.pj-sec h2{font-size:1.65rem;font-weight:700;color:#0F172A;margin:0 0 1rem;display:flex;align-items:center;gap:.7rem}
+.pj-sec h2::before{content:"";width:.5rem;height:1.8rem;border-radius:4px;background:linear-gradient(#00AFFF,#7C5CFF)}
+.pj-sec p{color:#374151;line-height:1.85;font-size:1.04rem;margin:0 0 1rem}
+.pj-callout{border-left:4px solid #00AFFF;background:rgba(255,255,255,.75);border-radius:0 14px 14px 0;padding:1rem 1.25rem;color:#374151;line-height:1.75}
+.pj-cards{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:1.25rem}
+.pj-card{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:1.25rem 1.3rem;transition:transform .3s,box-shadow .3s,border-color .3s}
+.pj-card:hover{transform:translateY(-5px);border-color:rgba(0,175,255,.45);box-shadow:0 18px 36px -14px rgba(0,175,255,.35)}
+.pj-card h3{font-weight:700;color:#0F172A;margin:.4rem 0 .35rem}
+.pj-card p{font-size:.95rem;line-height:1.7;margin:0;color:#4B5563}
+.pj-ico{width:2.4rem;height:2.4rem;border-radius:12px;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,#00AFFF,#7C5CFF)}
+.pj-steps{position:relative;margin:1.5rem 0 0;padding:0;list-style:none}
+.pj-steps::before{content:"";position:absolute;left:1.2rem;top:.5rem;bottom:.5rem;width:3px;background:linear-gradient(#00AFFF,#7C5CFF,#F5A623);border-radius:3px;transform-origin:top;animation:grow 1.4s ease both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.pj-steps li{position:relative;padding:0 0 1.6rem 4rem}
+.pj-steps li b{position:absolute;left:0;top:0;width:2.5rem;height:2.5rem;border-radius:50%;background:#fff;border:3px solid #00AFFF;display:grid;place-items:center;font-weight:700;color:#0077B3;box-shadow:0 8px 18px -8px rgba(0,175,255,.6)}
+.pj-steps h3{font-weight:700;color:#0F172A;margin:0 0 .25rem}
+.pj-steps p{margin:0;font-size:.98rem;line-height:1.7}
+.pj-demo{background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:1.25rem;box-shadow:0 18px 40px -24px rgba(15,23,42,.35)}
+.pj-demo canvas{width:100%;display:block;border-radius:12px;background:#0B1220}
+.pj-readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.75rem;margin:1rem 0}
+.pj-readout div{background:#F8FAFC;border-radius:12px;padding:.6rem .9rem}
+.pj-readout small{display:block;color:#6B7280;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em}
+.pj-readout strong{font-size:1.25rem;color:#0F172A}
+.pj-demo input[type=range]{width:100%;accent-color:#00AFFF}
+.pj-gal{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr))}
+.pj-fig{margin:0;background:#fff;border:1px solid #E5E7EB;border-radius:18px;overflow:hidden;transition:transform .3s,box-shadow .3s;cursor:zoom-in}
+.pj-fig:hover{transform:translateY(-5px);box-shadow:0 20px 40px -18px rgba(0,175,255,.4)}
+.pj-fig img{width:100%;display:block}
+.pj-fig figcaption{padding:.9rem 1.1rem 1.1rem;font-size:.9rem;line-height:1.6;color:#4B5563;border-top:1px solid #F1F5F9}
+.pj-fig figcaption b{color:#0F172A}
+.pj-refs{counter-reset:r;list-style:none;padding:0;margin:0}
+.pj-refs li{counter-increment:r;position:relative;padding:.7rem 0 .7rem 2.6rem;border-bottom:1px solid #E5E7EB;color:#374151;line-height:1.65;font-size:.95rem}
+.pj-refs li::before{content:"[" counter(r) "]";position:absolute;left:0;color:#0077B3;font-weight:700}
+.pj-refs a{color:#0077B3;text-decoration:underline}
+.pj-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+#lightbox{position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.86);display:none;align-items:center;justify-content:center;padding:2rem;cursor:zoom-out}
+#lightbox.open{display:flex;animation:rise .3s both}
+#lightbox img{max-width:min(1100px,100%);max-height:100%;border-radius:14px;background:#fff}
+
+.pj-formula{display:flex;flex-wrap:wrap;align-items:stretch;gap:.75rem;margin:1.25rem 0}
+.pj-formula .t{flex:1 1 9rem;background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:.8rem 1rem;text-align:center}
+.pj-formula .t small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:#6B7280}
+.pj-formula .t strong{display:block;font-size:1.35rem;color:#0F172A;margin-top:.15rem}
+.pj-formula .op{align-self:center;font-size:1.6rem;font-weight:700;color:#00AFFF}
+.pj-formula .res{background:linear-gradient(135deg,#00AFFF,#7C5CFF);border:none}
+.pj-formula .res small,.pj-formula .res strong{color:#fff}
+.pj-bars{margin-top:1.25rem;background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:1.1rem 1.25rem}
+.pj-bar{margin:.6rem 0}.pj-bar span{display:flex;justify-content:space-between;font-size:.88rem;color:#374151;margin-bottom:.3rem}
+.pj-bar i{display:block;height:.8rem;border-radius:99px;background:#EEF2F7;position:relative;overflow:hidden}
+.pj-bar i::after{content:"";position:absolute;inset:0;width:var(--w,0%);border-radius:99px;background:linear-gradient(90deg,#00AFFF,#7C5CFF);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.pj-bar.go i::after{width:var(--to)}
+.pj-stats{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin:1.25rem 0}
+.pj-stat{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:1.1rem 1.2rem;transition:transform .3s,box-shadow .3s}
+.pj-stat:hover{transform:translateY(-5px);box-shadow:0 18px 36px -14px rgba(0,175,255,.35)}
+.pj-stat strong{display:block;font-size:2.2rem;line-height:1.1;font-weight:800;background:linear-gradient(90deg,#00AFFF,#7C5CFF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pj-stat span{font-size:.88rem;color:#4B5563;line-height:1.5;display:block;margin-top:.3rem}
+.pj-lab{background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:1.4rem;box-shadow:0 18px 40px -24px rgba(15,23,42,.35)}
+.pj-lab label{font-size:.8rem;font-weight:600;color:#374151}
+.pj-lab input[type=text]{width:100%;margin-top:.35rem;padding:.8rem 1rem;border:2px solid #CBD5E1;border-radius:12px;font:600 1.1rem 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;outline:none;transition:border-color .2s,box-shadow .2s}
+.pj-lab input[type=text]:focus{border-color:#00AFFF;box-shadow:0 0 0 4px rgba(0,175,255,.18)}
+.pj-ex{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0}
+.pj-ex button{font:500 .85rem 'JetBrains Mono',ui-monospace,monospace;padding:.35rem .75rem;border-radius:999px;border:1px solid rgba(0,175,255,.4);background:#F0F9FF;color:#0077B3;cursor:pointer;transition:all .2s}
+.pj-ex button:hover{background:#00AFFF;color:#fff;transform:translateY(-2px)}
+.pj-err{color:#DC2626;font-size:.88rem;min-height:1.2rem;margin-top:.4rem}
+.pj-fig.contain img{background:#fff;padding:1rem;max-height:20rem;object-fit:contain}
+
+.pj-sec>p,.pj-sec>ul,.pj-sec>ol.plain{max-width:54rem}
+.pj-sec h3{font-size:1.2rem;font-weight:700;color:#0F172A;margin:2.2rem 0 .6rem}
+.pj-sec ul.plain,.pj-sec ol.plain{color:#374151;line-height:1.8;padding-left:1.3rem}
+.pj-sec li{margin-bottom:.45rem}
+.pj-sec code{background:#EEF6FF;color:#0B5E8E;padding:.1rem .4rem;border-radius:6px;font-size:.92em}
+.pj-article{min-width:0}
+.fig-row{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));margin:1.5rem 0;align-items:start}
+.fig-row.two{grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));max-width:48rem}
+.fig-row.five{grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr))}
+.fig-row.four{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+.fig-row .pj-fig img,.pj-fig.cube img{max-height:13.5rem;object-fit:contain}
+.pj-fig img{background:#fff;padding:.7rem}
+.pj-fig.wide{margin:1.5rem 0;max-width:42rem}.pj-fig.wide img{max-height:none}
+.pj-fig.mid{margin:1.5rem 0;max-width:34rem}
+.pj-fig.tall img{max-height:20rem}
+.try,.pj-sec .try{font:600 .85rem Inter,system-ui,sans-serif;padding:.45rem .95rem;border-radius:999px;border:1.5px solid #00AFFF;background:#fff;color:#0077B3;cursor:pointer;margin:.2rem .4rem .2rem 0;transition:all .2s}
+.try:hover{background:#00AFFF;color:#fff;transform:translateY(-2px)}
+.rules{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));margin:1.25rem 0;max-width:60rem}
+.rules div{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:1rem 1.1rem;transition:transform .3s,box-shadow .3s}
+.rules div:hover{transform:translateY(-4px);box-shadow:0 16px 30px -16px rgba(0,175,255,.4)}
+.rules b{display:block;color:#0077B3;margin-bottom:.25rem}.rules p{margin:0;font-size:.93rem;line-height:1.6;color:#4B5563}
+.clockbox{display:grid;gap:1rem;grid-template-columns:minmax(0,17rem) 1fr;align-items:center;background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:1rem 1.25rem;max-width:44rem;margin:1.25rem 0}
+@media(max-width:640px){.clockbox{grid-template-columns:1fr}}
+#clockSvg{width:100%;max-width:17rem;margin:0 auto;display:block}
+#clockSvg .edge{stroke:#64748B;stroke-width:2.4}
+#clockSvg .node{fill:#fff;stroke:#00AFFF;stroke-width:3;transition:all .3s}
+#clockSvg .node.on{fill:#00AFFF}
+#clockSvg text{font:700 17px Inter,sans-serif;fill:#0F172A;pointer-events:none}
+#clockSvg .node.on+text{fill:#fff}
+#clockMsg{font-weight:600;color:#0F172A;min-height:3rem;margin:.2rem 0 .6rem}
+.play{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);margin:1.5rem 0}
+@media(max-width:960px){.play{grid-template-columns:1fr}}
+.play-stage{position:relative;background:linear-gradient(160deg,#0B1220,#16233f);border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -28px rgba(15,23,42,.7)}
+.play-stage canvas{display:block;width:100%;aspect-ratio:1/1;touch-action:none;cursor:grab}
+.play-hint{position:absolute;left:1rem;bottom:.8rem;font-size:.75rem;color:#93A3BD}
+.play-panel{background:#fff;border:1px solid #E5E7EB;border-radius:22px;padding:1.2rem 1.3rem}
+.play-panel h4{margin:0 0 .5rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#6B7280;font-weight:600}
+.mv{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;margin-bottom:.8rem}
+.mv button{font:700 1rem 'JetBrains Mono',ui-monospace,monospace;padding:.6rem 0;border-radius:10px;border:1.5px solid #CBD5E1;background:#F8FAFC;color:#0F172A;cursor:pointer;transition:all .15s}
+.mv button:hover{background:#00AFFF;border-color:#00AFFF;color:#fff;transform:translateY(-2px)}
+.pbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 1rem}
+.pbtns button{font:600 .85rem Inter,sans-serif;padding:.5rem 1rem;border-radius:10px;border:2px solid #00AFFF;background:#fff;color:#0077B3;cursor:pointer;transition:all .2s}
+.pbtns button.pri{background:#00AFFF;color:#fff}
+.pbtns button:hover{transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(0,175,255,.6)}
+.runrow{display:flex;gap:.5rem;margin:.3rem 0}
+.runrow input{flex:1;min-width:0;padding:.55rem .8rem;border:2px solid #CBD5E1;border-radius:10px;font:600 .95rem 'JetBrains Mono',ui-monospace,monospace;outline:none}
+.runrow input:focus{border-color:#00AFFF}
+.xvec{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.3rem 0 .6rem}
+.xv{border-radius:10px;padding:.35rem .4rem;text-align:center;background:#F1F5F9;transition:background .3s}
+.xv small{display:block;font-size:.62rem;color:#64748B}.xv b{font-size:1.15rem;color:#0F172A}
+.xv.x1{background:#DBEAFE}.xv.x2{background:#FDE68A}
+.kv{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-top:1px solid #F1F5F9;font-size:.9rem;color:#374151}
+.kv b{color:#0F172A;text-align:right}.kv .ok{color:#059669}
+#solveOut{margin-top:.6rem;padding:.7rem .9rem;background:#F0F9FF;border-radius:12px;font-size:.92rem;color:#0F172A;min-height:1.5rem}
+#solveOut span{color:#4B5563;font-size:.85rem}
+.logchart{background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:1.2rem 1.3rem;max-width:56rem;margin:1.25rem 0}
+.lrow{margin:.9rem 0}.lrow span{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.88rem;color:#374151;margin-bottom:.3rem}
+.ltrack{position:relative;height:.95rem;border-radius:99px;background:#EEF2F7;overflow:hidden}
+.lbar{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#00AFFF,#7C5CFF);transition:width 1.8s cubic-bezier(.2,.7,.2,1)}
+.lbar.go{width:var(--to)}
+.laxis{display:flex;justify-content:space-between;font-size:.72rem;color:#6B7280;margin-top:.4rem}
+.calc{background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:1.1rem 1.3rem;max-width:44rem;margin:1.25rem 0}
+.calc select{padding:.4rem .7rem;border:2px solid #CBD5E1;border-radius:10px;font:600 .95rem Inter,sans-serif;margin:0 .3rem}
+.calc .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem;margin-top:.8rem}
+.calc .res div{background:#F8FAFC;border-radius:12px;padding:.7rem .9rem}.calc small{display:block;color:#6B7280;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}.calc strong{font-size:1.2rem;color:#0F172A}
+.treeT{width:100%;max-width:54rem;border-collapse:collapse;margin:1rem 0;font-size:.92rem;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #E5E7EB}
+.treeT th,.treeT td{padding:.65rem .8rem;text-align:left;border-bottom:1px solid #F1F5F9}.treeT th{background:#F8FAFC;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#6B7280}
+.treeT tr:last-child td{border:0}.treeT tr.best td{background:#F0FDF4;font-weight:600}
+.treeT{display:block;overflow-x:auto}
+.histbox{background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:1.2rem 1.3rem;max-width:56rem;margin:1.25rem 0}
+.histtabs{display:flex;gap:.5rem;margin:.5rem 0 1rem}
+.histtabs button{font:600 .85rem Inter,sans-serif;padding:.4rem .9rem;border-radius:999px;border:1.5px solid #CBD5E1;background:#fff;cursor:pointer;color:#475569}
+.histtabs button.on{background:#00AFFF;border-color:#00AFFF;color:#fff}
+#histBars{display:flex;align-items:flex-end;gap:.35rem;height:15rem;padding-top:.5rem}
+.hb{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.62rem;color:#64748B}
+.hb i{display:block;width:100%;height:0;border-radius:6px 6px 0 0;background:linear-gradient(#7C5CFF,#00AFFF);transition:height 1.1s cubic-bezier(.2,.7,.2,1)}
+#histBars.go .hb i{height:var(--h)}
+.hb .hl{font-weight:700;color:#0F172A;font-size:.8rem;margin-top:.25rem;order:3}.hb .hn{order:0;margin-bottom:.2rem;writing-mode:horizontal-tb;font-size:.58rem}
+.pj-hero .lead{font-size:1.15rem;line-height:1.75;color:#334155;max-width:50rem;margin:.2rem 0 1.1rem}
+#bgCube{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.pj-hero{background:linear-gradient(135deg,rgba(255,255,255,.80),rgba(240,248,255,.60))!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pj-sec p,.pj-sec li{text-shadow:0 0 10px rgba(246,249,254,.95),0 0 3px rgba(246,249,254,.9)}
+.pj-lab{max-width:46rem;box-sizing:border-box}.pj-lab input[type=text],.runrow input,.calc select{box-sizing:border-box}
+.pat{display:flex;flex-direction:column;gap:.4rem}.pat code{display:block;font-size:.8rem;word-break:break-word}
+
+.eq{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:.85rem 1.2rem;margin:1rem 0;text-align:center;font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:1.12rem;color:#0F172A;overflow-x:auto;max-width:44rem}
+.eq small{float:right;color:#94A3B8;font-family:Inter,sans-serif;font-size:.75rem}
+.panel{background:#fff;border:1px solid #E5E7EB;border-radius:22px;padding:1.2rem 1.3rem;box-shadow:0 18px 40px -26px rgba(15,23,42,.4);margin:1.25rem 0;max-width:58rem}
+.panel canvas{width:100%;display:block;border-radius:14px}
+#hypCanvas{height:22rem;background:linear-gradient(160deg,#0B1220,#16233f);touch-action:none;cursor:grab}
+#modeCanvas{height:20rem;background:#fff;border:1px solid #E5E7EB}
+#corrCanvas{height:17rem;background:#fff;border:1px solid #E5E7EB}
+#penrose{width:100%;max-width:31rem;display:block;margin:.3rem auto;touch-action:none;cursor:crosshair}
+.sl{display:flex;align-items:center;gap:.8rem;margin:.7rem 0;flex-wrap:wrap}
+.sl label{min-width:10rem;font-weight:600;font-size:.9rem;color:#0F172A}
+.sl input[type=range]{flex:1;min-width:10rem;accent-color:#00AFFF}
+.sl select{padding:.35rem .6rem;border:2px solid #CBD5E1;border-radius:10px;font:600 .88rem Inter,sans-serif}
+.msg{background:#F0F9FF;border-radius:12px;padding:.7rem .95rem;margin-top:.7rem;color:#0F172A;font-size:.95rem;line-height:1.6}
+.pj-hero .authors{margin:.2rem 0 1rem;color:#0F172A;font-weight:600;font-size:1.02rem}
+.pj-hero .authors small{display:block;font-weight:400;color:#64748B;font-size:.85rem;margin-top:.15rem}
+#bgField{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.pj-sec p,.pj-sec li{text-shadow:0 0 10px rgba(246,249,254,.95),0 0 3px rgba(246,249,254,.9)}
+.treeT td:first-child{font-weight:600;color:#0F172A}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+</style>
+<canvas id="bgField" aria-hidden="true"></canvas>
+<nav class="pj-crumb" aria-label="Breadcrumb"><a href="projects.html">Projects</a> &nbsp;/&nbsp; Quantization of scalar fields in de Sitter space-time</nav>
+<header class="pj-hero">
+ <span class="pj-kicker">Research blog · Cosmology &amp; quantum field theory</span>
+ <h1 class="pj-title">Geometry, Symmetries, and Quantization of Scalar Fields in de Sitter Space-time</h1>
+ <div class="authors">Riddhiman Bhattacharya*, Arpan Dey, Sanchari Sen<small>Visva-Bharati University (*corresponding author) · St. Xavier’s College, Kolkata · Preprint, April 2023</small></div>
+ <p class="lead">Our universe is expanding faster and faster, and the very early universe did the same thing during inflation. This is the story of what a quantum field does in such a world: what the geometry looks like, why energy stops being conserved, and how a field can leave a memory that never fades.</p>
+ <div><span class="pj-chip">de Sitter space</span><span class="pj-chip">Killing vectors</span><span class="pj-chip">Klein–Gordon equation</span><span class="pj-chip">Quantum field theory</span><span class="pj-chip">Cosmology</span></div>
+ <div class="pj-btns"><a class="pj-btn primary" href="files/de-Sitter-Scalar-Fields-Preprint.pdf" target="_blank" rel="noopener">Read the preprint (PDF)</a><a class="pj-btn" href="#hyperboloid">Explore the geometry</a><a class="pj-btn" href="#slicing">Penrose diagram</a><a class="pj-btn" href="#lab">Hubble friction lab</a><a class="pj-btn" href="#twopoint">Correlation lab</a></div>
+</header>
+<div class="pj-layout">
+<aside class="pj-toc" aria-label="On this page"><p>On this page</p>
+<a href="#story">Why this matters</a><a href="#symmetry">Symmetry</a><a href="#hyperboloid">Sphere to de Sitter</a><a href="#slicing">Four ways to slice</a><a href="#lambda">The expansion</a><a href="#kg">A scalar field</a><a href="#lab">Hubble friction lab</a><a href="#energy">Energy</a><a href="#quantum">Going quantum</a><a href="#twopoint">Two-point function</a><a href="#found">What we found</a><a href="#next">What’s next</a><a href="#references">References</a></aside>
+<div class="pj-article">
+
+<section class="pj-sec" id="story"><h2>Why study a quantum field in an expanding universe?</h2>
+<p>Here is something that surprised even the people who discovered it. The universe is not just expanding. Supernova observations in the late 1990s showed that the expansion is <b>speeding up</b>. The simplest explanation is a tiny positive number called the <b>cosmological constant</b>, which you can think of as the energy of completely empty space. If it stays positive, galaxies will keep drifting apart faster and faster, the large-scale structure we see today will thin out, and we get the popular scenarios called the “big chill” or “big freeze”.</p>
+<p>Go back to the very early universe and there is a second period of rapid expansion: <b>inflation</b>, just after the Big Bang. Many inflation models contain a <b>scalar field</b>, a quantity with a value at every point in space, and that field can be shaken by quantum fluctuations.</p>
+<p>Both of these periods, the very early one and the very late one, look approximately like a single geometry: <b>de Sitter space</b>. So if we want to understand quantum fluctuations during inflation, or the far future of our universe, we first need to understand de Sitter space and how a quantum field behaves inside it. That is what this paper does.</p>
+<p>Here is the plan we followed:</p>
+<ol class="plain"><li><b>Understand the stage.</b> What is de Sitter space, what are its symmetries, and in what different coordinates can we describe it?</li><li><b>Write the rules.</b> Solve the classical Klein–Gordon equation, the basic wave equation for a scalar field, in this curved background.</li><li><b>Go quantum.</b> Quantize the field and study the two-point function, which measures how strongly the field at one place and time is linked to the field at another.</li><li><b>Compare with flat space</b> at each step, so we can see exactly what the expansion changes.</li></ol>
+<div class="pj-callout"><b>In one sentence:</b> a field in de Sitter space has no conserved energy, but light fields can freeze and leave a lasting imprint, and that imprint is what could let us see back to inflation.</div>
+</section>
+<section class="pj-sec" id="symmetry"><h2>Symmetry, in plain words</h2>
+<p>Physicists love symmetry, and de Sitter space is rich in it. A <b>symmetry</b> of a space is a change that leaves all distances exactly the same. Slide a ruler across a table, or spin it around: the ruler doesn’t change length. Those are symmetries of flat space.</p>
+<p>Each smooth family of symmetries is captured by an arrow field called a <b>Killing vector</b>. You can find them by solving a rather nasty equation, the Killing equation, but there is a shortcut we use throughout: if you already know the Killing vectors in one coordinate system, you can simply <i>translate</i> them into another.</p>
+<p>Let’s count them in ordinary three-dimensional space. There are 3 translations (along x, y, z) and 3 rotations, so 6 Killing vectors. That is the maximum possible. In n dimensions the maximum is n(n+1)/2, and a space that reaches it is called <b>maximally symmetric</b>. Flat space, the sphere and de Sitter space all are. Use the slider to count them for any dimension:</p>
+<div class="panel"><div class="sl"><label for="kdim">Dimension n = <b id="kn">4</b></label><input id="kdim" type="range" min="1" max="6" step="1" value="4"></div>
+<div class="pj-readout"><div><small>Maximum number of symmetries</small><strong id="ktot"></strong></div><div><small>Flat space</small><strong id="kflat" style="font-size:.95rem"></strong></div><div><small>de Sitter space</small><strong id="kds" style="font-size:.95rem"></strong></div></div></div>
+<p>Now notice a subtle point. Put a sphere inside flat space, and you lose the translations. You can no longer slide a sphere sideways and stay on the sphere. What survives is the rotations: the 2-sphere has 3 of them, forming the group SO(3), and 3 = 2·3/2 is exactly the maximum for two dimensions. The sphere is still maximally symmetric, just with different symmetries.</p>
+<p>Hold on to this idea of <b>losing the translations</b>. It is the reason energy will turn out not to be conserved in de Sitter space.</p>
+</section>
+<section class="pj-sec" id="hyperboloid"><h2>From a sphere to de Sitter space</h2>
+<p>The trick for understanding de Sitter space is to compare it with something we all know: the sphere. A sphere is what you get when you take flat three-dimensional space and keep only the points a fixed distance from the centre: x² + y² + z² = 1.</p>
+<p>To get de Sitter space, we do almost the same thing, but we start from <b>Minkowski space</b>, the flat space of special relativity, where time enters with a minus sign: −t² + x² + y². Keep only the points at a fixed “distance” from the origin, −t² + x² + y² = 1, and the surface you get is not a ball. It is a <b>hyperboloid</b>, shaped like an hourglass.</p>
+<figure class="pj-fig wide"><img src="images/de-sitter/sphere-vs-hyperboloid.png" alt="A sphere next to a hyperboloid of one sheet" loading="lazy"><figcaption>Left: the sphere. Right: the hyperboloid that defines two-dimensional de Sitter space. The two formulas differ by a single sign, which comes from time.</figcaption></figure>
+<p>The two shapes are connected by a simple swap: replace the time coordinate t by iz, and the Minkowski metric turns into the ordinary Euclidean one. That is why almost everything we know about the sphere carries over.</p>
+<p>Choose coordinates on the hourglass: t = sinh T, x = cosh T cos φ, y = cosh T sin φ. The metric on the surface becomes</p>
+<div class="eq">ds² = −dT² + cosh²T dφ²<small>(2.1.4)</small></div>
+<p>Read this as a story. At each moment T, space is a circle of circumference 2π cosh T. Slide T and watch what happens to that circle:</p>
+<div class="panel"><canvas id="hypCanvas" aria-label="Interactive hyperboloid. Drag to rotate."></canvas>
+<div class="sl"><label for="hypT">Time T</label><input id="hypT" type="range" min="-1.7" max="1.7" step="0.01" value="0"></div>
+<div class="pj-readout"><div><small>Radius of the circle, cosh T</small><strong id="hypR"></strong></div><div><small>Circumference</small><strong id="hypC"></strong></div></div>
+<div class="msg" id="hypMsg"></div></div>
+<p>So two-dimensional de Sitter space is a universe where space is a circle that <b>shrinks to a minimum size and then re-expands, faster and faster</b>. The version we care about, four-dimensional de Sitter space, works the same way with a three-dimensional sphere:</p>
+<div class="eq">ds² = −dT² + l² cosh²(T/l) dΩ₃²<small>(2.36)</small></div>
+<p>where l is a length that sets the size of the “waist”, and dΩ₃² is the metric of a unit 3-sphere.</p>
+<h3>What symmetries survive?</h3>
+<p>Just as for the sphere, embedding on the hourglass costs us the translations. What remains are rotations and <i>boosts</i> (changes of velocity). In two dimensions that is 1 rotation and 2 boosts, 3 in all, forming the group SO(1,2). In four dimensions there are 6 rotations and 4 boosts, 10 Killing vectors, the maximum, and they generate the group SO(1,4).</p>
+<p>Notice what is missing: there is no time-translation symmetry. Remember that for later.</p>
+</section>
+<section class="pj-sec" id="slicing"><h2>Four ways to slice the same universe</h2>
+<p>The same geometry can be described in different coordinates, and each choice makes certain things easy. We used four.</p>
+<table class="treeT"><tr><th>Name</th><th>What it looks like</th><th>What it is good for</th></tr>
+<tr><td>Global</td><td>−dT² + l² cosh²(T/l) dΩ₃²</td><td>Shows the whole universe: a sphere that shrinks and then expands.</td></tr>
+<tr><td>Conformal</td><td>l²/cos²τ · (−dτ² + dΩ₃²), with τ between −π/2 and π/2</td><td>Squeezes infinite time into a finite range, so we can draw the whole causal structure.</td></tr>
+<tr><td>Static</td><td>−(1 − r²/l²)dt² + (1 − r²/l²)⁻¹dr² + r²dΩ₂²</td><td>The view of a single observer. Time translation is a symmetry here.</td></tr>
+<tr><td>Planar</td><td>l²/η² · (−dη² + dx²), with η from −∞ to 0</td><td>Looks locally like ordinary 3D space, so we can use Fourier analysis.</td></tr></table>
+<h3>The Penrose diagram: a map of cause and effect</h3>
+<p>The conformal coordinates let us draw the entire universe on a finite square, called a <b>Penrose diagram</b>. Time runs upwards, one space direction runs sideways, and light always travels along lines at 45°, so you can read off what can influence what at a glance. Here is two-dimensional de Sitter space, with an observer sitting at the right edge (a pole of the circle). Click or drag anywhere in the square to place an event:</p>
+<div class="panel"><svg id="penrose" viewBox="0 0 400 400" role="img" aria-label="Penrose diagram of two-dimensional de Sitter space"></svg><div class="msg" id="penMsg"></div></div>
+<p>The picture tells a surprising story. Because the universe expands so fast, the observer can only ever hold a two-way conversation with the purple region, the <b>static patch</b>. Events in the white region on the left will never be able to talk to the observer at all: there is a <b>cosmological horizon</b>. For the full four-dimensional space, each point in the diagram is really a 2-sphere, and the left and right edges are its two poles.</p>
+<h3>Einstein’s “blunder”, and why the static view matters</h3>
+<p>The static coordinates have a small piece of history attached. Around 1917 Einstein wanted a universe that stays the same size, since nobody knew yet that the universe was expanding. He found he could get one by adding a cosmological constant to his equations, and he worked with de Sitter on the idea. When expansion was discovered, he dropped it, calling it his biggest blunder. Today it is back: observations of accelerating expansion are exactly what a positive cosmological constant predicts.</p>
+<p>The static metric covers only a quarter of the Penrose diagram, the purple patch. In it, ∂<sub>t</sub> is a Killing vector, so energy is conserved, and at r = l that Killing vector’s length shrinks to zero, which is the cosmological horizon.</p>
+<h3>The planar metric: where we will do most of the work</h3>
+<p>The last view covers half of de Sitter space, and its symmetries are especially nice. Besides the 3 translations and 3 rotations of ordinary space, it has 1 dilation (zoom in time and space together) and 3 “special conformal transformations”. That is 3 + 3 + 1 + 3 = 10, the full set. Because the metric contains the plain metric of ordinary 3D space, we can use Fourier analysis, which is exactly what we need to solve wave equations.</p>
+<div class="eq">ds² = (l²/η²)(−dη² + dx²)<small>(2.44)</small></div>
+</section>
+<section class="pj-sec" id="lambda"><h2>Where does the expansion come from?</h2>
+<p>Gravity in the paper is described by the Einstein–Hilbert action. Vary it and, in empty space, you get that the Einstein tensor vanishes. Add the cosmological constant Λ to the action and the equation changes to</p>
+<div class="eq">R<sub>μν</sub> − ½ g<sub>μν</sub> R = −Λ g<sub>μν</sub><small>(2.55)</small></div>
+<p>This is Einstein’s equation in vacuum (no matter at all). For flat Minkowski space Λ = 0. For de Sitter space Λ has to be <b>positive</b>, and checking the metrics above we find Λ = 3/l². A positive Λ is what drives the accelerated expansion. The value measured in our own universe is tiny, about 10⁻¹²² in Planck units.</p>
+</section>
+<section class="pj-sec" id="kg"><h2>A scalar field in the expanding universe</h2>
+<p>Now we put a field into this geometry. The simplest field is a <b>scalar field</b>, one number at every point of space and time. In flat space it obeys the <b>Klein–Gordon equation</b>, (□ + m²)φ = 0, where m is the mass of its particles.</p>
+<p>In curved space the ordinary derivative is not enough, because the geometry itself changes from place to place. The fix is to use the covariant derivative, and after working out the extra terms (the Christoffel symbols) the equation becomes</p>
+<div class="eq">(1/√g) ∂<sub>μ</sub>( g<sup>μν</sup> √g ∂<sub>ν</sub> φ ) = m² φ<small>(3.8)</small></div>
+<p>Plugging in the planar metric and writing the field as a sum of waves e<sup>i k·x</sup> (this is where the nice symmetries pay off) gives an equation for each wave number k:</p>
+<div class="eq">[ η⁴ ∂<sub>η</sub>( η⁻² ∂<sub>η</sub> ) + η²k² + m²l² ] φ<sub>k</sub>(η) = 0<small>(3.14)</small></div>
+<p>One subtlety: the k here is a <i>coordinate</i> momentum, the label we put on a wave in the planar coordinates. The <b>physical momentum</b> that a local observer measures is smaller at later times: k<sub>phys</sub> = η k, which we can read as the wave being stretched by the expansion.</p>
+<p>This is a Bessel equation, the same family that describes the vibrations of a drum, and the solution is</p>
+<div class="eq">φ<sub>k</sub>(η) = η<sup>3/2</sup> [ A J<sub>ν</sub>(kη) + B Y<sub>ν</sub>(kη) ],&nbsp;&nbsp; ν² = 9/4 − m²l²<small>(3.15–3.16)</small></div>
+<p>Everything now hinges on one number, ν. When the mass is small, ν is real. When m l is bigger than 3/2, ν becomes imaginary, and as we’ll see that changes the behaviour completely.</p>
+</section>
+<section class="pj-sec" id="lab"><h2>Hubble friction: watch a mode freeze</h2>
+<p>The Bessel solution is hard to picture. Here is a way to see it. The paper’s variable η is not ordinary time. If we switch to proper time T, using η = −e<sup>−T</sup> (and measuring everything in units of l), the equation above becomes</p>
+<div class="eq">φ″ + 3 φ′ + ( m² + k² e<sup>−2T</sup> ) φ = 0</div>
+<p>That is just a <b>mass on a spring moving through honey</b>. The 3φ′ term is friction, called <b>Hubble friction</b>, because it comes from the expansion. The term m²φ is the spring. And the k²e<sup>−2T</sup> term is the cost of the wave’s own wiggling in space, which fades away as the expansion stretches the wave out.</p>
+<p>This form is just a restatement of equation (3.14), so the solution is the same. Move the sliders and watch. Early on, the wavelength is smaller than the Hubble radius, and the field wiggles just like it would in flat space. Then the expansion stretches the wave past the Hubble radius, the dashed line marks “horizon exit”, and friction takes over.</p>
+<div class="panel"><canvas id="modeCanvas" aria-label="Field value over time for a chosen mass and wavelength"></canvas>
+<div class="sl"><label for="mass">Mass, m·l = <b id="mv"></b></label><input id="mass" type="range" min="0" max="3" step="0.01" value="0"></div>
+<div class="chips"><button class="try" type="button" data-m="0">Massless</button><button class="try" type="button" data-m="0.8">Light</button><button class="try" type="button" data-m="1.5">Critical</button><button class="try" type="button" data-m="2.5">Heavy</button></div>
+<div class="sl"><label for="kmode">Wave number, k = <b id="kv"></b></label><input id="kmode" type="range" min="-0.7" max="1" step="0.01" value="0.2"></div>
+<div class="sl"><label for="vscale">Vertical scale</label><select id="vscale"><option value="comp">Compressed (easier to see the late values)</option><option value="lin">True scale</option></select></div>
+<div class="pj-readout"><div><small>Bessel index</small><strong id="nu"></strong></div><div><small>Late-time decay exponents</small><strong id="kap" style="font-size:.95rem"></strong></div></div>
+<div class="msg" id="modeMsg"></div></div>
+<h3>What happens at late times</h3>
+<p>The paper also solves the late-time limit directly. When η → 0 the wave term is negligible, and trying a solution of the form η<sup>κ</sup> leaves a simple algebra problem:</p>
+<div class="eq">κ² − 3κ + m²l² = 0,&nbsp;&nbsp; κ<sub>±</sub> = 3/2 ± √(9/4 − m²l²)<small>(3.36–3.37)</small></div>
+<p>The two solutions behave very differently depending on mass:</p>
+<table class="treeT"><tr><th>Mass</th><th>ν</th><th>What the field does at late times</th></tr>
+<tr><td>Heavy, m l > 3/2</td><td>imaginary</td><td>Keeps oscillating, because κ is complex, while friction slowly shrinks the swings. A heavy particle barely notices the curvature.</td></tr>
+<tr><td>Critical, m l = 3/2</td><td>0</td><td>The oscillation just stops: κ₊ = κ₋. Both modes decay.</td></tr>
+<tr><td>Light, 0 &lt; m l &lt; 3/2</td><td>real</td><td>Both modes decay exponentially in proper time, one gently, one quickly.</td></tr>
+<tr><td>Massless, m = 0</td><td>3/2</td><td>One mode has κ₋ = 0, so it does <b>not</b> decay. It freezes and leaves an imprint at arbitrarily late times.</td></tr></table>
+<p>That last row is the important one. It is the feature that gives us any chance of observing scale-invariant fluctuations from the early cosmological era: a massless field forgets nothing.</p>
+</section>
+<section class="pj-sec" id="energy"><h2>Why energy is not conserved</h2>
+<p>Here is the payoff of losing the translations. There is a deep link, called Noether’s theorem, between symmetries and conservation laws. A symmetry under shifting time gives you conserved energy; a symmetry under shifting position gives you conserved momentum.</p>
+<p>In the global geometry de Sitter space has no time-translation Killing vector, so there is no conserved energy. We can see this directly. To find the Hamiltonian we first need the conjugate momentum, π = (l²/η²) ∂<sub>η</sub>φ, and the Hamiltonian density comes out as</p>
+<div class="eq">ℋ = (l²/2η²)(∂<sub>η</sub>φ)² + (l²/2η²)(∂<sub>x</sub>φ)² + (l⁴/2η⁴) m² φ²<small>(3.23)</small></div>
+<p>Every term depends explicitly on η. A Hamiltonian that changes with time describes a system whose energy is not constant. That matches what the symmetry argument predicted. By contrast, in the static patch ∂<sub>t</sub> <i>is</i> a Killing vector, so energy is conserved there, but that patch is only a quarter of the whole universe.</p>
+</section>
+<section class="pj-sec" id="quantum"><h2>Going quantum</h2>
+<p>Now the main step. We <b>quantize</b> the field by canonical quantization, the same recipe used in flat space. The field φ and its momentum π stop being numbers and become operators with the commutation relation [φ(x), π(y)] = i δ³(x − y). The wave amplitudes become <b>creation</b> and <b>annihilation</b> operators, a†(k) and a(k), obeying [a(k), a†(k′)] = (2π)³ δ³(k − k′).</p>
+<p>There is a subtlety: the classical solution can be expanded in more than one way, so we have a choice that decides what “empty” means. We use the expansion built from the early-time waves, the ones that look like ordinary flat-space waves in the far past, and define the vacuum |0⟩ as the state that every annihilation operator kills: a(k)|0⟩ = 0. (In the literature this standard choice is known as the Bunch–Davies vacuum.) From the vacuum, we can generate the whole Fock space of particle states exactly as in flat space.</p>
+<p>The field operator then becomes a sum over Hankel functions, which are combinations of the Bessel functions from before:</p>
+<div class="eq">φ(η, x) = ∫ d³k/(2π)³ η<sup>3/2</sup> [ a(k) e<sup>ik·x</sup> H<sub>ν</sub><sup>(1)</sup>(kη) + a†(k) e<sup>−ik·x</sup> H<sub>ν</sub><sup>(2)</sup>(kη) ]<small>(4.7)</small></div>
+</section>
+<section class="pj-sec" id="twopoint"><h2>The two-point function: how linked are two points?</h2>
+<p>The question to ask of a quantum field is: if I know the field at one point, how much does that tell me about the field at another? The answer is the <b>two-point function</b> ⟨0|φ(η, x) φ(η′, y)|0⟩. In the paper it reduces to an integral over wave numbers,</p>
+<div class="eq">⟨0|φ(η,x)φ(η′,y)|0⟩ = (ηη′)<sup>3/2</sup> ∫ d³k/(2π)³ H<sup>(1)</sup><sub>ν</sub>(kη) H<sup>(2)</sup><sub>ν</sub>(kη′) e<sup>ik·(x−y)</sup><small>(4.14)</small></div>
+<p>which is too hard to do exactly, so we take the two limits we already understand.</p>
+<h3>Early times</h3>
+<p>In the far past the Hankel functions are simple, and the integral can be done:</p>
+<div class="eq">⟨0|φφ|0⟩ = (1/π³) · ηη′ / ( |x−y|² − (η−η′)² )<small>(4.18)</small></div>
+<p>This is the same pattern as in flat space, multiplied by the factor ηη′. For two points at equal times the correlation falls off like 1/r², the usual flat-space behaviour for a field that behaves massless-like at short distances. So in the far past, the field looks just like it would in flat space.</p>
+<h3>Late times</h3>
+<p>At late times (η → 0) the answer is a clean power law in the separation:</p>
+<div class="eq">⟨0|φφ|0⟩ = f(ν) · |x−y|<sup>2ν−3</sup> · (ηη′)<sup>3/2−ν</sup><small>(4.28)</small></div>
+<p>This holds for 1/2 &lt; Re ν &lt; 3/2, and f(ν) is a number that depends only on ν. Everything interesting is in the exponents. Slide ν below to see how the correlation falls off with distance for different masses:</p>
+<div class="panel"><canvas id="corrCanvas" aria-label="Correlation against separation, log-log"></canvas>
+<div class="sl"><label for="nuS">ν = <b id="nuV"></b> (m·l = <b id="mlV"></b>)</label><input id="nuS" type="range" min="0.55" max="1.5" step="0.01" value="1.2"></div>
+<div class="pj-readout"><div><small>Late-time exponent 2ν − 3</small><strong id="slV"></strong></div></div>
+<div class="msg" id="corrMsg"></div>
+<p style="margin:.6rem 0 0;font-size:.82rem;color:#6B7280">The two lines are shifted to meet at separation 1, so only their slopes carry meaning.</p></div>
+<p>Now look at the massless case, ν = 3/2. The exponents become 0: the correlation has <b>no time dependence and no dependence on separation</b>. The correlations do not dilute as the universe expands. That is the mathematical statement of the frozen mode from the previous section, and it is why massless (or very light) fields in an inflating universe leave a trace that cosmologists may be able to observe.</p>
+</section>
+<section class="pj-sec" id="found"><h2>What we found</h2>
+<ul class="plain">
+<li><b>Geometry.</b> de Sitter space is maximally symmetric, with symmetry group SO(1,4) in four dimensions, but it has no translation symmetries in the global geometry. Several coordinate systems each reveal a different aspect: a shrinking-then-growing sphere, a finite causal diagram, a static observer’s patch with a horizon, and a planar view with a full set of 10 symmetries.</li>
+<li><b>Energy.</b> Because there is no time-translation Killing vector, energy is not conserved. The explicit time dependence of the Hamiltonian confirms it.</li>
+<li><b>Classical fields.</b> In the far past, a scalar field behaves like a flat-space wave. At late times, heavy fields (m l &gt; 3/2) keep oscillating, while a massless field has a mode that never decays.</li>
+<li><b>Quantum fields.</b> The two-point function looks like the flat-space one at early times, and at late times it is a power law with exponents set by ν. For a massless particle the correlations do not dilute with time or distance, which opens the possibility of observing signals from the inflationary era.</li>
+</ul>
+</section>
+<section class="pj-sec" id="next"><h2>Where this goes next</h2>
+<p>Everything in this paper is a <b>free</b> theory: particles that don’t interact. The natural next step, which we flag in the paper, is an interacting theory, for example by computing the <b>three-point function</b>. Interactions are where the real fingerprints of inflation would show up, such as deviations from a purely Gaussian pattern of fluctuations. The geometry and the free-field results here are the foundation for that.</p>
+<div class="pj-btns"><a class="pj-btn primary" href="files/de-Sitter-Scalar-Fields-Preprint.pdf" target="_blank" rel="noopener">Read the preprint (PDF)</a><a class="pj-btn" href="#lab">Back to the mode lab</a></div>
+</section>
+<section class="pj-sec" id="references"><h2>Selected references</h2>
+<p style="font-size:.9rem;color:#6B7280">A selection from the preprint’s bibliography.</p>
+<ol class="pj-refs">
+<li>S. Perlmutter et al. (Supernova Cosmology Project), “Measurements of Ω and Λ from 42 high-redshift supernovae,” <i>Astrophysical Journal</i> 517, 565–586 (1999). <a href="https://doi.org/10.1086/307221" target="_blank" rel="noopener">doi:10.1086/307221</a></li>
+<li>A. G. Riess et al., “Observational evidence from supernovae for an accelerating universe and a cosmological constant,” <i>Astronomical Journal</i> 116, 1009–1038 (1998). <a href="https://doi.org/10.1086/300499" target="_blank" rel="noopener">doi:10.1086/300499</a></li>
+<li>R. Bousso, “The cosmological constant,” <i>General Relativity and Gravitation</i> 40, 607–637.</li>
+<li>T. S. Bunch and P. C. W. Davies, “Quantum field theory in de Sitter space: renormalization by point-splitting,” <i>Proc. R. Soc. Lond. A</i> 360, 117–134 (1978). <a href="https://doi.org/10.1098/rspa.1978.0092" target="_blank" rel="noopener">doi:10.1098/rspa.1978.0092</a></li>
+<li>D. Anninos, “De Sitter musings,” <i>Int. J. Mod. Phys. A</i> 27, 1230013 (2012). <a href="https://arxiv.org/abs/1205.3855" target="_blank" rel="noopener">arXiv:1205.3855</a></li>
+<li>E. T. Akhmedov, “Lecture notes on interacting quantum fields in de Sitter space,” <i>Int. J. Mod. Phys. D</i> 23, 1430001 (2014). <a href="https://arxiv.org/abs/1309.2557" target="_blank" rel="noopener">arXiv:1309.2557</a></li>
+<li>K. Yagdjian and A. Galstyan, “Fundamental solutions for the Klein–Gordon equation in de Sitter spacetime,” <i>Commun. Math. Phys.</i> 285, 293–344 (2009).</li>
+<li>S. Weinberg, <i>Gravitation and Cosmology</i>, Wiley (1972).</li>
+<li>F. W. J. Olver et al. (eds.), <i>NIST Digital Library of Mathematical Functions</i>. <a href="https://dlmf.nist.gov/" target="_blank" rel="noopener">dlmf.nist.gov</a></li>
+</ol></section>
+<div class="pj-nav"><a class="pj-btn" href="projects.html">← All projects</a><a class="pj-btn" href="#story">Back to top ↑</a></div>
+</div></div>
+<div id="lightbox" role="dialog" aria-label="Enlarged figure"><img alt=""></div>
+<script>
+(function(){
+'use strict';
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(id){return document.getElementById(id)}
+function fmt(n,d){return n.toFixed(d===undefined?2:d)}
+var dpr=Math.min(window.devicePixelRatio||1,2);
+function fit(cv){var w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}return[cv.width,cv.height]}
+
+/* ---------- 3D helpers ---------- */
+function rot(v,ax,ay){var x=v[0],y=v[1],z=v[2];var c=Math.cos(ay),s=Math.sin(ay);var x1=x*c+z*s,z1=-x*s+z*c;c=Math.cos(ax);s=Math.sin(ax);return[x1,y*c-z1*s,y*s+z1*c]}
+/* hyperboloid  -t^2 + x^2 + y^2 = 1 :  x=cosh T cos p, y=cosh T sin p, t=sinh T  (vertical axis = t) */
+function pt(T,p){return[Math.cosh(T)*Math.cos(p),Math.sinh(T),Math.cosh(T)*Math.sin(p)]}
+function drawHyp(ctx,W,H,ax,ay,o){
+  var cx=o.cx*W,cy=o.cy*H,sc=o.scale*Math.min(W,H),D=7,Tm=o.Tmax||1.7;
+  function P(v){var r=rot(v,ax,ay),f=D/(D-r[2]);return[cx+r[0]*f*sc,cy-r[1]*f*sc,r[2]]}
+  ctx.lineCap='round';
+  var rings=o.rings||17,mer=o.mer||24,i,j;
+  for(i=0;i<=rings;i++){var T=-Tm+2*Tm*i/rings;ctx.beginPath();
+    for(j=0;j<=64;j++){var q=P(pt(T,2*Math.PI*j/64));j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}
+    ctx.strokeStyle=o.col1;ctx.lineWidth=o.lw1*dpr;ctx.stroke()}
+  for(j=0;j<mer;j++){var p=2*Math.PI*j/mer;ctx.beginPath();
+    for(i=0;i<=60;i++){var T2=-Tm+2*Tm*i/60,q2=P(pt(T2,p));i?ctx.lineTo(q2[0],q2[1]):ctx.moveTo(q2[0],q2[1])}
+    ctx.strokeStyle=o.col2;ctx.lineWidth=o.lw2*dpr;ctx.stroke()}
+  if(o.slice!==undefined){ctx.beginPath();for(j=0;j<=96;j++){var q3=P(pt(o.slice,2*Math.PI*j/96));j?ctx.lineTo(q3[0],q3[1]):ctx.moveTo(q3[0],q3[1])}
+    ctx.strokeStyle='#F5A623';ctx.lineWidth=4*dpr;ctx.stroke()}
+}
+
+/* ---------- background: slowly turning hyperboloid ---------- */
+var bg=$('bgField');
+if(bg){var bctx=bg.getContext('2d'),ay=0.3;
+  (function loop(){
+    var s=fit(bg),W=s[0],H=s[1];bctx.clearRect(0,0,W,H);
+    if(!reduce)ay+=0.0035;
+    var ax=0.42+(reduce?0:Math.sin(performance.now()/7000)*0.16);
+    drawHyp(bctx,W,H,ax,ay,{cx:0.80,cy:0.40,scale:0.14,rings:15,mer:20,Tmax:1.6,col1:'rgba(0,150,230,0.34)',col2:'rgba(124,92,255,0.26)',lw1:1.4,lw2:1.1});
+    if(!document.hidden&&!reduce)requestAnimationFrame(loop)})();
+  if(reduce){}
+}
+
+/* ---------- Killing-vector counter ---------- */
+var kd=$('kdim');
+if(kd){function kupd(){var n=+kd.value,tot=n*(n+1)/2,rotn=n*(n-1)/2;
+  $('kn').textContent=n;$('ktot').textContent=tot;
+  $('kflat').textContent=n+' translations + '+rotn+' rotations/boosts = '+tot;
+  $('kds').textContent=rotn+' rotations + '+n+' boosts = '+tot+' (no translations)'}
+  kd.addEventListener('input',kupd);kupd()}
+
+/* ---------- hyperboloid explorer ---------- */
+var hc=$('hypCanvas');
+if(hc){var hctx=hc.getContext('2d'),hax=0.5,hay=-0.5,hT=0,down=false,lx=0,ly=0,auto=!reduce;
+  var ts=$('hypT');
+  function hdraw(){var s=fit(hc),W=s[0],H=s[1];hctx.clearRect(0,0,W,H);
+    drawHyp(hctx,W,H,hax,hay,{cx:.5,cy:.5,scale:.17,rings:17,mer:28,Tmax:1.7,col1:'rgba(90,140,255,.55)',col2:'rgba(160,120,255,.45)',lw1:1.3,lw2:1,slice:hT});
+    var r=Math.cosh(hT);$('hypR').textContent=fmt(r,2);$('hypC').textContent=fmt(2*Math.PI*r,2);
+    $('hypMsg').textContent=Math.abs(hT)<0.05?'The smallest the circle ever gets (the "waist").':(hT<0?'Before the waist: the circle is shrinking as time runs forward.':'After the waist: the circle is expanding, faster and faster.');}
+  (function loop(){if(auto)hay+=0.004;hdraw();requestAnimationFrame(loop)})();
+  hc.addEventListener('pointerdown',function(e){down=true;lx=e.clientX;ly=e.clientY;auto=false;hc.setPointerCapture(e.pointerId)});
+  hc.addEventListener('pointermove',function(e){if(!down)return;hay+=(e.clientX-lx)*0.01;hax=Math.max(-1.4,Math.min(1.4,hax+(e.clientY-ly)*0.01));lx=e.clientX;ly=e.clientY});
+  hc.addEventListener('pointerup',function(){down=false});hc.addEventListener('pointercancel',function(){down=false});
+  ts.addEventListener('input',function(){hT=+ts.value});
+}
+
+/* ---------- Penrose diagram of dS2 ---------- */
+var pv=$('penrose');
+if(pv){
+  var NS='http://www.w3.org/2000/svg',X0=50,X1=350,Y0=40,Y1=340,PI=Math.PI;
+  function sx(c){return X0+(c/PI)*(X1-X0)}function sy(t){return Y1-((t+PI/2)/PI)*(Y1-Y0)}
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);pv.appendChild(e);return e}
+  function poly(pts,fill,op){return el('polygon',{points:pts.map(function(p){return sx(p[0])+','+sy(p[1])}).join(' '),fill:fill,'fill-opacity':op})}
+  poly([[0,-PI/2],[PI,-PI/2],[PI,PI/2]],'#EF4444',.28);      /* can send signals to the observer */
+  poly([[0,PI/2],[PI,PI/2],[PI,-PI/2]],'#3B82F6',.28);       /* observer can send signals here */
+  poly([[PI/2,0],[PI,PI/2],[PI,-PI/2]],'#7C3AED',.45);       /* static patch */
+  el('rect',{x:X0,y:Y0,width:X1-X0,height:Y1-Y0,fill:'none',stroke:'#0F172A','stroke-width':3});
+  el('line',{x1:sx(0),y1:sy(-PI/2),x2:sx(PI),y2:sy(PI/2),stroke:'#475569','stroke-dasharray':'6 5','stroke-width':1.6});
+  el('line',{x1:sx(0),y1:sy(PI/2),x2:sx(PI),y2:sy(-PI/2),stroke:'#475569','stroke-dasharray':'6 5','stroke-width':1.6});
+  el('line',{x1:X1,y1:Y0,x2:X1,y2:Y1,stroke:'#DB2777','stroke-width':6});
+  var tx=function(x,y,t,c,a){var e=el('text',{x:x,y:y,'text-anchor':a||'middle',fill:c||'#0F172A','font-size':13,'font-weight':600});e.textContent=t;return e};
+  tx(sx(PI*.86),sy(0),'static','#4C1D95');tx(sx(PI*.86),sy(0)+15,'patch','#4C1D95');
+  tx(sx(PI*.5),sy(PI/2)+22,'future of observer','#1D4ED8');tx(sx(PI*.5),sy(-PI/2)-12,'past of observer','#B91C1C');
+  tx(sx(PI*.16),sy(0),'other pole','#334155');
+  tx(X1,Y0-12,'observer','#BE185D','end');tx((X0+X1)/2-30,Y0-12,'future infinity (I⁺)','#334155');tx((X0+X1)/2,Y1+22,'past infinity (I⁻)','#334155');
+  var cone=el('g',{});var dot=el('circle',{r:7,fill:'#F5A623',stroke:'#0F172A','stroke-width':2,cx:-50,cy:-50});
+  function clipRay(c,t,dc,dt){ /* walk from (c,t) along (dc,dt) until it leaves the square */
+    var s=1e9;if(dc>0)s=Math.min(s,(PI-c)/dc);if(dc<0)s=Math.min(s,(0-c)/dc);if(dt>0)s=Math.min(s,(PI/2-t)/dt);if(dt<0)s=Math.min(s,(-PI/2-t)/dt);return[c+dc*s,t+dt*s]}
+  function place(c,t){
+    dot.setAttribute('cx',sx(c));dot.setAttribute('cy',sy(t));
+    cone.innerHTML='';
+    [[1,1],[-1,1],[1,-1],[-1,-1]].forEach(function(d){var e=clipRay(c,t,d[0],d[1]);
+      var l=document.createElementNS(NS,'line');l.setAttribute('x1',sx(c));l.setAttribute('y1',sy(t));l.setAttribute('x2',sx(e[0]));l.setAttribute('y2',sy(e[1]));
+      l.setAttribute('stroke','#F5A623');l.setAttribute('stroke-width',3);cone.appendChild(l)});
+    var red=(t<=c-PI/2),blue=(t>=PI/2-c),m;
+    if(red&&blue)m='Inside the observer’s static patch: signals can travel both ways between this event and the observer.';
+    else if(red)m='In the observer’s past: a signal sent from here can still reach them, but they can never answer.';
+    else if(blue)m='In the observer’s future: they can send a signal here, but nothing from here can ever reach them.';
+    else m='Causally disconnected: no signal can ever pass between this event and the observer.';
+    $('penMsg').textContent=m}
+  pv.addEventListener('pointerdown',function(e){function go(ev){var r=pv.getBoundingClientRect(),vx=(ev.clientX-r.left)/r.width*400,vy=(ev.clientY-r.top)/r.height*400;
+      var c=(vx-X0)/(X1-X0)*PI,t=(Y1-vy)/(Y1-Y0)*PI-PI/2;if(c<0||c>PI||t<-PI/2||t>PI/2)return;place(c,t)}
+    go(e);var mv=function(ev){go(ev)},up=function(){removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+  place(PI*.35,PI*.12);
+}
+
+/* ---------- Mode lab: phi'' + 3 phi' + (m^2 + k^2 e^{-2T}) phi = 0  (units l = 1) ---------- */
+var mc=$('modeCanvas');
+if(mc){var mctx=mc.getContext('2d');
+  function solve(m,k,Tex){
+    var T0=Tex-3,T1=Tex+7,dt=0.002,n=Math.round((T1-T0)/dt),A0=Math.exp(3);
+    var y=A0,v=-A0,out=new Float32Array(Math.floor(n/10)+2),oi=0,T=T0;
+    function acc(T,y,v){return -3*v-(m*m+k*k*Math.exp(-2*T))*y}
+    for(var i=0;i<=n;i++){
+      if(i%10===0)out[oi++]=y;
+      var k1y=v,k1v=acc(T,y,v),k2y=v+.5*dt*k1v,k2v=acc(T+.5*dt,y+.5*dt*k1y,v+.5*dt*k1v),
+          k3y=v+.5*dt*k2v,k3v=acc(T+.5*dt,y+.5*dt*k2y,v+.5*dt*k2v),k4y=v+dt*k3v,k4v=acc(T+dt,y+dt*k3y,v+dt*k3v);
+      y+=dt/6*(k1y+2*k2y+2*k3y+k4y);v+=dt/6*(k1v+2*k2v+2*k3v+k4v);T+=dt}
+    return{data:out.subarray(0,oi),T0:T0,T1:T1,A0:A0}}
+  var ms=$('mass'),ks=$('kmode'),sc=$('vscale');
+  function mdraw(){
+    var m=+ms.value,k=Math.pow(10,+ks.value),Tex=Math.log(k),r=solve(m,k,Tex),s=fit(mc),W=s[0],H=s[1];
+    mctx.clearRect(0,0,W,H);var padL=46*dpr,padR=14*dpr,padT=16*dpr,padB=34*dpr,pw=W-padL-padR,ph=H-padT-padB;
+    var comp=sc.value==='comp',A=comp?Math.asinh(r.A0):r.A0;
+    function Y(v){var q=comp?Math.asinh(v):v;return padT+ph/2-(q/A)*ph/2*0.96}
+    function Xp(i){return padL+i/(r.data.length-1)*pw}
+    var exitX=padL+(3/10)*pw;
+    mctx.fillStyle='rgba(0,175,255,.07)';mctx.fillRect(padL,padT,exitX-padL,ph);
+    mctx.fillStyle='rgba(124,92,255,.07)';mctx.fillRect(exitX,padT,padL+pw-exitX,ph);
+    mctx.strokeStyle='#94A3B8';mctx.lineWidth=1*dpr;mctx.beginPath();mctx.moveTo(padL,Y(0));mctx.lineTo(padL+pw,Y(0));mctx.stroke();
+    mctx.setLineDash([6*dpr,5*dpr]);mctx.strokeStyle='#F5A623';mctx.lineWidth=2*dpr;mctx.beginPath();mctx.moveTo(exitX,padT);mctx.lineTo(exitX,padT+ph);mctx.stroke();mctx.setLineDash([]);
+    mctx.beginPath();for(var i=0;i<r.data.length;i++){var x=Xp(i),y=Y(r.data[i]);i?mctx.lineTo(x,y):mctx.moveTo(x,y)}
+    mctx.strokeStyle='#0077B3';mctx.lineWidth=2.6*dpr;mctx.stroke();
+    mctx.fillStyle='#334155';mctx.font=(12*dpr)+'px Inter,sans-serif';mctx.textAlign='center';
+    mctx.fillText('inside the Hubble radius: wiggles',padL+(exitX-padL)/2,padT+14*dpr);
+    mctx.fillText('beyond it: friction takes over',exitX+(padL+pw-exitX)/2,padT+14*dpr);
+    mctx.fillStyle='#B45309';mctx.fillText('horizon exit',exitX,padT+ph+14*dpr);
+    mctx.fillStyle='#64748B';mctx.textAlign='left';mctx.fillText('proper time  →',padL,padT+ph+28*dpr);
+    mctx.save();mctx.translate(14*dpr,padT+ph/2);mctx.rotate(-Math.PI/2);mctx.textAlign='center';mctx.fillText(comp?'field value φ (compressed scale)':'field value φ',0,0);mctx.restore();
+    /* readouts */
+    $('mv').textContent=fmt(m,2);$('kv').textContent=fmt(k,2);
+    var d=2.25-m*m,msg;
+    if(m<0.005){$('nu').textContent='3/2';$('kap').textContent='κ₊ = 3, κ₋ = 0';msg='Massless. One mode has κ₋ = 0, so it never decays: the field freezes at a constant value and leaves an imprint at arbitrarily late times.'}
+    else if(Math.abs(m-1.5)<0.006){$('nu').textContent='0';$('kap').textContent='κ₊ = κ₋ = 3/2';msg='Critical mass, m l = 3/2. The two decay rates coincide and the oscillation just stops: critical damping.'}
+    else if(d>0){var nu=Math.sqrt(d);$('nu').textContent=fmt(nu,2);$('kap').textContent='κ₊ = '+fmt(1.5+nu,2)+', κ₋ = '+fmt(1.5-nu,2);msg='Light field (m l < 3/2). Both modes simply decay as e^(−κT). The slow one, κ₋ = '+fmt(1.5-nu,2)+', fades gently, which is why light fields keep a long memory.'}
+    else{var mu=Math.sqrt(-d);$('nu').textContent='i · '+fmt(mu,2);$('kap').textContent='κ = 3/2 ± i·'+fmt(mu,2);msg='Heavy field (m l > 3/2). ν is imaginary, so the field keeps oscillating even at late times, at frequency '+fmt(mu,2)+' per l, while friction shrinks the swings as e^(−3T/2).'}
+    $('modeMsg').textContent=msg}
+  ms.addEventListener('input',mdraw);ks.addEventListener('input',mdraw);sc.addEventListener('change',mdraw);addEventListener('resize',mdraw);
+  [].forEach.call(document.querySelectorAll('[data-m]'),function(b){b.addEventListener('click',function(){ms.value=b.dataset.m;mdraw()})});
+  mdraw();
+}
+
+/* ---------- correlation lab ---------- */
+var cc=$('corrCanvas');
+if(cc){var cctx=cc.getContext('2d'),ns=$('nuS');
+  function cdraw(){
+    var nu=+ns.value,slope=2*nu-3,s=fit(cc),W=s[0],H=s[1];cctx.clearRect(0,0,W,H);
+    var padL=54*dpr,padR=16*dpr,padT=16*dpr,padB=36*dpr,pw=W-padL-padR,ph=H-padT-padB;
+    function X(lr){return padL+(lr+1)/3*pw}/* log10 r from -1 to 2 */
+    function Y(lc){return padT+ph/2-lc*ph/2/3}/* log10 C from -3 to 3, centred on 0 at r=1 */
+    cctx.strokeStyle='#E2E8F0';cctx.lineWidth=1*dpr;cctx.fillStyle='#64748B';cctx.font=(11*dpr)+'px Inter,sans-serif';cctx.textAlign='center';
+    for(var e=-1;e<=2;e++){cctx.beginPath();cctx.moveTo(X(e),padT);cctx.lineTo(X(e),padT+ph);cctx.stroke();cctx.fillText(e===0?'1':'10^'+e,X(e),padT+ph+16*dpr)}
+    cctx.fillText('separation |x − y|  (log scale)',padL+pw/2,padT+ph+31*dpr);
+    function line(sl,col,w,dash){cctx.setLineDash(dash||[]);cctx.beginPath();cctx.moveTo(X(-1),Y(-sl*-1*-1));
+      var y1=Y(sl*(-1)),y2=Y(sl*2);cctx.moveTo(X(-1),y1);cctx.lineTo(X(2),y2);cctx.strokeStyle=col;cctx.lineWidth=w*dpr;cctx.stroke();cctx.setLineDash([])}
+    cctx.save();cctx.beginPath();cctx.rect(padL,padT,pw,ph);cctx.clip();
+    line(-2,'#94A3B8',2.4,[7*dpr,6*dpr]);
+    line(slope,'#7C3AED',3.4);
+    cctx.restore();
+    cctx.textAlign='left';cctx.fillStyle='#64748B';cctx.fillText('early times: ∝ 1/r²',X(-0.95),Y(-2*-1)-8*dpr);
+    cctx.fillStyle='#6D28D9';cctx.fillText('late times: ∝ r^'+fmt(slope,2),X(0.55),Y(slope*1.1)-10*dpr);
+    $('nuV').textContent=fmt(nu,2);$('mlV').textContent=fmt(Math.sqrt(2.25-nu*nu),2);$('slV').textContent=fmt(slope,2);
+    $('corrMsg').textContent=nu>1.49?'Massless limit (ν = 3/2): the exponent is 0, so the correlation does not fade with separation. Fluctuations laid down early stay correlated at every scale.':(nu<0.9?'A fairly heavy field: correlations fall off quickly with distance.':'A light field: correlations fall off slowly, much more gently than the 1/r² of the early-time regime.')}
+  ns.addEventListener('input',cdraw);addEventListener('resize',cdraw);cdraw();
+}
+
+/* ---------- reveal bits, TOC, lightbox ---------- */
+var links=[].slice.call(document.querySelectorAll('.pj-toc a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-20% 0px -65% 0px'});
+  secs.forEach(function(s){s&&io.observe(s)})}
+var lb=$('lightbox'),li=lb.querySelector('img');
+[].forEach.call(document.querySelectorAll('.pj-fig'),function(f){f.addEventListener('click',function(e){if(e.target.closest('button'))return;var im=f.querySelector('img');li.src=im.src;li.alt=im.alt;lb.classList.add('open')})});
+lb.addEventListener('click',function(){lb.classList.remove('open')});
+addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open')});
+})();
+
+</script>
+    </main>
+
+    <footer class="border-t border-gray-200 py-10 text-center mt-20">
+        <p class="text-sm text-gray-500"> 
+            &copy; <span id="currentYear"></span> Riddhiman Bhattacharya. All rights reserved.
+        </p>
+        <p class="text-xs text-gray-400 mt-2">
+            Built with <a href="https://tailwindcss.com/" class="hover:text-[#00AFFF]">Tailwind CSS</a>.
+            Last updated: June, 2025.
+        </p>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        const menuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuButton.addEventListener('click', () => {
+            const expanded = menuButton.getAttribute('aria-expanded') === 'true' || false;
+            menuButton.setAttribute('aria-expanded', !expanded);
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
