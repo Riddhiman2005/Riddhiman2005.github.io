@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riddhiman Bhattacharya - Double Field Theory and the Double Copy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F9FAFB; color: #1F2937; }
+        .font-jetbrains-mono { font-family: 'JetBrains Mono', monospace; }
+        .sticky-header { position: sticky; top: 0; z-index: 50; background-color: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #E5E7EB; }
+        .nav-link { @apply px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors; }
+        .nav-link-active { @apply bg-[#00AFFF] text-white hover:bg-[#0095DD] hover:text-white; }
+        .section-title-main { @apply text-3xl font-bold mb-12 text-center relative text-gray-900; }
+        .section-title-main::after { content: ''; @apply block w-20 h-1 bg-[#00AFFF] mx-auto mt-3 rounded; }
+    </style>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { 'theme-primary-bg': '#F9FAFB', 'theme-card-bg': '#FFFFFF', 'theme-text-primary': '#1F2937', 'theme-text-secondary': '#4B5563', 'theme-accent': '#00AFFF', 'theme-accent-hover': '#0095DD', 'theme-secondary-accent': '#F5A623', 'theme-border': '#E5E7EB' }, fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'], } } } }
+    </script>
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body class="antialiased">
+
+    <header id="header" class="sticky-header">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-gray-900">Riddhiman Bhattacharya</a>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="research.html" class="nav-link">Research</a>
+                        <a href="projects.html" class="nav-link nav-link-active">Projects</a>
+                        <a href="publications.html" class="nav-link">Publications</a>
+                        <a href="experiences.html" class="nav-link">Experiences</a>
+                        <a href="misc.html" class="nav-link">Misc.</a>
+                    </div>
+                </div>
+                <div class="sm:hidden"> 
+                    <button type="button" class="text-gray-500 hover:text-gray-700 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false" id="mobile-menu-button">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div class="sm:hidden hidden bg-white border-b border-gray-200" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block nav-link">Home</a>
+                <a href="research.html" class="block nav-link">Research</a>
+                <a href="projects.html" class="block nav-link nav-link-active">Projects</a>
+                <a href="publications.html" class="block nav-link">Publications</a>
+                <a href="experiences.html" class="block nav-link">Experiences</a>
+                <a href="misc.html" class="block nav-link">Misc.</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+<style>
+.pj-crumb{font-size:.85rem;color:#6B7280;margin-bottom:1.25rem}
+.pj-crumb a{color:#0077B3}.pj-crumb a:hover{text-decoration:underline}
+.pj-hero{position:relative;overflow:hidden;border-radius:24px;padding:2.5rem 2.25rem;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(240,248,255,.75));border:1px solid rgba(0,175,255,.25);box-shadow:0 24px 50px -28px rgba(0,119,179,.45)}
+.pj-hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.pj-hero>*:not(canvas){position:relative}
+.pj-kicker{display:inline-block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#0077B3;background:rgba(0,175,255,.12);padding:.3rem .75rem;border-radius:999px}
+.pj-title{font-size:clamp(1.75rem,3.4vw,2.9rem);line-height:1.15;font-weight:800;color:#0F172A;margin:1rem 0 1.1rem;max-width:62rem}
+.pj-chip{display:inline-block;font-size:.8rem;font-weight:500;padding:.3rem .8rem;border-radius:999px;background:#fff;border:1px solid rgba(0,175,255,.35);color:#0077B3;margin:0 .4rem .4rem 0}
+.pj-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;margin-top:1.6rem}
+.pj-meta div{background:rgba(255,255,255,.8);border:1px solid #E5E7EB;border-radius:14px;padding:.85rem 1rem}
+.pj-meta dt{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:#6B7280}
+.pj-meta dd{margin:.2rem 0 0;font-weight:600;color:#111827;font-size:.95rem}
+.pj-btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.pj-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.2rem;border-radius:10px;font-weight:600;font-size:.9rem;border:2px solid #00AFFF;color:#0077B3;background:#fff;transition:transform .25s,box-shadow .25s}
+.pj-btn.primary{background:#00AFFF;color:#fff}
+.pj-btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px -10px rgba(0,175,255,.55)}
+.pj-btn[aria-disabled=true]{border-color:#CBD5E1;color:#94A3B8;background:#F8FAFC;cursor:not-allowed;box-shadow:none;transform:none}
+.pj-layout{display:grid;gap:3rem;margin-top:3rem}
+@media(min-width:1024px){.pj-layout{grid-template-columns:15rem minmax(0,1fr)}}
+.pj-toc{display:none}
+@media(min-width:1024px){.pj-toc{display:block;position:sticky;top:6rem;align-self:start}}
+.pj-toc p{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:#6B7280;margin:0 0 .75rem}
+.pj-toc a{display:block;padding:.45rem .9rem;border-left:3px solid #E5E7EB;font-size:.9rem;color:#4B5563;transition:all .2s}
+.pj-toc a:hover{color:#0077B3;border-color:#7DD3FC}
+.pj-toc a.on{color:#0077B3;font-weight:600;border-color:#00AFFF;background:linear-gradient(90deg,rgba(0,175,255,.1),transparent)}
+.pj-sec{margin-bottom:4rem;scroll-margin-top:6rem}
+.pj-sec h2{font-size:1.65rem;font-weight:700;color:#0F172A;margin:0 0 1rem;display:flex;align-items:center;gap:.7rem}
+.pj-sec h2::before{content:"";width:.5rem;height:1.8rem;border-radius:4px;background:linear-gradient(#00AFFF,#7C5CFF)}
+.pj-sec p{color:#374151;line-height:1.85;font-size:1.04rem;margin:0 0 1rem}
+.pj-callout{border-left:4px solid #00AFFF;background:rgba(255,255,255,.75);border-radius:0 14px 14px 0;padding:1rem 1.25rem;color:#374151;line-height:1.75}
+.pj-cards{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:1.25rem}
+.pj-card{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:1.25rem 1.3rem;transition:transform .3s,box-shadow .3s,border-color .3s}
+.pj-card:hover{transform:translateY(-5px);border-color:rgba(0,175,255,.45);box-shadow:0 18px 36px -14px rgba(0,175,255,.35)}
+.pj-card h3{font-weight:700;color:#0F172A;margin:.4rem 0 .35rem}
+.pj-card p{font-size:.95rem;line-height:1.7;margin:0;color:#4B5563}
+.pj-ico{width:2.4rem;height:2.4rem;border-radius:12px;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,#00AFFF,#7C5CFF)}
+.pj-steps{position:relative;margin:1.5rem 0 0;padding:0;list-style:none}
+.pj-steps::before{content:"";position:absolute;left:1.2rem;top:.5rem;bottom:.5rem;width:3px;background:linear-gradient(#00AFFF,#7C5CFF,#F5A623);border-radius:3px;transform-origin:top;animation:grow 1.4s ease both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.pj-steps li{position:relative;padding:0 0 1.6rem 4rem}
+.pj-steps li b{position:absolute;left:0;top:0;width:2.5rem;height:2.5rem;border-radius:50%;background:#fff;border:3px solid #00AFFF;display:grid;place-items:center;font-weight:700;color:#0077B3;box-shadow:0 8px 18px -8px rgba(0,175,255,.6)}
+.pj-steps h3{font-weight:700;color:#0F172A;margin:0 0 .25rem}
+.pj-steps p{margin:0;font-size:.98rem;line-height:1.7}
+.pj-demo{background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:1.25rem;box-shadow:0 18px 40px -24px rgba(15,23,42,.35)}
+.pj-demo canvas{width:100%;display:block;border-radius:12px;background:#0B1220}
+.pj-readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.75rem;margin:1rem 0}
+.pj-readout div{background:#F8FAFC;border-radius:12px;padding:.6rem .9rem}
+.pj-readout small{display:block;color:#6B7280;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em}
+.pj-readout strong{font-size:1.25rem;color:#0F172A}
+.pj-demo input[type=range]{width:100%;accent-color:#00AFFF}
+.pj-gal{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr))}
+.pj-fig{margin:0;background:#fff;border:1px solid #E5E7EB;border-radius:18px;overflow:hidden;transition:transform .3s,box-shadow .3s;cursor:zoom-in}
+.pj-fig:hover{transform:translateY(-5px);box-shadow:0 20px 40px -18px rgba(0,175,255,.4)}
+.pj-fig img{width:100%;display:block}
+.pj-fig figcaption{padding:.9rem 1.1rem 1.1rem;font-size:.9rem;line-height:1.6;color:#4B5563;border-top:1px solid #F1F5F9}
+.pj-fig figcaption b{color:#0F172A}
+.pj-refs{counter-reset:r;list-style:none;padding:0;margin:0}
+.pj-refs li{counter-increment:r;position:relative;padding:.7rem 0 .7rem 2.6rem;border-bottom:1px solid #E5E7EB;color:#374151;line-height:1.65;font-size:.95rem}
+.pj-refs li::before{content:"[" counter(r) "]";position:absolute;left:0;color:#0077B3;font-weight:700}
+.pj-refs a{color:#0077B3;text-decoration:underline}
+.pj-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+#lightbox{position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.86);display:none;align-items:center;justify-content:center;padding:2rem;cursor:zoom-out}
+#lightbox.open{display:flex;animation:rise .3s both}
+#lightbox img{max-width:min(1100px,100%);max-height:100%;border-radius:14px;background:#fff}
+
+.pj-formula{display:flex;flex-wrap:wrap;align-items:stretch;gap:.75rem;margin:1.25rem 0}
+.pj-formula .t{flex:1 1 9rem;background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:.8rem 1rem;text-align:center}
+.pj-formula .t small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:#6B7280}
+.pj-formula .t strong{display:block;font-size:1.35rem;color:#0F172A;margin-top:.15rem}
+.pj-formula .op{align-self:center;font-size:1.6rem;font-weight:700;color:#00AFFF}
+.pj-formula .res{background:linear-gradient(135deg,#00AFFF,#7C5CFF);border:none}
+.pj-formula .res small,.pj-formula .res strong{color:#fff}
+.pj-bars{margin-top:1.25rem;background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:1.1rem 1.25rem}
+.pj-bar{margin:.6rem 0}.pj-bar span{display:flex;justify-content:space-between;font-size:.88rem;color:#374151;margin-bottom:.3rem}
+.pj-bar i{display:block;height:.8rem;border-radius:99px;background:#EEF2F7;position:relative;overflow:hidden}
+.pj-bar i::after{content:"";position:absolute;inset:0;width:var(--w,0%);border-radius:99px;background:linear-gradient(90deg,#00AFFF,#7C5CFF);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.pj-bar.go i::after{width:var(--to)}
+.pj-stats{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin:1.25rem 0}
+.pj-stat{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:1.1rem 1.2rem;transition:transform .3s,box-shadow .3s}
+.pj-stat:hover{transform:translateY(-5px);box-shadow:0 18px 36px -14px rgba(0,175,255,.35)}
+.pj-stat strong{display:block;font-size:2.2rem;line-height:1.1;font-weight:800;background:linear-gradient(90deg,#00AFFF,#7C5CFF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pj-stat span{font-size:.88rem;color:#4B5563;line-height:1.5;display:block;margin-top:.3rem}
+.pj-lab{background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:1.4rem;box-shadow:0 18px 40px -24px rgba(15,23,42,.35)}
+.pj-lab label{font-size:.8rem;font-weight:600;color:#374151}
+.pj-lab input[type=text]{width:100%;margin-top:.35rem;padding:.8rem 1rem;border:2px solid #CBD5E1;border-radius:12px;font:600 1.1rem 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;outline:none;transition:border-color .2s,box-shadow .2s}
+.pj-lab input[type=text]:focus{border-color:#00AFFF;box-shadow:0 0 0 4px rgba(0,175,255,.18)}
+.pj-ex{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0}
+.pj-ex button{font:500 .85rem 'JetBrains Mono',ui-monospace,monospace;padding:.35rem .75rem;border-radius:999px;border:1px solid rgba(0,175,255,.4);background:#F0F9FF;color:#0077B3;cursor:pointer;transition:all .2s}
+.pj-ex button:hover{background:#00AFFF;color:#fff;transform:translateY(-2px)}
+.pj-err{color:#DC2626;font-size:.88rem;min-height:1.2rem;margin-top:.4rem}
+.pj-fig.contain img{background:#fff;padding:1rem;max-height:20rem;object-fit:contain}
+
+.pj-sec>p,.pj-sec>ul,.pj-sec>ol.plain{max-width:54rem}
+.pj-sec h3{font-size:1.2rem;font-weight:700;color:#0F172A;margin:2.2rem 0 .6rem}
+.pj-sec ul.plain,.pj-sec ol.plain{color:#374151;line-height:1.8;padding-left:1.3rem}
+.pj-sec li{margin-bottom:.45rem}
+.pj-sec code{background:#EEF6FF;color:#0B5E8E;padding:.1rem .4rem;border-radius:6px;font-size:.92em}
+.pj-article{min-width:0}
+.fig-row{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));margin:1.5rem 0;align-items:start}
+.fig-row.two{grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));max-width:48rem}
+.fig-row.five{grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr))}
+.fig-row.four{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+.fig-row .pj-fig img,.pj-fig.cube img{max-height:13.5rem;object-fit:contain}
+.pj-fig img{background:#fff;padding:.7rem}
+.pj-fig.wide{margin:1.5rem 0;max-width:42rem}.pj-fig.wide img{max-height:none}
+.pj-fig.mid{margin:1.5rem 0;max-width:34rem}
+.pj-fig.tall img{max-height:20rem}
+.try,.pj-sec .try{font:600 .85rem Inter,system-ui,sans-serif;padding:.45rem .95rem;border-radius:999px;border:1.5px solid #00AFFF;background:#fff;color:#0077B3;cursor:pointer;margin:.2rem .4rem .2rem 0;transition:all .2s}
+.try:hover{background:#00AFFF;color:#fff;transform:translateY(-2px)}
+.rules{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));margin:1.25rem 0;max-width:60rem}
+.rules div{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:1rem 1.1rem;transition:transform .3s,box-shadow .3s}
+.rules div:hover{transform:translateY(-4px);box-shadow:0 16px 30px -16px rgba(0,175,255,.4)}
+.rules b{display:block;color:#0077B3;margin-bottom:.25rem}.rules p{margin:0;font-size:.93rem;line-height:1.6;color:#4B5563}
+.clockbox{display:grid;gap:1rem;grid-template-columns:minmax(0,17rem) 1fr;align-items:center;background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:1rem 1.25rem;max-width:44rem;margin:1.25rem 0}
+@media(max-width:640px){.clockbox{grid-template-columns:1fr}}
+#clockSvg{width:100%;max-width:17rem;margin:0 auto;display:block}
+#clockSvg .edge{stroke:#64748B;stroke-width:2.4}
+#clockSvg .node{fill:#fff;stroke:#00AFFF;stroke-width:3;transition:all .3s}
+#clockSvg .node.on{fill:#00AFFF}
+#clockSvg text{font:700 17px Inter,sans-serif;fill:#0F172A;pointer-events:none}
+#clockSvg .node.on+text{fill:#fff}
+#clockMsg{font-weight:600;color:#0F172A;min-height:3rem;margin:.2rem 0 .6rem}
+.play{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);margin:1.5rem 0}
+@media(max-width:960px){.play{grid-template-columns:1fr}}
+.play-stage{position:relative;background:linear-gradient(160deg,#0B1220,#16233f);border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -28px rgba(15,23,42,.7)}
+.play-stage canvas{display:block;width:100%;aspect-ratio:1/1;touch-action:none;cursor:grab}
+.play-hint{position:absolute;left:1rem;bottom:.8rem;font-size:.75rem;color:#93A3BD}
+.play-panel{background:#fff;border:1px solid #E5E7EB;border-radius:22px;padding:1.2rem 1.3rem}
+.play-panel h4{margin:0 0 .5rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#6B7280;font-weight:600}
+.mv{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;margin-bottom:.8rem}
+.mv button{font:700 1rem 'JetBrains Mono',ui-monospace,monospace;padding:.6rem 0;border-radius:10px;border:1.5px solid #CBD5E1;background:#F8FAFC;color:#0F172A;cursor:pointer;transition:all .15s}
+.mv button:hover{background:#00AFFF;border-color:#00AFFF;color:#fff;transform:translateY(-2px)}
+.pbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 1rem}
+.pbtns button{font:600 .85rem Inter,sans-serif;padding:.5rem 1rem;border-radius:10px;border:2px solid #00AFFF;background:#fff;color:#0077B3;cursor:pointer;transition:all .2s}
+.pbtns button.pri{background:#00AFFF;color:#fff}
+.pbtns button:hover{transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(0,175,255,.6)}
+.runrow{display:flex;gap:.5rem;margin:.3rem 0}
+.runrow input{flex:1;min-width:0;padding:.55rem .8rem;border:2px solid #CBD5E1;border-radius:10px;font:600 .95rem 'JetBrains Mono',ui-monospace,monospace;outline:none}
+.runrow input:focus{border-color:#00AFFF}
+.xvec{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.3rem 0 .6rem}
+.xv{border-radius:10px;padding:.35rem .4rem;text-align:center;background:#F1F5F9;transition:background .3s}
+.xv small{display:block;font-size:.62rem;color:#64748B}.xv b{font-size:1.15rem;color:#0F172A}
+.xv.x1{background:#DBEAFE}.xv.x2{background:#FDE68A}
+.kv{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-top:1px solid #F1F5F9;font-size:.9rem;color:#374151}
+.kv b{color:#0F172A;text-align:right}.kv .ok{color:#059669}
+#solveOut{margin-top:.6rem;padding:.7rem .9rem;background:#F0F9FF;border-radius:12px;font-size:.92rem;color:#0F172A;min-height:1.5rem}
+#solveOut span{color:#4B5563;font-size:.85rem}
+.logchart{background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:1.2rem 1.3rem;max-width:56rem;margin:1.25rem 0}
+.lrow{margin:.9rem 0}.lrow span{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.88rem;color:#374151;margin-bottom:.3rem}
+.ltrack{position:relative;height:.95rem;border-radius:99px;background:#EEF2F7;overflow:hidden}
+.lbar{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#00AFFF,#7C5CFF);transition:width 1.8s cubic-bezier(.2,.7,.2,1)}
+.lbar.go{width:var(--to)}
+.laxis{display:flex;justify-content:space-between;font-size:.72rem;color:#6B7280;margin-top:.4rem}
+.calc{background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:1.1rem 1.3rem;max-width:44rem;margin:1.25rem 0}
+.calc select{padding:.4rem .7rem;border:2px solid #CBD5E1;border-radius:10px;font:600 .95rem Inter,sans-serif;margin:0 .3rem}
+.calc .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem;margin-top:.8rem}
+.calc .res div{background:#F8FAFC;border-radius:12px;padding:.7rem .9rem}.calc small{display:block;color:#6B7280;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}.calc strong{font-size:1.2rem;color:#0F172A}
+.treeT{width:100%;max-width:54rem;border-collapse:collapse;margin:1rem 0;font-size:.92rem;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #E5E7EB}
+.treeT th,.treeT td{padding:.65rem .8rem;text-align:left;border-bottom:1px solid #F1F5F9}.treeT th{background:#F8FAFC;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#6B7280}
+.treeT tr:last-child td{border:0}.treeT tr.best td{background:#F0FDF4;font-weight:600}
+.treeT{display:block;overflow-x:auto}
+.histbox{background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:1.2rem 1.3rem;max-width:56rem;margin:1.25rem 0}
+.histtabs{display:flex;gap:.5rem;margin:.5rem 0 1rem}
+.histtabs button{font:600 .85rem Inter,sans-serif;padding:.4rem .9rem;border-radius:999px;border:1.5px solid #CBD5E1;background:#fff;cursor:pointer;color:#475569}
+.histtabs button.on{background:#00AFFF;border-color:#00AFFF;color:#fff}
+#histBars{display:flex;align-items:flex-end;gap:.35rem;height:15rem;padding-top:.5rem}
+.hb{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.62rem;color:#64748B}
+.hb i{display:block;width:100%;height:0;border-radius:6px 6px 0 0;background:linear-gradient(#7C5CFF,#00AFFF);transition:height 1.1s cubic-bezier(.2,.7,.2,1)}
+#histBars.go .hb i{height:var(--h)}
+.hb .hl{font-weight:700;color:#0F172A;font-size:.8rem;margin-top:.25rem;order:3}.hb .hn{order:0;margin-bottom:.2rem;writing-mode:horizontal-tb;font-size:.58rem}
+.pj-hero .lead{font-size:1.15rem;line-height:1.75;color:#334155;max-width:50rem;margin:.2rem 0 1.1rem}
+#bgCube{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.pj-hero{background:linear-gradient(135deg,rgba(255,255,255,.80),rgba(240,248,255,.60))!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pj-sec p,.pj-sec li{text-shadow:0 0 10px rgba(246,249,254,.95),0 0 3px rgba(246,249,254,.9)}
+.pj-lab{max-width:46rem;box-sizing:border-box}.pj-lab input[type=text],.runrow input,.calc select{box-sizing:border-box}
+.pat{display:flex;flex-direction:column;gap:.4rem}.pat code{display:block;font-size:.8rem;word-break:break-word}
+
+.eq{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:.85rem 1.2rem;margin:1rem 0;text-align:center;font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:1.12rem;color:#0F172A;overflow-x:auto;max-width:44rem}
+.eq small{float:right;color:#94A3B8;font-family:Inter,sans-serif;font-size:.75rem}
+.panel{background:#fff;border:1px solid #E5E7EB;border-radius:22px;padding:1.2rem 1.3rem;box-shadow:0 18px 40px -26px rgba(15,23,42,.4);margin:1.25rem 0;max-width:58rem}
+.panel canvas{width:100%;display:block;border-radius:14px}
+#hypCanvas{height:22rem;background:linear-gradient(160deg,#0B1220,#16233f);touch-action:none;cursor:grab}
+#modeCanvas{height:20rem;background:#fff;border:1px solid #E5E7EB}
+#corrCanvas{height:17rem;background:#fff;border:1px solid #E5E7EB}
+#penrose{width:100%;max-width:31rem;display:block;margin:.3rem auto;touch-action:none;cursor:crosshair}
+.sl{display:flex;align-items:center;gap:.8rem;margin:.7rem 0;flex-wrap:wrap}
+.sl label{min-width:10rem;font-weight:600;font-size:.9rem;color:#0F172A}
+.sl input[type=range]{flex:1;min-width:10rem;accent-color:#00AFFF}
+.sl select{padding:.35rem .6rem;border:2px solid #CBD5E1;border-radius:10px;font:600 .88rem Inter,sans-serif}
+.msg{background:#F0F9FF;border-radius:12px;padding:.7rem .95rem;margin-top:.7rem;color:#0F172A;font-size:.95rem;line-height:1.6}
+.pj-hero .authors{margin:.2rem 0 1rem;color:#0F172A;font-weight:600;font-size:1.02rem}
+.pj-hero .authors small{display:block;font-weight:400;color:#64748B;font-size:.85rem;margin-top:.15rem}
+#bgField{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.pj-sec p,.pj-sec li{text-shadow:0 0 10px rgba(246,249,254,.95),0 0 3px rgba(246,249,254,.9)}
+.treeT td:first-child{font-weight:600;color:#0F172A}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+
+@keyframes flash{0%{background:#DBEAFE;transform:scale(1.015)}100%{background:#fff;transform:none}}
+.eq.flash{animation:flash .9s ease both}
+@keyframes swapGlow{0%,100%{box-shadow:none}40%{box-shadow:0 0 0 4px rgba(245,166,35,.5)}}
+tr.swap td.cn{animation:swapGlow 1.5s ease}
+.stepper{background:#fff;border:1px solid #E5E7EB;border-radius:22px;padding:1.3rem 1.4rem;box-shadow:0 18px 40px -26px rgba(15,23,42,.4);margin:1.25rem 0;max-width:58rem}
+.stepper .no{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#6B7280;font-weight:600}
+.stepper h3{margin:.3rem 0 .6rem!important;font-size:1.3rem!important}
+.stepper .eq{max-width:none;margin:.6rem 0}
+#stepDots{display:flex;gap:.4rem;margin:.8rem 0}
+#stepDots i{width:.9rem;height:.9rem;border-radius:50%;background:#E5E7EB;cursor:pointer;transition:all .3s}
+#stepDots i.on{background:linear-gradient(135deg,#00AFFF,#7C5CFF)}
+.stepper button:disabled{opacity:.4;cursor:not-allowed}
+#eGrid{display:grid;gap:.4rem;margin:.8rem 0;max-width:30rem}
+.ec{border-radius:10px;padding:.45rem .3rem;text-align:center;transition:background .4s}
+.ec small{display:block;font-size:.62rem;color:#475569}.ec b{font-size:1rem;color:#0F172A}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.tabs button{font:600 .85rem Inter,sans-serif;padding:.4rem .9rem;border-radius:999px;border:1.5px solid #CBD5E1;background:#fff;cursor:pointer;color:#475569}
+.tabs button.on{background:#00AFFF;border-color:#00AFFF;color:#fff}
+.vecrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem;margin:.8rem 0}
+.vecrow div{background:#F8FAFC;border-radius:12px;padding:.6rem .85rem}.vecrow small{display:block;color:#6B7280;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em}.vecrow b{font-size:.95rem;color:#0F172A;word-break:break-word}
+.diagrams{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem;margin:1rem 0;max-width:40rem}
+.diagrams figure{margin:0;background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:.5rem;text-align:center;font-size:.82rem;color:#475569}
+.diagrams svg{width:100%;height:auto}
+.dc{display:block;margin:1.25rem 0;max-width:46rem;width:100%}
+.dc .flow{stroke-dasharray:6 6;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.glos{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin:1.25rem 0}
+.glos div{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:.9rem 1.05rem}.glos b{display:block;color:#0077B3;margin-bottom:.2rem}.glos p{margin:0;font-size:.92rem;line-height:1.6;color:#4B5563}
+.sl .val{min-width:3rem;text-align:right;font-weight:700;color:#0F172A}
+</style>
+<canvas id="bgField" aria-hidden="true"></canvas>
+<nav class="pj-crumb" aria-label="Breadcrumb"><a href="projects.html">Projects</a> &nbsp;/&nbsp; Double field theory and the double copy</nav>
+<header class="pj-hero">
+ <span class="pj-kicker">Research blog · Gauge theory &amp; gravity</span>
+ <h1 class="pj-title">Double Field Theory: Uniting Gauge and Gravity Theories Through the Double Copy of Yang-Mills</h1>
+ <div class="authors">Riddhiman Bhattacharya<small>Current Research in Statistics &amp; Mathematics, Vol. 2, Issue 1, pp. 71–76 · October 2023</small></div>
+ <p class="lead">Gravity is hard and gauge theory is simple, yet the two turn out to be secretly related: gravity behaves like gauge theory squared. This is the story of that “double copy”, and how it can be followed all the way down to the action of the theory.</p>
+ <div><span class="pj-chip">Double copy</span><span class="pj-chip">Double field theory</span><span class="pj-chip">Yang–Mills</span><span class="pj-chip">Gravity</span><span class="pj-chip">Colour–kinematics duality</span></div>
+ <div class="pj-btns"><a class="pj-btn primary" href="https://www.opastpublishers.com/open-access-articles/double-field-theory-uniting-gauge-and-gravity-theories-through-the-double-copy-of-yangmills.pdf" target="_blank" rel="noopener">Read the paper (PDF)</a><a class="pj-btn" href="#doublecopy">Try the toy double copy</a><a class="pj-btn" href="#ym">Projector lab</a><a class="pj-btn" href="#recipe">Follow the recipe</a><a class="pj-btn" href="#result">What’s inside the field?</a></div>
+</header>
+<div class="pj-layout">
+<aside class="pj-toc" aria-label="On this page"><p>On this page</p><a href="#story">The story</a><a href="#players">Meet the players</a><a href="#doublecopy">The double copy</a><a href="#gap">The missing piece</a><a href="#ym">Yang–Mills action</a><a href="#recipe">The swap</a><a href="#levelmatching">Two things to note</a><a href="#result">What comes out</a><a href="#found">What it tells us</a><a href="#references">References</a></aside>
+<div class="pj-article">
+
+<section class="pj-sec" id="story"><h2>One simple theory, one hard one, and a surprising bridge</h2>
+<p>Modern physics rests on two great pillars. One is <b>Einstein’s theory of gravity</b>, which describes how space and time bend. The other is <b>Yang–Mills theory</b>, a type of <i>gauge theory</i>. It describes the force-carrying particles of the Standard Model of particle physics, which together account for electromagnetism and the weak and strong nuclear forces.</p>
+<p>The two could hardly feel more different. Yang–Mills theory is a model of elegance: a remarkably successful quantum field theory with a compact set of rules. Gravity is the awkward one. Once you try to compute beyond the simplest approximation, the equations explode. Beyond the first correction, working out the ways particles interact (the “interaction vertices”) becomes, in the paper’s words, a nightmare.</p>
+<p>Now here is the surprise. Over the last decade or so, physicists have found that these two theories are tied together by a startling recipe, called the <b>double copy</b>. In a sense, <b>gravity is gauge theory squared</b>. If you know how to compute something in Yang–Mills theory, you can turn that into the corresponding gravity computation by a simple substitution.</p>
+<p>This paper explains that idea, and then takes it one level deeper. Originally the double copy was a statement about the outcomes of collisions (scattering amplitudes). Here we ask whether it can be seen in the <b>action</b> itself, the master formula that defines a theory. Following the approach of Díaz-Jaramillo, Hohm and Plefka (2022), the answer turns out to be yes, and what comes out is <b>double field theory</b>.</p>
+<div class="pj-callout"><b>In one sentence:</b> take the action of Yang–Mills theory, swap its “colour” for a second set of spacetime directions, and you get double field theory, a version of gravity that doesn’t depend on a chosen background.</div>
+</section>
+<section class="pj-sec" id="players"><h2>Meet the players</h2>
+<div class="glos">
+<div><b>Gauge theory</b><p>A theory built around a symmetry that acts locally, meaning independently at every point. The force-carrying particles (the gauge bosons) are the price of keeping that symmetry.</p></div>
+<div><b>Yang–Mills theory</b><p>The most important family of gauge theories. It describes the gauge bosons of the Standard Model. Not every gauge theory has the Yang–Mills form, but Yang–Mills is the workhorse.</p></div>
+<div><b>Colour</b><p>The internal label carried by gauge particles (the index “a” in the formulas). It has nothing to do with real colour; it is just bookkeeping for how particles are charged under the force.</p></div>
+<div><b>Kinematics</b><p>Everything about how particles move: their momenta and polarizations. Together with colour, it makes up a gauge-theory amplitude.</p></div>
+<div><b>Scattering amplitude</b><p>The number that tells you how likely a given collision of particles is to produce a given outcome. It is the main thing particle physicists compute.</p></div>
+<div><b>Gravity as a gauge theory</b><p>Gravity can also be seen as a gauge theory, with the freedom to relabel coordinates (diffeomorphisms) playing the role of the symmetry.</p></div>
+</div>
+<p>The two theories also share deeper features. They have similar symmetries, such as Lorentz symmetry and super-Poincaré symmetry in their supersymmetric versions. And an earlier, celebrated link between them is the holographic principle and the AdS/CFT correspondence, where a gravity theory in one space is equivalent to a gauge theory on its boundary. The double copy is a different bridge, and a very concrete one.</p>
+</section>
+<section class="pj-sec" id="doublecopy"><h2>The double copy, step by step</h2>
+<p>The double copy was developed by Bern, Carrasco and Johansson (BCJ) and others, and its roots go back to the Kawai–Lewellen–Tye (KLT) relations from string theory. Here is the idea at the level of amplitudes.</p>
+<p>Take a gauge theory amplitude in which every particle carries “adjoint” colour, like the gluons of pure Yang–Mills theory. It can be organised as a sum over <b>cubic diagrams</b>: pictures in which every vertex joins exactly three lines. For four particles there are three of them:</p>
+<div class="diagrams"><figure><svg viewBox="0 0 120 90" role="img" aria-label="s-channel diagram"><g stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"><line x1="42" y1="45" x2="78" y2="45" stroke="#7C5CFF" stroke-width="3.2"/><line x1="42" y1="45" x2="14" y2="16"/><line x1="42" y1="45" x2="14" y2="74"/><line x1="78" y1="45" x2="106" y2="16"/><line x1="78" y1="45" x2="106" y2="74"/></g><g font-size="11" font-weight="700" fill="#0077B3" text-anchor="middle"><text x="8" y="14">1</text><text x="8" y="84">2</text><text x="112" y="14">3</text><text x="112" y="84">4</text></g></svg>s-channel</figure><figure><svg viewBox="0 0 120 90" role="img" aria-label="t-channel diagram"><g stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"><line x1="42" y1="45" x2="78" y2="45" stroke="#7C5CFF" stroke-width="3.2"/><line x1="42" y1="45" x2="14" y2="16"/><line x1="42" y1="45" x2="14" y2="74"/><line x1="78" y1="45" x2="106" y2="16"/><line x1="78" y1="45" x2="106" y2="74"/></g><g font-size="11" font-weight="700" fill="#0077B3" text-anchor="middle"><text x="8" y="14">1</text><text x="8" y="84">4</text><text x="112" y="14">2</text><text x="112" y="84">3</text></g></svg>t-channel</figure><figure><svg viewBox="0 0 120 90" role="img" aria-label="u-channel diagram"><g stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"><line x1="42" y1="45" x2="78" y2="45" stroke="#7C5CFF" stroke-width="3.2"/><line x1="42" y1="45" x2="14" y2="16"/><line x1="42" y1="45" x2="14" y2="74"/><line x1="78" y1="45" x2="106" y2="16"/><line x1="78" y1="45" x2="106" y2="74"/></g><g font-size="11" font-weight="700" fill="#0077B3" text-anchor="middle"><text x="8" y="14">1</text><text x="8" y="84">3</text><text x="112" y="14">2</text><text x="112" y="84">4</text></g></svg>u-channel</figure></div>
+<p>Each diagram <i>i</i> contributes three ingredients. A <b>colour factor</b> c<sub>i</sub>, a <b>kinematic numerator</b> n<sub>i</sub>, and a <b>propagator</b> d<sub>i</sub> (the denominator that comes from the internal line). The amplitude is their sum:</p>
+<div class="eq">A<sub>YM</sub> = Σ<sub>i</sub> c<sub>i</sub> n<sub>i</sub> / d<sub>i</sub><small>(2)</small></div>
+<p>Now comes the magic. The colour factors obey a rule called the <b>Jacobi identity</b>: for three diagrams that are related to each other, c<sub>i</sub> + c<sub>j</sub> + c<sub>k</sub> = 0. The <b>colour–kinematics duality</b> says the kinematic numerators can be chosen to obey the very same rule, n<sub>i</sub> + n<sub>j</sub> + n<sub>k</sub> = 0, and to flip sign when the colour factor does.</p>
+<div class="eq">c<sub>i</sub> + c<sub>j</sub> + c<sub>k</sub> = 0 &nbsp;⇒&nbsp; n<sub>i</sub> + n<sub>j</sub> + n<sub>k</sub> = 0, &nbsp;&nbsp; c<sub>i</sub> → −c<sub>i</sub> ⇒ n<sub>i</sub> → −n<sub>i</sub><small>(3)</small></div>
+<p>When the numerators follow the same rules as the colours, you are allowed to <i>replace the colour factors by a second copy of the numerators</i>. The result is a gravity amplitude:</p>
+<div class="eq">A<sub>gravity</sub> = Σ<sub>i</sub> n<sub>i</sub> n<sub>i</sub> / d<sub>i</sub><small>(4)</small></div>
+<svg class="dc" viewBox="0 0 560 130" role="img" aria-label="Replacing the colour factor c by a second copy of the kinematic factor n turns a gauge-theory amplitude into a gravity amplitude">
+<rect x="8" y="30" width="210" height="70" rx="14" fill="#fff" stroke="#00AFFF" stroke-width="2.5"/><text x="113" y="58" text-anchor="middle" font-size="13" fill="#475569" font-weight="600">Yang–Mills</text><text x="113" y="84" text-anchor="middle" font-size="18" fill="#0F172A" font-family="Georgia,serif">Σ <tspan fill="#DB2777" font-weight="700">c</tspan><tspan>ᵢ</tspan> nᵢ / dᵢ</text>
+<line class="flow" x1="226" y1="65" x2="334" y2="65" stroke="#F5A623" stroke-width="3.5"/><polygon points="334,57 350,65 334,73" fill="#F5A623"/>
+<text x="288" y="50" text-anchor="middle" font-size="12" fill="#B45309" font-weight="600">replace c by n</text>
+<rect x="352" y="30" width="200" height="70" rx="14" fill="#fff" stroke="#7C5CFF" stroke-width="2.5"/><text x="452" y="58" text-anchor="middle" font-size="13" fill="#475569" font-weight="600">Gravity</text><text x="452" y="84" text-anchor="middle" font-size="18" fill="#0F172A" font-family="Georgia,serif">Σ <tspan fill="#0077B3" font-weight="700">n</tspan><tspan>ᵢ</tspan> nᵢ / dᵢ</text></svg>
+<h3>Try it: a toy double copy</h3>
+<p>Here is the recipe with numbers you can change. Pick the colour factors and the numerators. The third of each is fixed by the identity c₁ + c₂ + c₃ = 0 (and the same for n), so only two of each are free. Choose the three propagators. Then compare the Yang–Mills sum with the gravity sum. <b>These are made-up numbers, not a real physical amplitude</b>: the point is to see how the recipe works.</p>
+<div class="panel" id="ampLab">
+<div class="sl"><label for="c1">Colour c₁</label><input id="c1" type="range" min="-3" max="3" step="0.1" value="1"><span class="val" id="c1V"></span></div><div class="sl"><label for="c2">Colour c₂</label><input id="c2" type="range" min="-3" max="3" step="0.1" value="-2"><span class="val" id="c2V"></span></div>
+<div class="sl"><label for="n1">Kinematic n₁</label><input id="n1" type="range" min="-3" max="3" step="0.1" value="2"><span class="val" id="n1V"></span></div><div class="sl"><label for="n2">Kinematic n₂</label><input id="n2" type="range" min="-3" max="3" step="0.1" value="1"><span class="val" id="n2V"></span></div>
+<div class="sl"><label for="d1">Propagator d₁ (s)</label><input id="d1" type="range" min="0.5" max="4" step="0.1" value="1.5"><span class="val" id="d1V"></span></div><div class="sl"><label for="d2">Propagator d₂ (t)</label><input id="d2" type="range" min="0.5" max="4" step="0.1" value="2"><span class="val" id="d2V"></span></div><div class="sl"><label for="d3">Propagator d₃ (u)</label><input id="d3" type="range" min="0.5" max="4" step="0.1" value="3"><span class="val" id="d3V"></span></div>
+<div style="overflow-x:auto"><table class="treeT"><tr><th>Diagram</th><th>Colour c</th><th>Kinematic n</th><th>Propagator d</th><th>Yang–Mills term c·n/d</th><th>Gravity term n·n/d</th></tr>
+<tr id="swapRow"><td>s</td><td id="tc0"></td><td id="tn0" class="cn"></td><td id="td0"></td><td id="tym0"></td><td id="tgr0" class="cn"></td></tr>
+<tr><td>t</td><td id="tc1"></td><td id="tn1"></td><td id="td1"></td><td id="tym1"></td><td id="tgr1"></td></tr>
+<tr><td>u</td><td id="tc2"></td><td id="tn2"></td><td id="td2"></td><td id="tym2"></td><td id="tgr2"></td></tr></table></div>
+<div class="pj-readout"><div><small>Yang–Mills amplitude</small><strong id="Aym"></strong></div><div><small>Gravity amplitude (double copy)</small><strong id="Agr"></strong></div></div>
+<div class="msg" id="jac"></div>
+<div class="pbtns" style="margin-top:.7rem"><button type="button" id="btnSwap" class="pri">Swap colour for a second copy of kinematics</button></div>
+<div class="msg" id="swapMsg" hidden>The colour column c has been replaced by a second copy of n. The sum changes from Σ c·n/d to Σ n·n/d, and that is the gravity amplitude.</div></div>
+</section>
+<section class="pj-sec" id="gap"><h2>The missing piece: the action</h2>
+<p>There is a catch. Everything so far is about <i>amplitudes</i>, the answers you get after you have done the calculation. It says nothing directly about the <b>Lagrangian</b>, the compact formula at the heart of a theory from which all those amplitudes follow. For a long time it was unclear whether the double copy could be taken to that level. One often-quoted remark put the difficulty bluntly: no amount of fiddling with the Einstein–Hilbert action would ever make it look like the square of a Yang–Mills action.</p>
+<p>The paper by Díaz-Jaramillo, Hohm and Plefka showed a way. Replace the colour factors by a second set of kinematic factors <i>with their own momenta</i>. At quadratic and cubic order this gives <b>double field theory (DFT)</b>, in which momenta come in a doubled set, or equivalently, in position space, the theory lives on an enlarged set of coordinates. Along the way the “dilaton” of the theory, a scalar field, appears in a duality-invariant form. This paper walks through the quadratic part of that construction.</p>
+</section>
+<section class="pj-sec" id="ym"><h2>Step one: the Yang–Mills action</h2>
+<p>We start from a non-abelian gauge theory in D dimensions, with action</p>
+<div class="eq">S<sub>YM</sub> = −¼ ∫ d<sup>D</sup>x κ<sub>ab</sub> F<sup>μν a</sup> F<sup>b</sup><sub>μν</sub><small>(6)</small></div>
+<p>where A<sup>a</sup><sub>μ</sub> is the gauge field and F<sup>a</sup><sub>μν</sub> = ∂<sub>μ</sub>A<sup>a</sup><sub>ν</sub> − ∂<sub>ν</sub>A<sup>a</sup><sub>μ</sub> + g f<sup>a</sup><sub>bc</sub> A<sup>b</sup><sub>μ</sub>A<sup>c</sup><sub>ν</sub> is its field strength. The constants f<sup>a</sup><sub>bc</sub> are the structure constants of the gauge group, and κ<sub>ab</sub> is the Cartan–Killing form, which lets us raise and lower colour (adjoint) indices.</p>
+<p>The double copy needs just the <b>quadratic</b> part of the action, the piece with two fields. Expanding and integrating by parts gives</p>
+<div class="eq">S<sup>(2)</sup><sub>YM</sub> = ½ ∫ d<sup>D</sup>x κ<sub>ab</sub> A<sup>μ a</sup> ( □A<sup>b</sup><sub>μ</sub> − ∂<sub>μ</sub>∂<sub>ν</sub>A<sup>bν</sup> )<small>(9)</small></div>
+<p>To match the double-copy formalism we go to momentum space, where each field is a sum of waves with momentum k. The most useful object there is a <b>projector</b>:</p>
+<div class="eq">Π<sup>μν</sup>(k) = η<sup>μν</sup> − k<sup>μ</sup>k<sup>ν</sup> / k²<small>(10)</small></div>
+<p>Here η is the Minkowski metric. In momentum space the quadratic action is, up to conventions, just −½ k² A Π A. The projector has two key properties:</p>
+<div class="eq">Π<sup>μν</sup>(k) k<sub>ν</sub> = 0 &nbsp;&nbsp; and &nbsp;&nbsp; Π<sup>μν</sup>Π<sub>νρ</sub> = Π<sup>μ</sup><sub>ρ</sub><small>(11)</small></div>
+<p>The first one says that a change of the form δA<sub>μ</sub> = k<sub>μ</sub>λ (with λ any function) is invisible to the action. That is <b>gauge invariance</b>. The second says projecting twice is the same as projecting once. You can check both below with numbers of your own. Choose a momentum k and a field A, then add a gauge shift λk to A and watch what the projector does:</p>
+<div class="panel" id="projLab">
+<div class="sl"><label>Momentum k</label><span style="font-size:.85rem;color:#6B7280">four components, with the Minkowski metric (−, +, +, +)</span></div>
+<div class="sl"><label for="k0">k (time)</label><input id="k0" type="range" min="-2" max="2" step="0.1" value="0.5"><span class="val" id="k0V"></span></div><div class="sl"><label for="k1">k (x)</label><input id="k1" type="range" min="-2" max="2" step="0.1" value="1.2"><span class="val" id="k1V"></span></div><div class="sl"><label for="k2">k (y)</label><input id="k2" type="range" min="-2" max="2" step="0.1" value="0.4"><span class="val" id="k2V"></span></div><div class="sl"><label for="k3">k (z)</label><input id="k3" type="range" min="-2" max="2" step="0.1" value="-0.8"><span class="val" id="k3V"></span></div>
+<div class="sl"><label>Field A</label><span style="font-size:.85rem;color:#6B7280">one polarization vector with four components</span></div>
+<div class="sl"><label for="a0">A (time)</label><input id="a0" type="range" min="-2" max="2" step="0.1" value="0.3"><span class="val" id="a0V"></span></div><div class="sl"><label for="a1">A (x)</label><input id="a1" type="range" min="-2" max="2" step="0.1" value="1"><span class="val" id="a1V"></span></div><div class="sl"><label for="a2">A (y)</label><input id="a2" type="range" min="-2" max="2" step="0.1" value="-0.5"><span class="val" id="a2V"></span></div><div class="sl"><label for="a3">A (z)</label><input id="a3" type="range" min="-2" max="2" step="0.1" value="0.7"><span class="val" id="a3V"></span></div><div class="sl"><label for="lam">Gauge shift λ</label><input id="lam" type="range" min="-2" max="2" step="0.1" value="0.8"><span class="val" id="lamV"></span></div>
+<div class="pj-readout"><div><small>Squared length of the momentum</small><strong id="ksq"></strong></div></div>
+<div class="vecrow"><div><small>Projector applied to the momentum (should be zero)</small><b id="pk"></b></div><div><small>Projector applied to A</small><b id="pA"></b></div><div><small>Projector applied to A plus the gauge shift</small><b id="pAs"></b></div></div>
+<div class="pj-readout"><div><small>Largest difference between the last two</small><strong id="pdiff"></strong></div><div><small>Largest deviation from “projecting twice = once”</small><strong id="pidem"></strong></div></div>
+<div class="msg" id="projMsg"></div></div>
+</section>
+<section class="pj-sec" id="recipe"><h2>Step two: the swap</h2>
+<p>This is the heart of the paper. We turn the Yang–Mills action into a gravity action with two substitutions. First, <b>exchange the colour index</b> a for a second spacetime index, which we write with a bar, μ̄. That new index comes with its own momentum k̄. The gauge field A<sup>a</sup><sub>μ</sub>(k), with one colour and one spacetime index, becomes a doubled field e<sub>μμ̄</sub>(k, k̄) with two spacetime indices. Second, <b>replace the colour metric</b> κ<sub>ab</sub> by a projector in the barred space.</p>
+<p>The reason for the second substitution comes from the amplitude picture: colour factors are replaced by kinematic factors, and since the propagators scale as k², the propagator ends up doubled while the colour is gone. Step through the whole construction below:</p>
+<div class="stepper"><div class="no" id="stepNo"></div><h3 id="stepTitle"></h3><div class="eq" id="stepEq"></div><p id="stepTxt" style="margin:.4rem 0;max-width:none"></p><div id="stepDots"></div>
+<div class="pbtns"><button type="button" id="stepPrev">← Previous</button><button type="button" id="stepNext" class="pri">Next →</button></div></div>
+</section>
+<section class="pj-sec" id="levelmatching"><h2>Two things that need care</h2>
+<h3>Level matching</h3>
+<p>Because k and k̄ now sit side by side, we treat them symmetrically, just as the duality-symmetric string does. That leaves an ambiguity about which of k² or k̄² should stand in front of the action. The paper resolves it by imposing <b>k² = k̄²</b>. This echoes the level-matching condition of string theory, and it is a crucial ingredient: it is exactly what is needed to get double field theory, just as it is in pure DFT.</p>
+<h3>Bigger gauge freedom</h3>
+<p>The paper also notes that k = k̄ is not the only solution to consider. The action is invariant under a larger set of changes, δe<sub>μν̄</sub> = k<sub>μ</sub>λ̄<sub>ν̄</sub> + k̄<sub>ν̄</sub>λ<sub>μ</sub>, which brings in <b>two gauge parameters</b> that depend on the doubled momenta. So the doubled field has twice the gauge freedom of the original gauge field, one for each side.</p>
+</section>
+<section class="pj-sec" id="result"><h2>Step three: what comes out</h2>
+<p>After the swap, the action looks nearly like double field theory but has one stubborn term: the last one in step 6 of the recipe, with a 1/k² in front. In position space, that is a <b>non-local</b> term, meaning it couples fields at different points. The remedy is to introduce an <b>auxiliary scalar</b> φ, like the dilaton. Its equation of motion gives φ = (1/k²) k k̄ e, and putting that back in restores the original action, so nothing has been lost. And the extended action keeps its gauge invariance, with δφ = k<sub>μ</sub>λ<sup>μ</sup> + k̄<sub>μ̄</sub>λ̄<sup>μ̄</sup>.</p>
+<p>Transforming back to position space gives the final answer, with coordinates x and x̄ dual to k and k̄:</p>
+<div class="eq">S<sup>(2)</sup><sub>grav</sub> = ¼ ∫ d<sup>D</sup>x d<sup>D</sup>x̄ ( e<sub>μν̄</sub>□e<sup>μν̄</sup> + ∂<sub>μ</sub>e<sup>μν̄</sup>∂<sub>ρ</sub>e<sup>ρ</sup><sub>ν̄</sub> + ∂̄<sub>ν̄</sub>e<sup>μν̄</sup>∂̄<sub>σ̄</sub>e<sub>μ</sub><sup>σ̄</sup> − φ□φ + 2φ ∂<sub>μ</sub>∂̄<sub>ν̄</sub>e<sup>μν̄</sup> )<small>(23)</small></div>
+<p>with the constraint □ = ∂̄² and gauge transformations δe<sub>μν̄</sub> = ∂<sub>μ</sub>λ̄<sub>ν̄</sub> + ∂̄<sub>ν̄</sub>λ<sub>μ</sub>, δφ = ∂<sub>μ</sub>λ<sup>μ</sup> + ∂̄<sub>μ̄</sub>λ̄<sup>μ̄</sup>. This is precisely the standard <b>quadratic double field theory action</b>. It is also <b>background independent</b>: nothing in it refers to a chosen background geometry.</p>
+<h3>What is hiding inside the doubled field?</h3>
+<p>Set x = x̄ and, after suitable redefinitions of the fields, the action becomes the familiar free theory of <b>gravity, an antisymmetric tensor, and a dilaton</b>. Where do those three come from? The doubled field e<sub>μν̄</sub> is a table of numbers. Any such table splits uniquely into three parts: its symmetric, trace-free part (the graviton), its antisymmetric part (the antisymmetric tensor, or B-field), and its trace (a single number, the dilaton). This is standard linear algebra, not a result special to the paper, but it makes the content of the doubled field easy to see. Try it:</p>
+<div class="panel"><div class="sl"><label for="eDim">Spacetime dimension D = <b id="eD"></b></label><input id="eDim" type="range" min="2" max="6" step="1" value="4"></div>
+<div class="tabs" id="eTabs"><button class="on" data-v="full" type="button">Full field e</button><button data-v="grav" type="button">Graviton (symmetric, trace-free)</button><button data-v="b" type="button">B-field (antisymmetric)</button><button data-v="dil" type="button">Dilaton (trace)</button></div>
+<div id="eGrid"></div>
+<div class="pbtns"><button id="eRand" type="button">New random field</button></div>
+<div class="pj-readout"><div><small>Graviton components</small><strong id="nG"></strong></div><div><small>B-field components</small><strong id="nB"></strong></div><div><small>Dilaton</small><strong id="nPhi"></strong></div><div><small>Total (D²)</small><strong id="nTot"></strong></div></div>
+<div class="msg" id="eMsg"></div></div>
+</section>
+<section class="pj-sec" id="found"><h2>What this tells us</h2>
+<ul class="plain">
+<li><b>Gravity can be “squared gauge theory” at the level of the action,</b> not only for amplitudes. Replacing colour by a second set of kinematic factors turns the Yang–Mills quadratic action into the quadratic action of double field theory.</li>
+<li><b>Doubling is the key.</b> The second set of indices brings a second momentum, so the theory is naturally formulated with doubled momenta, or doubled coordinates in position space.</li>
+<li><b>Level matching and gauge invariance fit together.</b> The condition k² = k̄² and the doubled gauge freedom survive the construction.</li>
+<li><b>Scope.</b> What is worked out here is the free, quadratic theory. Interactions, including the cubic order, are treated in the original work of Díaz-Jaramillo, Hohm and Plefka.</li>
+</ul>
+<p>The message of the paper is an appealing one: the apparent complexity of gravity can be tied directly to the simplicity of Yang–Mills theory, and the double copy gives a path towards a deeper understanding of how the fundamental forces might fit together.</p>
+<div class="pj-btns"><a class="pj-btn primary" href="https://www.opastpublishers.com/open-access-articles/double-field-theory-uniting-gauge-and-gravity-theories-through-the-double-copy-of-yangmills.pdf" target="_blank" rel="noopener">Read the paper (PDF)</a><a class="pj-btn" href="#doublecopy">Back to the double copy</a></div>
+</section>
+<section class="pj-sec" id="references"><h2>Selected references</h2>
+<p style="font-size:.9rem;color:#6B7280">A selection from the paper’s bibliography.</p>
+<ol class="pj-refs">
+<li>F. Díaz-Jaramillo, O. Hohm, J. Plefka, “Double field theory as the double copy of Yang–Mills theory,” <i>Phys. Rev. D</i> 105, 045012 (2022).</li>
+<li>C. Hull and B. Zwiebach, “Double field theory,” <i>J. High Energy Phys.</i> 2009(09), 099 (2009).</li>
+<li>R. Bonezzi, F. Díaz-Jaramillo, O. Hohm, “The gauge structure of double field theory follows from Yang–Mills theory,” <i>Phys. Rev. D</i> 106, 026004 (2022).</li>
+<li>Z. Bern, J. J. M. Carrasco, H. Johansson, “New relations for gauge-theory amplitudes,” <i>Phys. Rev. D</i> 78, 085011 (2008).</li>
+<li>Z. Bern, J. J. M. Carrasco, H. Johansson, “Perturbative quantum gravity as a double copy of gauge theory,” <i>Phys. Rev. Lett.</i> 105, 061602 (2010).</li>
+<li>L. Borsten, “Gravity as the square of gauge theory: a review,” <i>La Rivista del Nuovo Cimento</i> 43(3), 97–186 (2020).</li>
+<li>Z. Bern, J. J. Carrasco, M. Chiodaroli, H. Johansson, R. Roiban, “The duality between color and kinematics and its applications,” arXiv:1909.01358 (2019).</li>
+<li>O. Hohm, C. Hull, B. Zwiebach, “Background independent action for double field theory,” <i>J. High Energy Phys.</i> 2010(7) (2010).</li>
+<li>C. Wood, “How gravity is a double copy of other forces,” <i>Quanta Magazine</i> (2021).</li>
+</ol></section>
+<div class="pj-nav"><a class="pj-btn" href="projects.html">← All projects</a><a class="pj-btn" href="#story">Back to top ↑</a></div>
+</div></div>
+<script>
+(function(){
+'use strict';
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(id){return document.getElementById(id)}
+function f(n,d){return (Math.abs(n)<5e-10?0:n).toFixed(d===undefined?2:d)}
+var dpr=Math.min(window.devicePixelRatio||1,2);
+function fit(cv){var w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}return[cv.width,cv.height]}
+
+/* ---------- background: two copies, one double helix ---------- */
+var bg=$('bgField');
+if(bg){var ctx=bg.getContext('2d'),ph=0;
+  (function loop(){
+    var s=fit(bg),W=s[0],H=s[1];ctx.clearRect(0,0,W,H);
+    if(!reduce)ph+=0.006;
+    var sc=0.2*H,cx=0.86*W,cy=0.5*H,turns=2.6,len=3.2,D=7,tilt=0.25;
+    function P(x,y,z){var yy=y*Math.cos(tilt)-z*Math.sin(tilt),zz=y*Math.sin(tilt)+z*Math.cos(tilt),fp=D/(D-zz);return[cx+x*fp*sc,cy-yy*fp*sc,zz]}
+    var N=140,i,strand;
+    for(strand=0;strand<2;strand++){
+      ctx.beginPath();
+      for(i=0;i<=N;i++){var u=i/N,a=u*turns*2*Math.PI+ph+strand*Math.PI,p=P(0.55*Math.cos(a),(u-0.5)*len,0.55*Math.sin(a));i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}
+      ctx.strokeStyle=strand?'rgba(124,92,255,0.50)':'rgba(0,150,230,0.55)';ctx.lineWidth=3*dpr;ctx.lineCap='round';ctx.stroke()}
+    var rungs=Math.round(turns*10);
+    for(i=0;i<=rungs;i++){var u2=i/rungs,a2=u2*turns*2*Math.PI+ph,y=(u2-0.5)*len;
+      var p1=P(0.55*Math.cos(a2),y,0.55*Math.sin(a2)),p2=P(0.55*Math.cos(a2+Math.PI),y,0.55*Math.sin(a2+Math.PI));
+      ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.strokeStyle='rgba(100,116,139,0.28)';ctx.lineWidth=1.6*dpr;ctx.stroke()}
+    if(!document.hidden&&!reduce)requestAnimationFrame(loop)})();
+}
+
+/* ---------- amplitude lab ---------- */
+var ids=['c1','c2','n1','n2','d1','d2','d3'];
+if($('c1')){
+  function amp(){
+    var v={};ids.forEach(function(id){v[id]=+$(id).value;$(id+'V').textContent=f(v[id],2)});
+    var c=[v.c1,v.c2,-v.c1-v.c2],n=[v.n1,v.n2,-v.n1-v.n2],d=[v.d1,v.d2,v.d3],A=0,M=0,i;
+    for(i=0;i<3;i++){
+      $('tc'+i).textContent=f(c[i]);$('tn'+i).textContent=f(n[i]);$('td'+i).textContent=f(d[i]);
+      $('tym'+i).textContent=f(c[i]*n[i]/d[i]);$('tgr'+i).textContent=f(n[i]*n[i]/d[i]);
+      A+=c[i]*n[i]/d[i];M+=n[i]*n[i]/d[i]}
+    $('Aym').textContent=f(A);$('Agr').textContent=f(M);
+    $('jac').textContent='c₁ + c₂ + c₃ = '+f(c[0]+c[1]+c[2])+'   and   n₁ + n₂ + n₃ = '+f(n[0]+n[1]+n[2]);
+  }
+  ids.forEach(function(id){$(id).addEventListener('input',amp)});amp();
+  $('btnSwap').addEventListener('click',function(){$('swapMsg').hidden=false;$('swapRow').classList.add('swap');setTimeout(function(){$('swapRow').classList.remove('swap')},1600)});
+}
+
+/* ---------- projector lab ---------- */
+if($('k0')){
+  var eta=[-1,1,1,1];
+  function proj(){
+    var k=[],A=[],i,j,lam=+$('lam').value;
+    for(i=0;i<4;i++){k.push(+$('k'+i).value);A.push(+$('a'+i).value);$('k'+i+'V').textContent=f(k[i],1);$('a'+i+'V').textContent=f(A[i],1)}
+    $('lamV').textContent=f(lam,1);
+    var k2=0;for(i=0;i<4;i++)k2+=eta[i]*k[i]*k[i];
+    $('ksq').textContent=f(k2,3);
+    if(Math.abs(k2)<1e-6){$('projMsg').textContent='k² is zero (a light-like momentum), so the projector is not defined. In the paper k² is scaled out of the action, so move one slider away from this value.';['pk','pA','pAs','pdiff','pidem'].forEach(function(x){$(x).textContent='–'});return}
+    var M=[];for(i=0;i<4;i++){M.push([]);for(j=0;j<4;j++)M[i].push((i===j?1:0)-k[i]*eta[j]*k[j]/k2)} /* Π^μ_ν */
+    function app(v){return M.map(function(r){var s=0;for(var q=0;q<4;q++)s+=r[q]*v[q];return s})}
+    var pk=app(k),pA=app(A),As=A.map(function(x,q){return x+lam*k[q]}),pAs=app(As),maxd=0,e=0;
+    for(i=0;i<4;i++){maxd=Math.max(maxd,Math.abs(pA[i]-pAs[i]))}
+    for(i=0;i<4;i++)for(j=0;j<4;j++){var s2=0;for(var q=0;q<4;q++)s2+=M[i][q]*M[q][j];e=Math.max(e,Math.abs(s2-M[i][j]))}
+    function vs(v){return '('+v.map(function(x){return f(x,2)}).join(', ')+')'}
+    $('pk').textContent=vs(pk);$('pA').textContent=vs(pA);$('pAs').textContent=vs(pAs);
+    $('pdiff').textContent=f(maxd,6);$('pidem').textContent=f(e,6);
+    $('projMsg').textContent='Π applied to k gives zero, so any change of the form A → A + λk is invisible to Π. That is gauge invariance: the action only sees the part of A that survives Π.';
+  }
+  [].forEach.call(document.querySelectorAll('#projLab input[type=range]'),function(el){el.addEventListener('input',proj)});proj();
+}
+
+/* ---------- recipe stepper ---------- */
+var steps=[
+ {t:'Start with Yang–Mills',e:'S<sub>YM</sub><sup>(2)</sup> = −½ ∫<sub>k</sub> k² κ<sub>ab</sub> A<sup>a</sup><sub>μ</sub>(−k) Π<sup>μν</sup>(k) A<sup>b</sup><sub>ν</sub>(k)',x:'Take the Yang–Mills action to quadratic order and move to momentum space. The field A carries a colour index a and a spacetime index μ, and κ<sub>ab</sub> is the colour metric that contracts the colour indices.'},
+ {t:'Double the field',e:'A<sup>a</sup><sub>μ</sub>(k) &nbsp;→&nbsp; e<sub>μ μ̄</sub>(k, k̄)',x:'Exchange the colour index a for a second spacetime index μ̄. That index brings along its own momentum k̄. The gauge field becomes a “doubled” field e with one index of each kind.'},
+ {t:'Double the colour metric',e:'κ<sub>ab</sub> &nbsp;→&nbsp; ½ Π̄<sup>μ̄ν̄</sup>(k̄)',x:'The colour metric is replaced by a projector built from the second momentum, so it lives entirely in the barred indices. The motivation comes from the amplitude picture: the colour factors are replaced by kinematic factors.'},
+ {t:'The double-copy action',e:'S<sub>grav</sub><sup>(2)</sup> = −¼ ∫<sub>k,k̄</sub> k² Π<sup>μν</sup>(k) Π̄<sup>μ̄ν̄</sup>(k̄) e<sub>μμ̄</sub>(−k,−k̄) e<sub>νν̄</sub>(k,k̄)',x:'Put the two replacements into the Yang–Mills action and this is what comes out. It is symmetric between the unbarred and barred sides, much like the duality-symmetric string.'},
+ {t:'Impose level matching',e:'k² = k̄²',x:'Treating k and k̄ on an equal footing leaves it ambiguous which of k² and k̄² should multiply the action. The fix is the constraint k² = k̄², which mirrors the level-matching condition of string theory, and which is needed to obtain double field theory.'},
+ {t:'Expand the action',e:'−¼ ∫ ( k² e<sub>μν̄</sub>e<sup>μν̄</sup> − k<sub>μ</sub>k<sub>ρ</sub> e<sub>μν̄</sub>e<sup>ρν̄</sup> − k̄<sub>ν̄</sub>k̄<sub>σ̄</sub> e<sub>μν̄</sub>e<sup>μσ̄</sup> + <sup>1</sup>⁄<sub>k²</sub> k<sub>μ</sub>k<sub>ρ</sub>k̄<sub>ν̄</sub>k̄<sub>σ̄</sub> e<sub>μν̄</sub>e<sup>ρσ̄</sup> )',x:'Writing the projectors out gives four terms. The first three already resemble the background-independent quadratic double field theory action. The last has a 1/k², which means it is non-local in position space.'},
+ {t:'Add an auxiliary scalar',e:'… − k² φ² + 2 φ k<sub>μ</sub> k̄<sub>ν̄</sub> e<sup>μν̄</sup> &nbsp;&nbsp; with &nbsp; φ = (1/k²) k<sub>μ</sub> k̄<sub>ν̄</sub> e<sup>μν̄</sup>',x:'To remove the non-local term, introduce an extra scalar φ, much like the dilaton. Its own field equation, φ = (1/k²) k k̄ e, brings back the original non-local action when you eliminate it. The extended action stays gauge invariant, with δφ = k<sub>μ</sub>λ<sup>μ</sup> + k̄<sub>μ̄</sub>λ̄<sup>μ̄</sup>.'},
+ {t:'Back to position space',e:'S<sub>grav</sub><sup>(2)</sup> = ¼ ∫ d<sup>D</sup>x d<sup>D</sup>x̄ ( e □ e + ∂<sub>μ</sub>e<sup>μν̄</sup>∂<sub>ρ</sub>e<sub>ν̄</sub><sup>ρ</sup> + ∂̄<sub>ν̄</sub>e ∂̄<sub>σ̄</sub>e − φ□φ + 2φ ∂<sub>μ</sub>∂̄<sub>ν̄</sub>e<sup>μν̄</sup> )',x:'Fourier transform to doubled position space, with coordinates x and x̄ dual to k and k̄, and with the constraint □ = ∂̄². This is exactly the standard quadratic double field theory action. Setting x = x̄ it becomes, after field redefinitions, the free theory of gravity, an antisymmetric tensor and a dilaton.'}];
+var cur=0;
+function showStep(i){cur=Math.max(0,Math.min(steps.length-1,i));var s=steps[cur];
+  $('stepNo').textContent='Step '+(cur+1)+' of '+steps.length;$('stepTitle').textContent=s.t;
+  var eq=$('stepEq');eq.classList.remove('flash');void eq.offsetWidth;eq.innerHTML=s.e;eq.classList.add('flash');
+  $('stepTxt').innerHTML=s.x;
+  [].forEach.call(document.querySelectorAll('#stepDots i'),function(d,j){d.classList.toggle('on',j<=cur)});
+  $('stepPrev').disabled=cur===0;$('stepNext').disabled=cur===steps.length-1}
+if($('stepEq')){
+  var dots=$('stepDots');steps.forEach(function(_,j){var d=document.createElement('i');d.addEventListener('click',function(){showStep(j)});dots.appendChild(d)});
+  $('stepPrev').addEventListener('click',function(){showStep(cur-1)});$('stepNext').addEventListener('click',function(){showStep(cur+1)});showStep(0)}
+
+/* ---------- what is inside the doubled field? ---------- */
+var E=null,D=4,view='full';
+function randE(){E=[];for(var i=0;i<D;i++){E.push([]);for(var j=0;j<D;j++)E[i].push(Math.round((Math.random()*6-3)*10)/10)}}
+function decomp(){
+  var tr=0,i,j;for(i=0;i<D;i++)tr+=E[i][i];
+  var out=[];
+  for(i=0;i<D;i++){out.push([]);for(j=0;j<D;j++){
+    var sym=(E[i][j]+E[j][i])/2,anti=(E[i][j]-E[j][i])/2,dil=(i===j?tr/D:0),grav=sym-dil,v;
+    v=view==='full'?E[i][j]:view==='grav'?grav:view==='b'?anti:dil;out[i].push(v)}}
+  return out}
+function drawE(){
+  if(!$('eGrid'))return;var m=decomp(),g=$('eGrid');g.innerHTML='';g.style.gridTemplateColumns='repeat('+D+',1fr)';
+  for(var i=0;i<D;i++)for(var j=0;j<D;j++){var c=document.createElement('div'),v=m[i][j];c.className='ec';
+    var a=Math.min(1,Math.abs(v)/3);c.style.background=v>=0?'rgba(245,166,35,'+(0.12+0.7*a)+')':'rgba(0,150,230,'+(0.12+0.7*a)+')';
+    c.innerHTML='<small>e<sub>'+(i+1)+(j+1)+'</sub></small><b>'+f(v,1)+'</b>';g.appendChild(c)}
+  var ng=D*(D+1)/2-1,nb=D*(D-1)/2;
+  $('eD').textContent=D;$('nG').textContent=ng;$('nB').textContent=nb;$('nPhi').textContent=1;$('nTot').textContent=D*D;
+  var msgs={full:'The doubled field e is a D × D table of numbers at every point. It is what the single index of the gauge field has turned into.',
+    grav:'Symmetric and trace-free part: this is the graviton. It has '+ng+' independent components.',
+    b:'Antisymmetric part: the antisymmetric tensor (B-field). It has '+nb+' independent components.',
+    dil:'The trace: a single number, the dilaton.'};
+  $('eMsg').textContent=msgs[view]}
+if($('eGrid')){
+  randE();drawE();
+  $('eRand').addEventListener('click',function(){randE();drawE()});
+  $('eDim').addEventListener('input',function(){D=+$('eDim').value;randE();drawE()});
+  [].forEach.call(document.querySelectorAll('#eTabs button'),function(b){b.addEventListener('click',function(){view=b.dataset.v;
+    [].forEach.call(document.querySelectorAll('#eTabs button'),function(x){x.classList.toggle('on',x===b)});drawE()})});
+}
+
+/* ---------- TOC, lightbox ---------- */
+var links=[].slice.call(document.querySelectorAll('.pj-toc a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-20% 0px -65% 0px'});
+  secs.forEach(function(s){s&&io.observe(s)})}
+})();
+
+</script>
+    </main>
+
+    <footer class="border-t border-gray-200 py-10 text-center mt-20">
+        <p class="text-sm text-gray-500"> 
+            &copy; <span id="currentYear"></span> Riddhiman Bhattacharya. All rights reserved.
+        </p>
+        <p class="text-xs text-gray-400 mt-2">
+            Built with <a href="https://tailwindcss.com/" class="hover:text-[#00AFFF]">Tailwind CSS</a>.
+            Last updated: June, 2025.
+        </p>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        const menuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuButton.addEventListener('click', () => {
+            const expanded = menuButton.getAttribute('aria-expanded') === 'true' || false;
+            menuButton.setAttribute('aria-expanded', !expanded);
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
