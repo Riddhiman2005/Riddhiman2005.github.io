@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riddhiman Bhattacharya - Group Theory of the 2x2x2 Rubik's Cube</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F9FAFB; color: #1F2937; }
+        .font-jetbrains-mono { font-family: 'JetBrains Mono', monospace; }
+        .sticky-header { position: sticky; top: 0; z-index: 50; background-color: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #E5E7EB; }
+        .nav-link { @apply px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors; }
+        .nav-link-active { @apply bg-[#00AFFF] text-white hover:bg-[#0095DD] hover:text-white; }
+        .section-title-main { @apply text-3xl font-bold mb-12 text-center relative text-gray-900; }
+        .section-title-main::after { content: ''; @apply block w-20 h-1 bg-[#00AFFF] mx-auto mt-3 rounded; }
+    </style>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { 'theme-primary-bg': '#F9FAFB', 'theme-card-bg': '#FFFFFF', 'theme-text-primary': '#1F2937', 'theme-text-secondary': '#4B5563', 'theme-accent': '#00AFFF', 'theme-accent-hover': '#0095DD', 'theme-secondary-accent': '#F5A623', 'theme-border': '#E5E7EB' }, fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'], } } } }
+    </script>
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body class="antialiased">
+
+    <header id="header" class="sticky-header">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-gray-900">Riddhiman Bhattacharya</a>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="research.html" class="nav-link">Research</a>
+                        <a href="projects.html" class="nav-link nav-link-active">Projects</a>
+                        <a href="publications.html" class="nav-link">Publications</a>
+                        <a href="experiences.html" class="nav-link">Experiences</a>
+                        <a href="misc.html" class="nav-link">Misc.</a>
+                    </div>
+                </div>
+                <div class="sm:hidden"> 
+                    <button type="button" class="text-gray-500 hover:text-gray-700 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false" id="mobile-menu-button">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div class="sm:hidden hidden bg-white border-b border-gray-200" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block nav-link">Home</a>
+                <a href="research.html" class="block nav-link">Research</a>
+                <a href="projects.html" class="block nav-link nav-link-active">Projects</a>
+                <a href="publications.html" class="block nav-link">Publications</a>
+                <a href="experiences.html" class="block nav-link">Experiences</a>
+                <a href="misc.html" class="block nav-link">Misc.</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+<style>
+.pj-crumb{font-size:.85rem;color:#6B7280;margin-bottom:1.25rem}
+.pj-crumb a{color:#0077B3}.pj-crumb a:hover{text-decoration:underline}
+.pj-hero{position:relative;overflow:hidden;border-radius:24px;padding:2.5rem 2.25rem;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(240,248,255,.75));border:1px solid rgba(0,175,255,.25);box-shadow:0 24px 50px -28px rgba(0,119,179,.45)}
+.pj-hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.pj-hero>*:not(canvas){position:relative}
+.pj-kicker{display:inline-block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#0077B3;background:rgba(0,175,255,.12);padding:.3rem .75rem;border-radius:999px}
+.pj-title{font-size:clamp(1.75rem,3.4vw,2.9rem);line-height:1.15;font-weight:800;color:#0F172A;margin:1rem 0 1.1rem;max-width:62rem}
+.pj-chip{display:inline-block;font-size:.8rem;font-weight:500;padding:.3rem .8rem;border-radius:999px;background:#fff;border:1px solid rgba(0,175,255,.35);color:#0077B3;margin:0 .4rem .4rem 0}
+.pj-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;margin-top:1.6rem}
+.pj-meta div{background:rgba(255,255,255,.8);border:1px solid #E5E7EB;border-radius:14px;padding:.85rem 1rem}
+.pj-meta dt{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:#6B7280}
+.pj-meta dd{margin:.2rem 0 0;font-weight:600;color:#111827;font-size:.95rem}
+.pj-btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.pj-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.2rem;border-radius:10px;font-weight:600;font-size:.9rem;border:2px solid #00AFFF;color:#0077B3;background:#fff;transition:transform .25s,box-shadow .25s}
+.pj-btn.primary{background:#00AFFF;color:#fff}
+.pj-btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px -10px rgba(0,175,255,.55)}
+.pj-btn[aria-disabled=true]{border-color:#CBD5E1;color:#94A3B8;background:#F8FAFC;cursor:not-allowed;box-shadow:none;transform:none}
+.pj-layout{display:grid;gap:3rem;margin-top:3rem}
+@media(min-width:1024px){.pj-layout{grid-template-columns:15rem minmax(0,1fr)}}
+.pj-toc{display:none}
+@media(min-width:1024px){.pj-toc{display:block;position:sticky;top:6rem;align-self:start}}
+.pj-toc p{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:#6B7280;margin:0 0 .75rem}
+.pj-toc a{display:block;padding:.45rem .9rem;border-left:3px solid #E5E7EB;font-size:.9rem;color:#4B5563;transition:all .2s}
+.pj-toc a:hover{color:#0077B3;border-color:#7DD3FC}
+.pj-toc a.on{color:#0077B3;font-weight:600;border-color:#00AFFF;background:linear-gradient(90deg,rgba(0,175,255,.1),transparent)}
+.pj-sec{margin-bottom:4rem;scroll-margin-top:6rem}
+.pj-sec h2{font-size:1.65rem;font-weight:700;color:#0F172A;margin:0 0 1rem;display:flex;align-items:center;gap:.7rem}
+.pj-sec h2::before{content:"";width:.5rem;height:1.8rem;border-radius:4px;background:linear-gradient(#00AFFF,#7C5CFF)}
+.pj-sec p{color:#374151;line-height:1.85;font-size:1.04rem;margin:0 0 1rem}
+.pj-callout{border-left:4px solid #00AFFF;background:rgba(255,255,255,.75);border-radius:0 14px 14px 0;padding:1rem 1.25rem;color:#374151;line-height:1.75}
+.pj-cards{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:1.25rem}
+.pj-card{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:1.25rem 1.3rem;transition:transform .3s,box-shadow .3s,border-color .3s}
+.pj-card:hover{transform:translateY(-5px);border-color:rgba(0,175,255,.45);box-shadow:0 18px 36px -14px rgba(0,175,255,.35)}
+.pj-card h3{font-weight:700;color:#0F172A;margin:.4rem 0 .35rem}
+.pj-card p{font-size:.95rem;line-height:1.7;margin:0;color:#4B5563}
+.pj-ico{width:2.4rem;height:2.4rem;border-radius:12px;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,#00AFFF,#7C5CFF)}
+.pj-steps{position:relative;margin:1.5rem 0 0;padding:0;list-style:none}
+.pj-steps::before{content:"";position:absolute;left:1.2rem;top:.5rem;bottom:.5rem;width:3px;background:linear-gradient(#00AFFF,#7C5CFF,#F5A623);border-radius:3px;transform-origin:top;animation:grow 1.4s ease both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.pj-steps li{position:relative;padding:0 0 1.6rem 4rem}
+.pj-steps li b{position:absolute;left:0;top:0;width:2.5rem;height:2.5rem;border-radius:50%;background:#fff;border:3px solid #00AFFF;display:grid;place-items:center;font-weight:700;color:#0077B3;box-shadow:0 8px 18px -8px rgba(0,175,255,.6)}
+.pj-steps h3{font-weight:700;color:#0F172A;margin:0 0 .25rem}
+.pj-steps p{margin:0;font-size:.98rem;line-height:1.7}
+.pj-demo{background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:1.25rem;box-shadow:0 18px 40px -24px rgba(15,23,42,.35)}
+.pj-demo canvas{width:100%;display:block;border-radius:12px;background:#0B1220}
+.pj-readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.75rem;margin:1rem 0}
+.pj-readout div{background:#F8FAFC;border-radius:12px;padding:.6rem .9rem}
+.pj-readout small{display:block;color:#6B7280;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em}
+.pj-readout strong{font-size:1.25rem;color:#0F172A}
+.pj-demo input[type=range]{width:100%;accent-color:#00AFFF}
+.pj-gal{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr))}
+.pj-fig{margin:0;background:#fff;border:1px solid #E5E7EB;border-radius:18px;overflow:hidden;transition:transform .3s,box-shadow .3s;cursor:zoom-in}
+.pj-fig:hover{transform:translateY(-5px);box-shadow:0 20px 40px -18px rgba(0,175,255,.4)}
+.pj-fig img{width:100%;display:block}
+.pj-fig figcaption{padding:.9rem 1.1rem 1.1rem;font-size:.9rem;line-height:1.6;color:#4B5563;border-top:1px solid #F1F5F9}
+.pj-fig figcaption b{color:#0F172A}
+.pj-refs{counter-reset:r;list-style:none;padding:0;margin:0}
+.pj-refs li{counter-increment:r;position:relative;padding:.7rem 0 .7rem 2.6rem;border-bottom:1px solid #E5E7EB;color:#374151;line-height:1.65;font-size:.95rem}
+.pj-refs li::before{content:"[" counter(r) "]";position:absolute;left:0;color:#0077B3;font-weight:700}
+.pj-refs a{color:#0077B3;text-decoration:underline}
+.pj-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+#lightbox{position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.86);display:none;align-items:center;justify-content:center;padding:2rem;cursor:zoom-out}
+#lightbox.open{display:flex;animation:rise .3s both}
+#lightbox img{max-width:min(1100px,100%);max-height:100%;border-radius:14px;background:#fff}
+
+.pj-formula{display:flex;flex-wrap:wrap;align-items:stretch;gap:.75rem;margin:1.25rem 0}
+.pj-formula .t{flex:1 1 9rem;background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:.8rem 1rem;text-align:center}
+.pj-formula .t small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:#6B7280}
+.pj-formula .t strong{display:block;font-size:1.35rem;color:#0F172A;margin-top:.15rem}
+.pj-formula .op{align-self:center;font-size:1.6rem;font-weight:700;color:#00AFFF}
+.pj-formula .res{background:linear-gradient(135deg,#00AFFF,#7C5CFF);border:none}
+.pj-formula .res small,.pj-formula .res strong{color:#fff}
+.pj-bars{margin-top:1.25rem;background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:1.1rem 1.25rem}
+.pj-bar{margin:.6rem 0}.pj-bar span{display:flex;justify-content:space-between;font-size:.88rem;color:#374151;margin-bottom:.3rem}
+.pj-bar i{display:block;height:.8rem;border-radius:99px;background:#EEF2F7;position:relative;overflow:hidden}
+.pj-bar i::after{content:"";position:absolute;inset:0;width:var(--w,0%);border-radius:99px;background:linear-gradient(90deg,#00AFFF,#7C5CFF);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.pj-bar.go i::after{width:var(--to)}
+.pj-stats{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));margin:1.25rem 0}
+.pj-stat{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:1.1rem 1.2rem;transition:transform .3s,box-shadow .3s}
+.pj-stat:hover{transform:translateY(-5px);box-shadow:0 18px 36px -14px rgba(0,175,255,.35)}
+.pj-stat strong{display:block;font-size:2.2rem;line-height:1.1;font-weight:800;background:linear-gradient(90deg,#00AFFF,#7C5CFF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pj-stat span{font-size:.88rem;color:#4B5563;line-height:1.5;display:block;margin-top:.3rem}
+.pj-lab{background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:1.4rem;box-shadow:0 18px 40px -24px rgba(15,23,42,.35)}
+.pj-lab label{font-size:.8rem;font-weight:600;color:#374151}
+.pj-lab input[type=text]{width:100%;margin-top:.35rem;padding:.8rem 1rem;border:2px solid #CBD5E1;border-radius:12px;font:600 1.1rem 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;outline:none;transition:border-color .2s,box-shadow .2s}
+.pj-lab input[type=text]:focus{border-color:#00AFFF;box-shadow:0 0 0 4px rgba(0,175,255,.18)}
+.pj-ex{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0}
+.pj-ex button{font:500 .85rem 'JetBrains Mono',ui-monospace,monospace;padding:.35rem .75rem;border-radius:999px;border:1px solid rgba(0,175,255,.4);background:#F0F9FF;color:#0077B3;cursor:pointer;transition:all .2s}
+.pj-ex button:hover{background:#00AFFF;color:#fff;transform:translateY(-2px)}
+.pj-err{color:#DC2626;font-size:.88rem;min-height:1.2rem;margin-top:.4rem}
+.pj-fig.contain img{background:#fff;padding:1rem;max-height:20rem;object-fit:contain}
+
+.pj-sec>p,.pj-sec>ul,.pj-sec>ol.plain{max-width:54rem}
+.pj-sec h3{font-size:1.2rem;font-weight:700;color:#0F172A;margin:2.2rem 0 .6rem}
+.pj-sec ul.plain,.pj-sec ol.plain{color:#374151;line-height:1.8;padding-left:1.3rem}
+.pj-sec li{margin-bottom:.45rem}
+.pj-sec code{background:#EEF6FF;color:#0B5E8E;padding:.1rem .4rem;border-radius:6px;font-size:.92em}
+.pj-article{min-width:0}
+.fig-row{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));margin:1.5rem 0;align-items:start}
+.fig-row.two{grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));max-width:48rem}
+.fig-row.five{grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr))}
+.fig-row.four{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+.fig-row .pj-fig img,.pj-fig.cube img{max-height:13.5rem;object-fit:contain}
+.pj-fig img{background:#fff;padding:.7rem}
+.pj-fig.wide{margin:1.5rem 0;max-width:42rem}.pj-fig.wide img{max-height:none}
+.pj-fig.mid{margin:1.5rem 0;max-width:34rem}
+.pj-fig.tall img{max-height:20rem}
+.try,.pj-sec .try{font:600 .85rem Inter,system-ui,sans-serif;padding:.45rem .95rem;border-radius:999px;border:1.5px solid #00AFFF;background:#fff;color:#0077B3;cursor:pointer;margin:.2rem .4rem .2rem 0;transition:all .2s}
+.try:hover{background:#00AFFF;color:#fff;transform:translateY(-2px)}
+.rules{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));margin:1.25rem 0;max-width:60rem}
+.rules div{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:1rem 1.1rem;transition:transform .3s,box-shadow .3s}
+.rules div:hover{transform:translateY(-4px);box-shadow:0 16px 30px -16px rgba(0,175,255,.4)}
+.rules b{display:block;color:#0077B3;margin-bottom:.25rem}.rules p{margin:0;font-size:.93rem;line-height:1.6;color:#4B5563}
+.clockbox{display:grid;gap:1rem;grid-template-columns:minmax(0,17rem) 1fr;align-items:center;background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:1rem 1.25rem;max-width:44rem;margin:1.25rem 0}
+@media(max-width:640px){.clockbox{grid-template-columns:1fr}}
+#clockSvg{width:100%;max-width:17rem;margin:0 auto;display:block}
+#clockSvg .edge{stroke:#64748B;stroke-width:2.4}
+#clockSvg .node{fill:#fff;stroke:#00AFFF;stroke-width:3;transition:all .3s}
+#clockSvg .node.on{fill:#00AFFF}
+#clockSvg text{font:700 17px Inter,sans-serif;fill:#0F172A;pointer-events:none}
+#clockSvg .node.on+text{fill:#fff}
+#clockMsg{font-weight:600;color:#0F172A;min-height:3rem;margin:.2rem 0 .6rem}
+.play{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);margin:1.5rem 0}
+@media(max-width:960px){.play{grid-template-columns:1fr}}
+.play-stage{position:relative;background:linear-gradient(160deg,#0B1220,#16233f);border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -28px rgba(15,23,42,.7)}
+.play-stage canvas{display:block;width:100%;aspect-ratio:1/1;touch-action:none;cursor:grab}
+.play-hint{position:absolute;left:1rem;bottom:.8rem;font-size:.75rem;color:#93A3BD}
+.play-panel{background:#fff;border:1px solid #E5E7EB;border-radius:22px;padding:1.2rem 1.3rem}
+.play-panel h4{margin:0 0 .5rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#6B7280;font-weight:600}
+.mv{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;margin-bottom:.8rem}
+.mv button{font:700 1rem 'JetBrains Mono',ui-monospace,monospace;padding:.6rem 0;border-radius:10px;border:1.5px solid #CBD5E1;background:#F8FAFC;color:#0F172A;cursor:pointer;transition:all .15s}
+.mv button:hover{background:#00AFFF;border-color:#00AFFF;color:#fff;transform:translateY(-2px)}
+.pbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 1rem}
+.pbtns button{font:600 .85rem Inter,sans-serif;padding:.5rem 1rem;border-radius:10px;border:2px solid #00AFFF;background:#fff;color:#0077B3;cursor:pointer;transition:all .2s}
+.pbtns button.pri{background:#00AFFF;color:#fff}
+.pbtns button:hover{transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(0,175,255,.6)}
+.runrow{display:flex;gap:.5rem;margin:.3rem 0}
+.runrow input{flex:1;min-width:0;padding:.55rem .8rem;border:2px solid #CBD5E1;border-radius:10px;font:600 .95rem 'JetBrains Mono',ui-monospace,monospace;outline:none}
+.runrow input:focus{border-color:#00AFFF}
+.xvec{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.3rem 0 .6rem}
+.xv{border-radius:10px;padding:.35rem .4rem;text-align:center;background:#F1F5F9;transition:background .3s}
+.xv small{display:block;font-size:.62rem;color:#64748B}.xv b{font-size:1.15rem;color:#0F172A}
+.xv.x1{background:#DBEAFE}.xv.x2{background:#FDE68A}
+.kv{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-top:1px solid #F1F5F9;font-size:.9rem;color:#374151}
+.kv b{color:#0F172A;text-align:right}.kv .ok{color:#059669}
+#solveOut{margin-top:.6rem;padding:.7rem .9rem;background:#F0F9FF;border-radius:12px;font-size:.92rem;color:#0F172A;min-height:1.5rem}
+#solveOut span{color:#4B5563;font-size:.85rem}
+.logchart{background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:1.2rem 1.3rem;max-width:56rem;margin:1.25rem 0}
+.lrow{margin:.9rem 0}.lrow span{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.88rem;color:#374151;margin-bottom:.3rem}
+.ltrack{position:relative;height:.95rem;border-radius:99px;background:#EEF2F7;overflow:hidden}
+.lbar{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#00AFFF,#7C5CFF);transition:width 1.8s cubic-bezier(.2,.7,.2,1)}
+.lbar.go{width:var(--to)}
+.laxis{display:flex;justify-content:space-between;font-size:.72rem;color:#6B7280;margin-top:.4rem}
+.calc{background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:1.1rem 1.3rem;max-width:44rem;margin:1.25rem 0}
+.calc select{padding:.4rem .7rem;border:2px solid #CBD5E1;border-radius:10px;font:600 .95rem Inter,sans-serif;margin:0 .3rem}
+.calc .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem;margin-top:.8rem}
+.calc .res div{background:#F8FAFC;border-radius:12px;padding:.7rem .9rem}.calc small{display:block;color:#6B7280;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}.calc strong{font-size:1.2rem;color:#0F172A}
+.treeT{width:100%;max-width:54rem;border-collapse:collapse;margin:1rem 0;font-size:.92rem;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #E5E7EB}
+.treeT th,.treeT td{padding:.65rem .8rem;text-align:left;border-bottom:1px solid #F1F5F9}.treeT th{background:#F8FAFC;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#6B7280}
+.treeT tr:last-child td{border:0}.treeT tr.best td{background:#F0FDF4;font-weight:600}
+.treeT{display:block;overflow-x:auto}
+.histbox{background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:1.2rem 1.3rem;max-width:56rem;margin:1.25rem 0}
+.histtabs{display:flex;gap:.5rem;margin:.5rem 0 1rem}
+.histtabs button{font:600 .85rem Inter,sans-serif;padding:.4rem .9rem;border-radius:999px;border:1.5px solid #CBD5E1;background:#fff;cursor:pointer;color:#475569}
+.histtabs button.on{background:#00AFFF;border-color:#00AFFF;color:#fff}
+#histBars{display:flex;align-items:flex-end;gap:.35rem;height:15rem;padding-top:.5rem}
+.hb{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:.62rem;color:#64748B}
+.hb i{display:block;width:100%;height:0;border-radius:6px 6px 0 0;background:linear-gradient(#7C5CFF,#00AFFF);transition:height 1.1s cubic-bezier(.2,.7,.2,1)}
+#histBars.go .hb i{height:var(--h)}
+.hb .hl{font-weight:700;color:#0F172A;font-size:.8rem;margin-top:.25rem;order:3}.hb .hn{order:0;margin-bottom:.2rem;writing-mode:horizontal-tb;font-size:.58rem}
+.pj-hero .lead{font-size:1.15rem;line-height:1.75;color:#334155;max-width:50rem;margin:.2rem 0 1.1rem}
+#bgCube{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.pj-hero{background:linear-gradient(135deg,rgba(255,255,255,.80),rgba(240,248,255,.60))!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pj-sec p,.pj-sec li{text-shadow:0 0 10px rgba(246,249,254,.95),0 0 3px rgba(246,249,254,.9)}
+.pj-lab{max-width:46rem;box-sizing:border-box}.pj-lab input[type=text],.runrow input,.calc select{box-sizing:border-box}
+.pat{display:flex;flex-direction:column;gap:.4rem}.pat code{display:block;font-size:.8rem;word-break:break-word}
+</style>
+
+<canvas id="bgCube" aria-hidden="true"></canvas>
+<nav class="pj-crumb" aria-label="Breadcrumb"><a href="projects.html">Projects</a> &nbsp;/&nbsp; Group theory of the 2×2×2 Rubik’s Cube</nav>
+<header class="pj-hero">
+  <span class="pj-kicker">Research blog · Abstract algebra &amp; combinatorics</span>
+  <h1 class="pj-title">Group Theory of the 2×2×2 Rubik’s Cube and Its Solution Algorithms</h1>
+  <p class="lead">I took a puzzle that fits in your palm and asked a grown-up question about it: what is the mathematics underneath? This is the story of how I described it, counted it, and worked out how to solve it, written so that you don’t need any background to follow along.</p>
+  <div><span class="pj-chip">Rubik’s Cube</span><span class="pj-chip">Group theory</span><span class="pj-chip">Combinatorics</span><span class="pj-chip">Mathematical modelling</span></div>
+  <div class="pj-btns">
+    <a class="pj-btn primary" href="files/Rubiks-2x2x2-Group-Theory.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a>
+    <a class="pj-btn" href="#play">Play with the cube</a>
+    <a class="pj-btn" href="#counting">See the counting</a>
+    <a class="pj-btn" href="#order-lab">Move-order lab</a>
+    <a class="pj-btn" href="#shortest">Find the shortest solution</a>
+  </div>
+</header>
+
+<div class="pj-layout">
+
+<aside class="pj-toc" aria-label="On this page"><p>On this page</p>
+<a href="#story">The story</a><a href="#group">What is a group?</a><a href="#cube">Meet the pocket cube</a><a href="#describe">Describing a position</a><a href="#play">Play with it</a><a href="#moves">Moves form a group</a><a href="#rotations">No fixed top</a><a href="#maps">Maps of a group</a><a href="#counting">Counting</a><a href="#minimal">Fixing a corner</a><a href="#commutators">Commutators</a><a href="#solving">Solving it</a><a href="#shortest">Shortest solution</a><a href="#next">What’s next</a><a href="#references">References</a>
+</aside>
+<div class="pj-article">
+
+<section class="pj-sec" id="story"><h2>The story in one minute</h2>
+<p>Most of us meet the Rubik’s Cube as a frustrating toy. The original 3×3×3 was advertised as having over three billion combinations but only one solution. The real number is about 43 quintillion, and mathematicians have spent decades working out how all those positions fit together.</p>
+<p>Almost everything we know about the big cube comes from one idea, called <b>group theory</b>. This project asks a simple question: if group theory explains the 3×3×3 cube so well, what does it say about its little sibling, the 2×2×2 pocket cube? It has no edge pieces and no centre pieces, so it looks simpler. As we’ll see, those missing pieces change the mathematics in interesting ways.</p>
+<p>Here is what I set out to do:</p>
+<ol class="plain"><li><b>Describe the cube exactly</b>, so that every position becomes a few numbers.</li><li><b>Show that the moves form a group</b>, so a whole toolbox of theorems becomes available.</li><li><b>Count every position</b> the cube can be in.</li><li><b>Understand the building blocks of solving</b>: commutators and short repeating patterns.</li><li><b>Work out how short a solution can be</b>, and how to search for it.</li></ol>
+<div class="fig-row two"><figure class="pj-fig cube"><img src="images/rubiks-2x2x2/solved.png" alt="A solved 2x2x2 Rubik cube" loading="lazy"><figcaption>Solved.</figcaption></figure><figure class="pj-fig cube"><img src="images/rubiks-2x2x2/scrambled.png" alt="A scrambled 2x2x2 Rubik cube" loading="lazy"><figcaption>Scrambled. Our whole job is to understand the journey between the two.</figcaption></figure></div>
+<div class="pj-callout"><b>How to read this page.</b> It’s a blog, not a paper, so read straight through or jump around. Whenever you see a cube you can turn, go ahead and turn it. The proofs live in the full report, linked at the top.</div>
+</section>
+<section class="pj-sec" id="group"><h2>First, what is a group?</h2>
+<p>The word sounds scary. The idea isn’t. A group is just a collection of <i>actions</i> that you can chain together, where the chaining follows four sensible rules. Turning a face of the cube is an action. Doing one turn and then another is chaining them.</p>
+<h3>The four rules, in cube language</h3>
+<div class="rules">
+<div><b>1. Closure</b><p>Do one move, then another, and the result is still a move. You never leave the world of cube moves.</p></div>
+<div><b>2. Associativity</b><p>Do A, then B, then C. It makes no difference whether you group it as (A then B) then C or A then (B then C).</p></div>
+<div><b>3. Identity</b><p>There is a “do nothing” move. We call it <i>N</i>. Doing it changes nothing.</p></div>
+<div><b>4. Inverses</b><p>Every move can be undone. Three more clockwise turns of the front face undo one: F⁻¹ = FFF.</p></div>
+</div>
+<p>Notice what is <i>not</i> on the list: the order does not have to matter. Try it. Do F then R on a solved cube, and then R then F. You get two different cubes.</p>
+<div class="fig-row two"><figure class="pj-fig cube"><img src="images/rubiks-2x2x2/fr.png" alt="Cube after turning F then R" loading="lazy"><figcaption>F, then R.</figcaption></figure><figure class="pj-fig cube"><img src="images/rubiks-2x2x2/rf.png" alt="Cube after turning R then F" loading="lazy"><figcaption>R, then F. Same two turns, different order, different cube.</figcaption></figure></div>
+<p><button type="button" class="try" data-seq="F R">Try F then R</button><button type="button" class="try" data-seq="R F">Try R then F</button></p>
+<p>That is the most important feature of the cube’s group: it is <b>non-commutative</b>. Much of what comes later, commutators and solving algorithms, is about exploiting exactly that.</p>
+<h3>A group you can touch: the six-hour clock</h3>
+<p>Here is a smaller group so you can feel the rules without a cube. Imagine a clock with only six hours, 0 to 5. The actions are “move forward some hours”. Press the buttons and watch what happens when you run past 5: the clock wraps around. Doing nothing is “add 0”, and every step has an undo.</p>
+<div class="clockbox"><svg id="clockSvg" viewBox="0 0 280 280" role="img" aria-label="A six-hour clock drawn as a ring"><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker></defs></svg>
+<div><p id="clockMsg"></p><div class="pbtns"><button id="clk1" class="pri" type="button">+1 hour</button><button id="clk2" type="button">+2 hours</button><button id="clk3" type="button">+3 hours</button><button id="clkU" type="button">Undo one hour</button><button id="clk0" type="button">Back to 0</button></div></div></div>
+<p>Why bother with all this? Because once something is a group, hundreds of ready-made theorems apply to it for free: how many different positions there are, how long a sequence takes to repeat, which moves are the real building blocks. We get to borrow all of it.</p>
+</section>
+<section class="pj-sec" id="cube"><h2>Meet the pocket cube</h2>
+<p>The 2×2×2 cube is made of eight small corner pieces. We call each piece a <b>cubie</b>, and each cubie has three coloured stickers. There are no edge pieces and no centre pieces, so 8 × 3 = 24 stickers in total.</p>
+<p>It helps to keep two ideas apart. The <b>cubicles</b> are the eight empty spots in space where a piece can sit. The <b>cubies</b> are the pieces that move between spots. We name a spot by the three directions it touches: <code>ulf</code> means up, left, front, and <code>drb</code> means down, right, back. Throughout, the cube is held with white on top and red in front.</p>
+<div class="fig-row two"><figure class="pj-fig tall"><img src="images/rubiks-2x2x2/unfolded-names.png" alt="The cube unfolded with each corner spot named" loading="lazy"><figcaption>The cube unfolded, every spot named.</figcaption></figure><figure class="pj-fig tall"><img src="images/rubiks-2x2x2/cage-3d.png" alt="The three-dimensional cube with each corner spot named" loading="lazy"><figcaption>The same names on the 3D cube.</figcaption></figure></div>
+<p>A turn is named after the face you turn, looked at from outside: <b>F</b> front, <b>R</b> right, <b>U</b> up, and also <b>B</b>, <b>L</b>, <b>D</b>. A plain letter is a clockwise quarter turn, a letter with a prime (F′, or F⁻¹ in the report) is anticlockwise, and a 2 means a half turn.</p>
+<p>Here is something worth pausing on. In principle there are 24! ways to arrange 24 stickers, about 6 × 10²³. But a cube built from solid pieces can only reach a tiny fraction of them. How tiny? By the end of this post we’ll know exactly: <b>3,674,160</b>.</p>
+</section>
+<section class="pj-sec" id="describe"><h2>Describing a position with two things</h2>
+<p>To do mathematics with the cube we need to describe any position exactly. It turns out you only need two pieces of information: <b>where</b> each cubie is, and <b>how it is twisted</b>.</p>
+<h3>Where: a shuffle, called σ</h3>
+<p>Every move shuffles the eight spots. Turning the top layer sends the cubie at <code>ulf</code> to <code>ulb</code>, the one at <code>ulb</code> to <code>urb</code>, <code>urb</code> to <code>urf</code>, and <code>urf</code> back to <code>ulf</code>. Mathematicians write that as a cycle: σ<sub>U</sub> = (ulf ulb urb urf). The four bottom cubies don’t move. Every face turn is a single 4-cycle like this one.</p>
+<h3>How twisted: a number from 0 to 2, called x</h3>
+<p>A corner cubie can sit in its spot in three ways, because you can twist it by a third of a turn. So we number the three sticker positions of each spot 0, 1, 2, going clockwise and starting with the white or yellow one as 0. The twists of the whole cube become a list of eight numbers, x = (x₁, …, x₈). A solved cube has x = (0, 0, 0, 0, 0, 0, 0, 0).</p>
+<div class="fig-row two"><figure class="pj-fig tall"><img src="images/rubiks-2x2x2/unfolded-numbers.png" alt="The unfolded cube with the eight spots numbered 1 to 8" loading="lazy"><figcaption>The eight spots, numbered 1 to 8.</figcaption></figure><figure class="pj-fig tall"><img src="images/rubiks-2x2x2/unfolded-orientation.png" alt="The unfolded cube with every sticker numbered 0, 1 or 2" loading="lazy"><figcaption>Each sticker numbered 0, 1 or 2, clockwise from the white or yellow one.</figcaption></figure></div>
+<p>Together, a position is a pair <b>C = (σ, x)</b>: the shuffle and the twists. Let’s watch one move change both. Turn R once from solved. The shuffle becomes (urb drb drf urf), and the twists become x = (0, 2, 0, 1, 0, 1, 0, 2). Four corners got twisted, some by “plus 2” and some by “plus 1”. The report writes those two adjustments as tiny functions on a three-hour clock: g(x) = (x + 2) mod 3 and h(x) = (x + 1) mod 3.</p>
+<figure class="pj-fig wide"><img src="images/rubiks-2x2x2/move-r-twist.png" alt="The cube before and after turning R, with twist numbers shown" loading="lazy"><figcaption>Turning R once. The four corners on the right face pick up twists.</figcaption></figure>
+<div class="pj-callout"><b>In plain words:</b> a position is just “who is where” plus “who is twisted how”. Nothing else. That is why one shuffle and a list of eight numbers are enough to describe every state of the pocket cube.</div>
+</section>
+<section class="pj-sec" id="play"><h2>Now you try it</h2>
+<p>Below is a working pocket cube built from exactly the model above. Drag it to look around. Turn faces with the buttons and watch the two readouts, the shuffle σ and the twist list x. Try R, then R again, then again. Every corner’s twist keeps changing, but keep an eye on the total.</p>
+<div class="play">
+ <div class="play-stage"><canvas id="playCanvas" aria-label="Interactive pocket cube. Drag to rotate."></canvas><div class="play-hint">Drag to look around</div></div>
+ <div class="play-panel">
+  <h4>Turn a face</h4>
+  <div class="mv"><button data-m="U">U</button><button data-m="R">R</button><button data-m="F">F</button><button data-m="U'">U′</button><button data-m="R'">R′</button><button data-m="F'">F′</button></div>
+  <div class="runrow"><input id="seq2" type="text" value="R U R' U'" aria-label="Move sequence" spellcheck="false" autocomplete="off"><button class="pj-btn" id="btnRun" type="button" style="padding:.45rem 1rem">Run</button></div>
+  <div class="pj-err" id="seqerr2" role="status"></div>
+  <div class="pbtns"><button id="btnScramble" class="pri" type="button">Scramble</button><button id="btnUndo" type="button">Undo</button><button id="btnReset" type="button">Reset</button><button id="btnSolve" type="button">Shortest solution</button></div>
+  <div id="solveOut">Press Scramble, then Shortest solution.</div>
+  <h4 style="margin-top:1rem">Twists x (spot 1 to 8)</h4>
+  <div class="xvec" id="xvec"></div>
+  <div class="kv"><span>Total twist</span><b id="xsum"></b></div>
+  <div class="kv"><span>Shuffle σ</span><b id="sigma"></b></div>
+  <div class="kv"><span>Corners out of place or twisted</span><b id="moved"></b></div>
+  <div class="kv"><span>Moves made</span><b id="mcount"></b></div>
+  <div class="kv"><span>State</span><b id="solvedflag"></b></div>
+ </div>
+</div>
+<p>Did you notice that the total twist is always a multiple of 3? That is no accident, and it is the reason a whole family of “impossible” cubes exists. We’ll come back to it when we count.</p>
+<p>You may also have noticed this cube only turns three faces: U, R and F. That is deliberate, and it is one of the project’s key ideas. We’ll see why in the section on fixing a corner.</p>
+</section>
+<section class="pj-sec" id="moves"><h2>Why moves form a group</h2>
+<p>Let’s check the four rules properly, the way the report does.</p>
+<h3>Equal moves</h3>
+<p>Two moves are <i>equal</i> if, from the same starting cube, they always end in the same cube. Four quarter turns of one face bring everything back, so the exponent of a face turn can be counted modulo 4: F⁵ is the same as F, F⁶ is F², and F⁴ is the “do nothing” move N. <button type="button" class="try" data-seq="F F F F">Try F F F F</button></p>
+<h3>How long until a move repeats?</h3>
+<p>Repeat a sequence enough times and the cube always comes home. How many times? Look at the cycles. The sequence LLFF turns the left face twice, then the front face twice. It sends six of the eight cubies around in two 3-cycles and leaves two where they are. A 3-cycle takes three repeats to get home, so after three repeats of LLFF every cubie is back. The count is the least common multiple of the cycle lengths: lcm(3, 3, 1, 1) = 3. We call it the <b>order</b> of the move.</p>
+<figure class="pj-fig wide"><img src="images/rubiks-2x2x2/cycles-llff.png" alt="The cycles of the move L L F F, two 3-cycles and two fixed cubies" loading="lazy"><figcaption>The cycles of LLFF: two 3-cycles and two cubies that stay put.</figcaption></figure>
+<p>There is a catch. A cubie can be back in the right spot but still twisted, so a move really has two orders: the order of its shuffle, and the order of the move itself, which also needs the twists to come back. Take L then F. The shuffle repeats after 5 turns, but the whole cube only returns after 15. Try it, or type your own sequence:</p>
+<div class="pj-lab" id="order-lab">
+<label for="seq">Move sequence (U, D, L, R, F, B, with ′ for inverse and 2 for a half turn)</label>
+<input id="seq" type="text" value="L F" autocomplete="off" spellcheck="false" aria-describedby="seqerr">
+<div class="pj-err" id="seqerr" role="status"></div>
+<div class="pj-ex" id="examples"><button type="button">F</button><button type="button">L F</button><button type="button">L L F F</button><button type="button">R U R' U'</button><button type="button">L2 F2</button><button type="button">R U R' U' R' F R2 U' R' U' R U R' F'</button></div>
+<div class="pj-readout"><div><small>Move order</small><strong id="mo">–</strong></div><div><small>Cubie-shuffle order</small><strong id="po">–</strong></div><div><small>Cubie cycles</small><strong id="cy">–</strong></div></div>
+<p style="margin:0;font-size:.85rem;color:#6B7280">Computed in your browser from a model of all 24 stickers.</p></div>
+<p style="margin-top:1.2rem">For comparison, the move FR has order 15 on the 2×2×2 cube but 105 on the 3×3×3. Bigger cube, longer cycles.</p>
+<h3>Undoing, and the rest of the rules</h3>
+<p>Every move can be undone: reverse the sequence and invert each turn. The inverse of F is FFF, and a half turn like FF is its own inverse. Closure and associativity hold for a simple reason: chaining moves in any grouping sends each cubie to the same final spot. The report proves both.</p>
+</section>
+<section class="pj-sec" id="rotations"><h2>No fixed top: the cube can be held any way</h2>
+<p>Here is where the pocket cube really differs from the 3×3×3. The big cube has centre pieces, so “white on top” is built into the object. The pocket cube has none. A cube can be perfectly solved with yellow on top, and it is the same solved cube. So we have to be careful. Turning the whole cube in your hand is not a move, but it does change what the cube looks like.</p>
+<p>A rotation of the whole cube comes in 24 forms: six faces you could put on top, times four ways to spin it. Rotations are named after the axis they turn about, and each one can be built from two opposite face turns. For example, rotating the whole cube about the vertical axis is the same as turning the top clockwise and the bottom anticlockwise.</p>
+<div class="fig-row two"><figure class="pj-fig tall"><img src="images/rubiks-2x2x2/axes.png" alt="The cube with its x, y and z axes drawn" loading="lazy"><figcaption>The three axes of rotation.</figcaption></figure><figure class="pj-fig tall"><img src="images/rubiks-2x2x2/all-rotations.png" alt="All 24 ways to hold a solved pocket cube" loading="lazy"><figcaption>All 24 ways to hold a solved pocket cube (click to enlarge).</figcaption></figure></div>
+<p>The fix is to call two moves <b>equivalent</b> if they give the same cube once you are allowed to rotate it. Turning F, for example, gives the same position as rotating the whole cube and turning L. The cube is just held differently.</p>
+<figure class="pj-fig wide"><img src="images/rubiks-2x2x2/f-vs-zrl.png" alt="A solved cube, the cube after F, and the cube after rotating and turning L" loading="lazy"><figcaption>Left: solved. Middle: after F. Right: after rotating the cube and turning L. The middle and right cubes are the same position, held differently.</figcaption></figure>
+<p>Moves that are equivalent get grouped into one bundle, an <b>equivalence class</b>. The group of the pocket cube, written G₂ₓ₂ₓ₂, is the set of those bundles. Because each bundle corresponds to exactly one position, the number of elements in the group equals the number of positions the cube can reach. That one sentence is why counting positions and counting group elements are the same job.</p>
+</section>
+<section class="pj-sec" id="maps"><h2>A map of a group: Cayley graphs</h2>
+<p>A group can be an enormous object. A <b>Cayley graph</b> is a way to draw it. Every position is a dot. Every arrow is one use of a <i>generator</i>, a basic move you are allowed to make. Follow the arrows and you walk through the group.</p>
+<div class="fig-row two"><figure class="pj-fig cube"><img src="images/rubiks-2x2x2/cayley-f.png" alt="Cayley graph with generator F, a loop of four positions" loading="lazy"><figcaption>One generator, F: four dots in a loop. After F F F F you are home at N.</figcaption></figure><figure class="pj-fig cube"><img src="images/rubiks-2x2x2/clock-graph.png" alt="Cayley graph of the six-hour clock, a ring of six" loading="lazy"><figcaption>The same idea for the six-hour clock: a ring of six.</figcaption></figure></div>
+<p>Now use two half turns, FF and RR, as generators. They produce just seven positions on the pocket cube. (On the 3×3×3 the same two generators give twelve.)</p>
+<figure class="pj-fig wide"><img src="images/rubiks-2x2x2/cayley-ff-rr.png" alt="Cayley graph generated by the half turns FF and RR" loading="lazy"><figcaption>Red arrows are FF, blue arrows are RR. Both FFFF and RRRR lead back to N.</figcaption></figure>
+<p>Larger generators give larger maps. The two quarter turns F and R generate 5! · 3⁵ = 29,160 positions on the pocket cube, while on the 3×3×3 the same two moves already generate 73,483,200. The complete graph for the whole pocket cube has 3,674,160 dots, far too many to draw. Here is a small corner of it, using the generators U, R and F:</p>
+<figure class="pj-fig wide"><img src="images/rubiks-2x2x2/cayley-urf.png" alt="Part of the Cayley graph generated by U, R and F" loading="lazy"><figcaption>A corner of the full map. F is red, R is blue, U is green. A fourth F brings you back to N.</figcaption></figure>
+<p>The report also draws a different kind of picture: instead of positions, it shows what each face move does to the eight spots.</p>
+<figure class="pj-fig wide"><img src="images/rubiks-2x2x2/cayley-positions.png" alt="A graph of how every face move permutes the eight cubie spots" loading="lazy"><figcaption>How every face move shuffles the eight spots.</figcaption></figure>
+</section>
+<section class="pj-sec" id="counting"><h2>Counting every possible position</h2>
+<p>Now the satisfying part: how many different positions can this cube be in? The report counts them two ways, once from the physical cube and once by counting the elements of the group. Both give the same answer. Here is the physical count.</p>
+<div class="pj-formula" id="formula">
+<div class="t"><small>Where the cubies sit</small><strong>8! = 40,320</strong></div><div class="op">×</div>
+<div class="t"><small>How they’re twisted</small><strong>3⁷ = 2,187</strong></div><div class="op">÷</div>
+<div class="t"><small>Ways to hold the cube</small><strong>24</strong></div><div class="op">=</div>
+<div class="t res"><small>Valid positions</small><strong id="count" data-to="3674160">3,674,160</strong></div></div>
+<p><b>Where.</b> Eight different cubies can fill eight spots in 8! = 40,320 ways.</p>
+<p><b>Twists.</b> Each cubie has three twists, but the twist of the last one is forced by the other seven (we’ll see why in a moment). That leaves 3⁷ = 2,187.</p>
+<p><b>Ways to hold it.</b> With no centres, 24 different rotations of the cube show the same position: six faces on top, four spins each. We divide by 24.</p>
+<p>Here is a nice way to see where the 24 comes from. Glue one cubie, say the one at <code>dlb</code>, in place. That removes the 8 spots it could be in and the 3 ways it could be twisted, and 8 × 3 = 24. What is left is 7! · 3⁶ = 5,040 × 729 = 3,674,160. Same number, simpler story, and this “glued corner” is exactly the trick we use in a minute.</p>
+<h3>Why the twists always add up to a multiple of 3</h3>
+<p>Turn R from a solved cube and four corners pick up twists of 2, 1, 1 and 2, which total 6. Turn F and you get 1, 2, 2 and 1, again a total of 6. The up and down faces add 0. Every face turn changes the total twist by 0 or 6, both multiples of 3, and we start at 0. So the total twist is <i>always</i> a multiple of 3. That is exactly why the last cubie’s twist is forced, and it means you can never twist a single corner on its own. A cube with one corner twisted cannot be reached by turning faces. You would have to take the cube apart.</p>
+<h3>How big is that, really?</h3>
+<p>Numbers this large are hard to feel, so here they are on a <b>logarithmic scale</b>. Each tick is ten times bigger than the one before. That squeezes huge numbers onto one chart, but it also hides how huge the gaps are, so read the bar labels, not just the bar lengths.</p>
+<div class="logchart" id="logchart">
+<div class="lrow"><span><b>2×2×2 pocket cube</b><em>3,674,160</em></span><div class="ltrack"><div class="lbar" style="--to:26.3%"></div></div></div>
+<div class="lrow"><span><b>3×3×3 cube, reachable positions</b><em>43,252,003,274,489,856,000</em></span><div class="ltrack"><div class="lbar" style="--to:78.5%"></div></div></div>
+<div class="lrow"><span><b>3×3×3, if every arrangement on paper were allowed</b><em>≈ 5.19 × 10²⁰</em></span><div class="ltrack"><div class="lbar" style="--to:82.9%"></div></div></div>
+<div class="lrow"><span><b>24 stickers placed freely (24!)</b><em>≈ 6.2 × 10²³</em></span><div class="ltrack"><div class="lbar" style="--to:95.2%"></div></div></div>
+<div class="laxis"><span>1</span><span>10⁵</span><span>10¹⁰</span><span>10¹⁵</span><span>10²⁰</span><span>10²⁵</span></div></div>
+<p>Two things jump out. The big cube has roughly <b>twelve trillion times</b> as many positions as the pocket cube. And only one in twelve of the 3×3×3’s “on paper” arrangements can actually be reached by turning faces, because of rules like the twist rule above.</p>
+<p>Want a feel for the sizes? Choose how fast you could check positions, one after another:</p>
+<div class="calc"><label for="speed">I can check</label><select id="speed"><option value="1">1 position per second</option><option value="1000">1,000 per second</option><option value="1000000">1 million per second</option><option value="1000000000">1 billion per second</option></select>
+<div class="res"><div><small>All of the pocket cube</small><strong id="t222"></strong></div><div><small>All of the 3×3×3</small><strong id="t333"></strong></div></div></div>
+</section>
+<section class="pj-sec" id="minimal"><h2>Fixing a corner: the smallest complete set of moves</h2>
+<p>Six face turns sounds like a lot, but we don’t need all of them. Turning the down face is the same as turning the up face while holding the cube differently, and the same goes for left/right and back/front. So three turns are enough: <b>U, R and F</b>. Notice that none of them ever touches the cubie at <code>dlb</code>. That corner stays put, so it acts as an anchor that tells you how the cube is oriented. No rotations to worry about.</p>
+<figure class="pj-fig mid"><img src="images/rubiks-2x2x2/fixed-dlb.png" alt="The cube seen from behind with the corner at dlb highlighted" loading="lazy"><figcaption>The orange-green-yellow corner at dlb never moves under U, R and F.</figcaption></figure>
+<p>The group generated by U, R and F is called <b>G<sub>min</sub></b>, and the report shows it is a complete picture of the cube. Every move of the full six-face group can be rewritten using only U, R and F, as long as you remember how the cube has been turned in your hand. For example, the sequence U L F on the full group lands on the same position as U R U in G<sub>min</sub>: turning L is the same as turning R with the cube held differently, so the move after it has to be relabelled to match.</p>
+<p>G<sub>min</sub> has exactly as many elements as the full group, 3,674,160. Same cube, simpler description. It is also the reason the cube in this blog has only three kinds of button.</p>
+</section>
+<section class="pj-sec" id="commutators"><h2>Commutators: the surgical tool</h2>
+<p>Here is the trick behind almost every solving algorithm. Take two moves, Y and Z. Do Y, do Z, then undo Y and undo Z. Written out, that is <b>[Y, Z] = Y Z Y⁻¹ Z⁻¹</b>. It is called the <b>commutator</b>. In words: do, do, undo, undo.</p>
+<p>If Y and Z don’t interfere with each other, the undoing cancels the doing and you end exactly where you started. The commutator of two moves that commute is “do nothing”. If they <i>do</i> interfere, only the pieces they both touch are left disturbed, and everything else goes back. That is what makes it a scalpel: it changes just a few cubies and leaves the rest alone.</p>
+<p>Two examples from the report. [L, F] leaves four of the eight cubies where they started and swaps the other four in two pairs, twisting some of them. [L, R] does nothing at all, because the left and right faces share no cubies. The same is true for any pair of opposite faces. And any move commutes with itself.</p>
+<p>Try some on the cube above and look at the readout “corners out of place or twisted”: <button type="button" class="try" data-seq="R U R' U'">[R, U]</button><button type="button" class="try" data-seq="R F R' F'">[R, F]</button><button type="button" class="try" data-seq="U F U' F'">[U, F]</button></p>
+<h3>An odd fact about swapping two pieces</h3>
+<p>On a 3×3×3 no sequence of turns can swap exactly two pieces, because every face turn also shuffles edges, and the combined shuffle is always “even”. On the pocket cube there are no edges to balance things out. One face turn is a 4-cycle, which is the same as three swaps, an odd number. So the pocket cube does have algorithms that swap exactly two corners, and the final step of solving uses them.</p>
+</section>
+<section class="pj-sec" id="solving"><h2>Putting it together: solving the cube</h2>
+<p>Group theory tells us what is possible. Solving the cube means turning that into a plan. The report adapts two well-known 3×3×3 strategies.</p>
+<h3>Strategy 1: layer by layer</h3>
+<p>Solve the whole top layer first, then the bottom one. On the 3×3×3 this is the Fridrich or CFOP method (Cross, First two layers, Orient the last layer, Permute the last layer). The pocket cube makes it easier: no edges, and no middle layer. With no centres, you can even start with any colour you like.</p>
+<h3>Strategy 2: orient first, then position</h3>
+<p>This is the Ortega method. First twist every corner the right way, so that x = 0, ignoring where they sit. Then swap them into place.</p>
+<h3>A worked example</h3>
+<p>Scramble the cube with F U B R F⁻¹ and solve it layer by layer. Each step below is one stage of the solution.</p>
+<div class="fig-row five"><figure class="pj-fig cube"><img src="images/rubiks-2x2x2/step1.png" alt="Step 1 of the worked example" loading="lazy"><figcaption><b>Step 1.</b> F⁻¹ drops the white-orange-blue corner into the top layer.</figcaption></figure><figure class="pj-fig cube"><img src="images/rubiks-2x2x2/step2.png" alt="Step 2 of the worked example" loading="lazy"><figcaption><b>Step 2.</b> R⁻¹ brings the white-green-orange corner next to it.</figcaption></figure><figure class="pj-fig cube"><img src="images/rubiks-2x2x2/step3.png" alt="Step 3 of the worked example" loading="lazy"><figcaption><b>Step 3.</b> R D⁻¹ R⁻¹ finishes the top layer: all white.</figcaption></figure><figure class="pj-fig cube"><img src="images/rubiks-2x2x2/step4.png" alt="Step 4 of the worked example" loading="lazy"><figcaption><b>Step 4.</b> Flip the cube over twice: white is now at the bottom.</figcaption></figure><figure class="pj-fig cube"><img src="images/rubiks-2x2x2/step5.png" alt="Step 5 of the worked example" loading="lazy"><figcaption><b>Step 5.</b> R U R⁻¹ U⁻¹ R⁻¹ F R F⁻¹ finishes it. Solved, upside down.</figcaption></figure></div>
+<p>That is 13 face turns to undo a scramble that took five. It is not the shortest way, but it is a way that works on lots of different cubes, which is the whole point of an algorithm.</p>
+<p>The second layer is where commutators earn their keep. Many of the algorithms in the report’s tables contain R U R⁻¹ U⁻¹, which is exactly the commutator [R, U], used to twist or move a few corners without upsetting the finished layer.</p>
+<h3>The screwdriver method</h3>
+<p>And then there is the method that always works. Unscrew the cube, put the pieces back in the right places, screw it back together. It is, to be fair, hardly the fastest: the 2×2×2 world record is 0.43 seconds.</p>
+<figure class="pj-fig wide"><img src="images/rubiks-2x2x2/screwdriver.png" alt="A cube being taken apart with a screwdriver and reassembled" loading="lazy"><figcaption>The screwdriver method.</figcaption></figure>
+<h3>Pretty patterns</h3>
+<p>Inspired by Tom Davis’s patterns for the 3×3×3, I went looking for patterns on the pocket cube: positions with a lovely structure, each reachable from solved by a short sequence. Here are four. Press the button to watch the cube do it.</p>
+<div class="fig-row four"><figure class="pj-fig cube"><img src="images/rubiks-2x2x2/pattern1.png" alt="Pattern 1: checkerboard" loading="lazy"><figcaption class="pat"><b>Checkerboard</b><span>White and yellow are untouched, while the other four sides form a checkerboard.</span><code>RR FF RR UU</code><button type="button" class="try" data-seq="R2 F2 R2 U2">Try it on the cube</button></figcaption></figure><figure class="pj-fig cube"><img src="images/rubiks-2x2x2/pattern2.png" alt="Pattern 2: cube within a cube" loading="lazy"><figcaption class="pat"><b>Cube within a cube</b><span>Two cubies that share no colour are swapped.</span><code>R F U⁻¹ RR U F⁻¹ R U FF RR</code><button type="button" class="try" data-seq="R F U' R2 U F' R U F2 R2">Try it on the cube</button></figcaption></figure><figure class="pj-fig cube"><img src="images/rubiks-2x2x2/pattern3.png" alt="Pattern 3: stripes" loading="lazy"><figcaption class="pat"><b>Stripes</b><span>Alternating horizontal and vertical stripes.</span><code>UU FF RR UU</code><button type="button" class="try" data-seq="U2 F2 R2 U2">Try it on the cube</button></figcaption></figure><figure class="pj-fig cube"><img src="images/rubiks-2x2x2/pattern4.png" alt="Pattern 4: columns" loading="lazy"><figcaption class="pat"><b>Columns</b><span>White and yellow are checkered, the other sides are striped.</span><code>U FF UU RR U</code><button type="button" class="try" data-seq="U F2 U2 R2 U">Try it on the cube</button></figcaption></figure></div>
+</section>
+<section class="pj-sec" id="shortest"><h2>How short can a solution be?</h2>
+<p>The method above works, but it is long. Here is a different question: given any scramble, what is the <i>fewest</i> moves that solves it? The largest answer over all possible scrambles has a famous name, <b>God’s Number</b>. It depends on how you count a half turn. Count FF as one move (the half-turn metric) and God’s Number for the pocket cube is 11. Count it as two quarter turns (the quarter-turn metric) and it is 14. Those values come from the literature, and the report’s job was to organise the search around them.</p>
+<div class="pj-stats"><div class="pj-stat"><strong data-to="11">11</strong><span>God’s Number, half-turn metric: a 180° turn counts as one move</span></div><div class="pj-stat"><strong data-to="14">14</strong><span>God’s Number, quarter-turn metric: a 180° turn counts as two</span></div><div class="pj-stat"><strong data-to="3674160">3,674,160</strong><span>positions in total, every one solvable in at most this many moves</span></div></div>
+<h3>Searching with a tree</h3>
+<p>Start at a scrambled cube. Try every possible move, then every move again from each result, and keep going until one path reaches the solved cube. That is a tree, and the question is how big it gets. The report compares three designs.</p>
+<table class="treeT"><tr><th>Tree</th><th>Branches per node</th><th>Depth</th><th>Largest possible size</th></tr>
+<tr><td>Quarter-turn moves (F, F⁻¹, R, R⁻¹, U, U⁻¹)</td><td>6</td><td>14</td><td>6¹⁴ = 78,364,164,096</td></tr>
+<tr><td>Fewest branches (only F, R, U)</td><td>3</td><td>42</td><td>3⁴² = 109,418,989,131,512,359,209</td></tr>
+<tr class="best"><td>Half-turn moves (9 moves)</td><td>9</td><td>11</td><td>9¹¹ = 31,381,059,609</td></tr></table>
+<div class="fig-row two"><figure class="pj-fig cube"><img src="images/rubiks-2x2x2/tree-qtm.png" alt="Solution tree with six branches per node" loading="lazy"><figcaption>Six branches per node.</figcaption></figure><figure class="pj-fig cube"><img src="images/rubiks-2x2x2/tree-min.png" alt="Solution tree with three branches per node" loading="lazy"><figcaption>Three branches per node.</figcaption></figure></div>
+<figure class="pj-fig wide"><img src="images/rubiks-2x2x2/tree-htm.png" alt="Solution tree with nine branches per node" loading="lazy"><figcaption>Nine branches per node: the smallest tree.</figcaption></figure>
+<p>Here is a surprise: the tree with the <i>fewest</i> branches is by far the biggest. Without inverse moves it has to spell F⁻¹ as FFF, so a 14-move solution becomes 42 edges deep. The half-turn tree wins, and it can still find quarter-turn solutions if you count each half-turn edge as two.</p>
+<p>Even the smallest tree is huge compared with the 3,674,160 positions that exist, because many different paths lead to the same position. That suggests a smarter plan: visit each position only once. A fun fact makes it work. Any single move takes you at most one step farther from solved, one step closer, or keeps you at the same distance.</p>
+<figure class="pj-fig mid"><img src="images/rubiks-2x2x2/depth-step.png" alt="A diagram showing that one move changes the distance to solved by plus one, zero or minus one" loading="lazy"><figcaption>One move changes your distance from solved by +1, 0 or −1.</figcaption></figure>
+<h3>Build the whole map, right here</h3>
+<p>Press the button. Your browser will walk every one of the 3,674,160 positions, starting from solved, and record how many moves each one needs. It takes a few seconds.</p>
+<div class="histbox"><div class="pbtns"><button id="btnMap" class="pri" type="button">Build the map of every position</button></div><div id="mapStatus" style="color:#4B5563;font-size:.92rem"></div>
+<div id="histWrap" hidden><div class="histtabs" id="histTabs"><button class="on" data-mode="htm" type="button">Half-turn count</button><button data-mode="qtm" type="button">Quarter-turn count</button></div>
+<p style="margin:0 0 .4rem;font-size:.88rem;color:#374151">Number of positions that need exactly this many moves (the number under each bar). The farthest ones need <b id="histMax"></b>, and the total is <b id="histTotal"></b>.</p><div id="histBars"></div></div></div>
+<p>Look at the right-hand end of the chart. Only a sliver of positions need the full God’s Number of moves, and most positions sit just a move or two short of it. With this map, solving optimally is easy: from a scrambled cube, take any move that gets one step closer, and repeat. That is exactly what the <b>Shortest solution</b> button in the playground above does.</p>
+</section>
+<section class="pj-sec" id="next"><h2>Where this goes next</h2>
+<p>This project turned the pocket cube into a group, counted it, and built a structure for solving it. There are natural next steps, and one or two of them have already started appearing on this page.</p>
+<ul class="plain">
+<li><b>The full Cayley graph.</b> The report draws only a small corner of the 3,674,160-dot graph of G<sub>min</sub>, because generating all of it needs computer algebra software such as GAP. The map you built a few paragraphs ago is a first version of exactly that, and a proper algebra system would let us ask sharper questions: how long are the cycles, and which moves commute?</li>
+<li><b>More commutators.</b> Computing and comparing many commutators would show which pairs of moves commute and how big each disturbance is. That is the raw material for new solving algorithms.</li>
+<li><b>A solver with a face.</b> The plan is to turn the model into a graphical tool that draws the solution tree and compares different solutions to the same scramble. The playground and the shortest-solution button here are a small version of that idea.</li></ul>
+<p>Beyond the cube, the habit this project built is the useful part: define the state exactly, list the moves, and study the structure of the space they create. That habit isn’t special to puzzles.</p>
+<div class="pj-btns"><a class="pj-btn primary" href="files/Rubiks-2x2x2-Group-Theory.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a><a class="pj-btn" href="#play">Back to the cube</a></div>
+</section>
+<section class="pj-sec" id="references"><h2>Selected references</h2>
+<p style="font-size:.9rem;color:#6B7280">A selection from the report’s bibliography.</p>
+<ol class="pj-refs">
+<li>T. Davis, <i>Group Theory via Rubik’s Cube</i>. <a href="http://www.geometer.org/rubik/group.pdf" target="_blank" rel="noopener">geometer.org/rubik/group.pdf</a></li>
+<li>D. Joyner, <i>Adventures in Group Theory: Rubik’s Cube, Merlin’s Machine, and Other Mathematical Toys</i>, Johns Hopkins University Press (2008).</li>
+<li>D. Singmaster, <i>Notes on Rubik’s Magic Cube</i>, Enslow Publishers (1980).</li>
+<li>T. Rokicki, H. Kociemba, M. Davidson, J. Dethridge, “The diameter of the Rubik’s Cube group is twenty,” <i>SIAM Journal on Discrete Mathematics</i> 27(2), 1082–1105 (2013). <a href="https://doi.org/10.1137/120867366" target="_blank" rel="noopener">doi:10.1137/120867366</a></li>
+<li>E. D. Demaine, M. L. Demaine, S. Eisenstat, A. Lubiw, A. Winslow, “Algorithms for solving Rubik’s Cubes,” arXiv:1106.5736 (2011). <a href="https://arxiv.org/abs/1106.5736" target="_blank" rel="noopener">arxiv.org/abs/1106.5736</a></li>
+<li>M. Macauley, “Revealing the hidden beauty of finite groups with Cayley graphs,” arXiv:2402.19438 (2024). <a href="https://arxiv.org/abs/2402.19438" target="_blank" rel="noopener">arxiv.org/abs/2402.19438</a></li>
+<li>M. M. F. Al Arsyad, <i>God’s Algorithm in The 2x2x2 Rubik’s Cube</i> (2019).</li>
+</ol></section>
+<div class="pj-nav"><a class="pj-btn" href="projects.html">← All projects</a><a class="pj-btn" href="#story">Back to top ↑</a></div>
+</div>
+</div>
+<div id="lightbox" role="dialog" aria-label="Enlarged figure"><img alt=""></div>
+<script>
+(function(){
+'use strict';
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(id){return document.getElementById(id)}
+function fmt(n){return n.toLocaleString('en-US')}
+
+/* ================= 3D math ================= */
+function rotVec(v,ax,th){var c=Math.cos(th),s=Math.sin(th),x=v[0],y=v[1],z=v[2];
+  if(ax===0)return[x,y*c-z*s,y*s+z*c];
+  if(ax===1)return[x*c+z*s,y,-x*s+z*c];
+  return[x*c-y*s,x*s+y*c,z]}
+function rotInt(v,ax,q){var x=v[0],y=v[1],z=v[2],s=q; /* quarter turn: cos=0, sin=q */
+  if(ax===0)return[x,-z*s,y*s];
+  if(ax===1)return[z*s,y,-x*s];
+  return[-y*s,x*s,z]}
+var COL={U:'#F8FAFC',D:'#FACC15',F:'#DC2626',B:'#F97316',R:'#2563EB',L:'#16A34A'};
+function faceOf(ax,s){return ax===0?(s>0?'R':'L'):ax===1?(s>0?'U':'D'):(s>0?'F':'B')}
+
+/* ================= cube model (U,R,F moves; dlb stays put) ================= */
+var HOMES=[[-1,1,-1],[1,1,-1],[-1,1,1],[1,1,1],[-1,-1,-1],[1,-1,-1],[-1,-1,1],[1,-1,1]];
+var PNAME=['ulb','urb','ulf','urf','dlb','drb','dlf','drf'];
+function posName(p){return (p[1]>0?'u':'d')+(p[0]>0?'r':'l')+(p[2]>0?'f':'b')}
+function posIndex(p){for(var i=0;i<8;i++){var h=HOMES[i];if(h[0]===p[0]&&h[1]===p[1]&&h[2]===p[2])return i}return -1}
+var AXIS={U:1,R:0,F:2};
+
+function Model(){this.reset()}
+Model.prototype.reset=function(){
+  this.cubies=HOMES.map(function(h,i){return{id:i,home:h.slice(),pos:h.slice(),B:[[1,0,0],[0,1,0],[0,0,1]]}});
+  this.count=0;
+};
+Model.prototype.apply=function(letter,q){ /* q=-1 clockwise, +1 anticlockwise; one quarter */
+  var ax=AXIS[letter];
+  this.cubies.forEach(function(c){
+    if(c.pos[ax]===1){c.pos=rotInt(c.pos,ax,q);c.B=c.B.map(function(b){return rotInt(b,ax,q)})}});
+};
+/* x-value (twist) of the cubie at position index a, as defined in the report */
+function twistFrom(pos,normal){
+  if(normal[1]!==0)return 0;
+  var p=pos[0]*pos[1]*pos[2];
+  if(p<0)return normal[0]!==0?1:2;
+  return normal[2]!==0?1:2;
+}
+Model.prototype.state=function(){
+  var pos=[],ori=[],sigma=[],self=this;
+  this.cubies.forEach(function(c){
+    var a=posIndex(c.pos); sigma[c.id]=a;
+    var s=c.home[1]; /* white (+y) or yellow (-y) reference sticker lives on local y */
+    var n=[c.B[1][0]*s,c.B[1][1]*s,c.B[1][2]*s];
+    ori[a]=twistFrom(c.pos,n); pos[a]=c.id;
+  });
+  return{perm:pos,ori:ori,sigma:sigma};
+};
+function cyclesText(sigma){
+  var seen={},out=[];
+  for(var i=0;i<8;i++){if(seen[i]||sigma[i]===i){seen[i]=1;continue}
+    var cyc=[],j=i;while(!seen[j]){seen[j]=1;cyc.push(PNAME[j]);j=sigma[j]}
+    out.push('('+cyc.join(' ')+')')}
+  return out.length?out.join(' '):'none, every cubie is home'}
+
+/* ================= drawing ================= */
+function CubeView(canvas,opt){
+  this.cv=canvas;this.ctx=canvas.getContext('2d');this.m=new Model();this.opt=opt||{};
+  this.ax=0.52;this.ay=-0.62;this.queue=[];this.anim=null;this.onChange=null;this.onIdle=null;
+  this.dpr=Math.min(window.devicePixelRatio||1,2);this.t0=performance.now();
+  var self=this;
+  if(this.opt.drag){
+    var down=false,lx=0,ly=0;
+    canvas.addEventListener('pointerdown',function(e){down=true;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId);self.spin=false});
+    canvas.addEventListener('pointermove',function(e){if(!down)return;self.ay+=(e.clientX-lx)*0.01;self.ax=Math.max(-1.35,Math.min(1.35,self.ax+(e.clientY-ly)*0.01));lx=e.clientX;ly=e.clientY;self.draw()});
+    canvas.addEventListener('pointerup',function(){down=false});
+    canvas.addEventListener('pointercancel',function(){down=false});
+  }
+}
+CubeView.prototype.size=function(){var w=this.cv.clientWidth,h=this.cv.clientHeight;
+  if(this.cv.width!==Math.round(w*this.dpr)||this.cv.height!==Math.round(h*this.dpr)){this.cv.width=Math.round(w*this.dpr);this.cv.height=Math.round(h*this.dpr)}};
+CubeView.prototype.go=function(seq){ /* seq: array of {l:'U',q:-1,n:1} */
+  var self=this;seq.forEach(function(s){self.queue.push(s)});if(!this.anim)this.next()};
+CubeView.prototype.next=function(){
+  var s=this.queue.shift();
+  if(!s){this.anim=null;if(this.onIdle)this.onIdle();return}
+  var dur=reduce?1:(s.n===2?520:360);
+  if(this.opt.fast)dur=reduce?1:Math.max(120,dur*0.45);
+  this.anim={l:s.l,q:s.q,n:s.n,t:performance.now(),dur:dur};
+  if(reduce){this.finish()}
+};
+CubeView.prototype.finish=function(){
+  var a=this.anim;for(var i=0;i<a.n;i++)this.m.apply(a.l,a.q);
+  this.m.count++;this.anim=null;if(this.onChange)this.onChange(a);this.next();this.draw()};
+CubeView.prototype.draw=function(){
+  if(this.anim&&performance.now()-this.anim.t>=this.anim.dur){this.finish();return}
+  this.size();var ctx=this.ctx,W=this.cv.width,H=this.cv.height;
+  ctx.clearRect(0,0,W,H);
+  var self=this,anim=this.anim,prog=0;
+  if(anim){prog=Math.min((performance.now()-anim.t)/anim.dur,1);var e=prog<.5?2*prog*prog:1-Math.pow(-2*prog+2,2)/2;prog=e}
+  var scale=Math.min(W,H)*(this.opt.scale||0.30),polys=[];
+  var D=7;
+  function view(v){var a=rotVec(v,1,self.ay),b=rotVec(a,0,self.ax);return b}
+  function proj(v){var f=D/(D-v[2]);return[(self.opt.cx!==undefined?self.opt.cx*W:W/2)+v[0]*f*scale,(self.opt.cy!==undefined?self.opt.cy*H:H/2)-v[1]*f*scale]}
+  this.m.cubies.forEach(function(c){
+    var inLayer=anim&&c.pos[AXIS[anim.l]]===1;
+    var ang=inLayer?anim.q*anim.n*prog*Math.PI/2:0;
+    var ctr=[c.pos[0]*.5,c.pos[1]*.5,c.pos[2]*.5],B=c.B;
+    if(inLayer){ctr=rotVec(ctr,AXIS[anim.l],ang);B=B.map(function(b){return rotVec(b,AXIS[anim.l],ang)})}
+    for(var a=0;a<3;a++)for(var si=-1;si<=1;si+=2){
+      var n=[B[a][0]*si,B[a][1]*si,B[a][2]*si];
+      var isSticker=(si===c.home[a]);
+      var b1=B[(a+1)%3],b2=B[(a+2)%3];
+      var corners=[[1,1],[1,-1],[-1,-1],[-1,1]].map(function(k){
+        return[ctr[0]+n[0]*.5+k[0]*.5*b1[0]+k[1]*.5*b2[0],ctr[1]+n[1]*.5+k[0]*.5*b1[1]+k[1]*.5*b2[1],ctr[2]+n[2]*.5+k[0]*.5*b1[2]+k[1]*.5*b2[2]]});
+      var fc=[ctr[0]+n[0]*.5,ctr[1]+n[1]*.5,ctr[2]+n[2]*.5];
+      var vn=view([n[0],n[1],n[2]]);
+      if(vn[2]<=-0.02)continue;
+      var vc=view(fc);
+      polys.push({z:vc[2],pts:corners.map(function(p){return proj(view(p))}),col:isSticker?COL[faceOf(a,si>0?1:-1)]:null,sticker:isSticker,ctr:fc,n:n,b1:b1,b2:b2,view:view,proj:proj});
+    }
+  });
+  polys.sort(function(p,q){return p.z-q.z});
+  var alpha=this.opt.alpha||1;ctx.globalAlpha=alpha;
+  polys.forEach(function(p){
+    ctx.beginPath();p.pts.forEach(function(q,i){i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath();
+    ctx.fillStyle='#10151f';ctx.fill();ctx.lineWidth=Math.max(1,scale*.02);ctx.strokeStyle='#05080d';ctx.stroke();
+    if(p.sticker){
+      var k=.8,c=p.ctr,n=p.n;
+      var pts=[[1,1],[1,-1],[-1,-1],[-1,1]].map(function(s){return p.proj(p.view([c[0]+s[0]*.5*k*p.b1[0]+s[1]*.5*k*p.b2[0],c[1]+s[0]*.5*k*p.b1[1]+s[1]*.5*k*p.b2[1],c[2]+s[0]*.5*k*p.b1[2]+s[1]*.5*k*p.b2[2]]))});
+      ctx.beginPath();pts.forEach(function(q,i){i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath();
+      ctx.fillStyle=p.col;ctx.fill();
+    }
+  });
+  ctx.globalAlpha=1;
+};
+
+/* parse "R U R' U2" into steps */
+function parseSeq(text){
+  var toks=text.replace(/[\u2019\u2032`]/g,"'").trim().split(/\s+/).filter(Boolean),out=[];
+  for(var i=0;i<toks.length;i++){var m=/^([URF])(['2]?)$/.exec(toks[i]);
+    if(!m)throw new Error('This cube only turns U, R and F (with \' or 2). "'+toks[i]+'" is not one of those.');
+    out.push({l:m[1],q:m[2]==="'"?1:-1,n:m[2]==='2'?2:1,name:toks[i]})}
+  return out}
+function invSeq(steps){return steps.slice().reverse().map(function(s){return{l:s.l,q:-s.q,n:s.n,name:s.l+(s.n===2?'2':(s.q<0?"'":''))}})}
+
+/* ================= background cube ================= */
+var bg=$('bgCube');
+var bgView=null;
+if(bg){
+  bgView=new CubeView(bg,{scale:0.17,alpha:0.36,cx:0.83,cy:0.40});
+  bgView.ax=0.5;bgView.ay=-0.6;
+  var letters=['U','R','F'];
+  bgView.onIdle=function(){ if(!reduce){setTimeout(function(){
+      var l=letters[Math.floor(Math.random()*3)],q=Math.random()<.5?-1:1;bgView.go([{l:l,q:q,n:1}])},1400+Math.random()*1200)}};
+  (function loop(){
+    if(!reduce){bgView.ay+=0.0035;bgView.ax=0.5+Math.sin(performance.now()/6000)*0.18}
+    if(!document.hidden)bgView.draw();
+    requestAnimationFrame(loop)})();
+  if(!reduce)bgView.onIdle();
+}
+
+/* ================= playground ================= */
+var pc=$('playCanvas');
+var play=null,history_=[];
+function updateReadout(){
+  var st=play.m.state();
+  $('sigma').textContent=cyclesText(st.sigma);
+  var box=$('xvec');box.innerHTML='';var sum=0;
+  for(var i=0;i<8;i++){var s=document.createElement('span');s.className='xv x'+st.ori[i];s.innerHTML='<small>x<sub>'+(i+1)+'</sub> '+PNAME[i]+'</small><b>'+st.ori[i]+'</b>';box.appendChild(s);sum+=st.ori[i]}
+  $('xsum').textContent=sum+'  \u2192  '+sum+' mod 3 = '+(sum%3);
+  var moved=0;for(var j=0;j<8;j++){if(st.sigma[j]!==j||st.ori[st.sigma[j]]!==0)moved++}
+  $('moved').textContent=moved+' of 8';
+  $('mcount').textContent=history_.length;
+  var solved=moved===0;$('solvedflag').textContent=solved?'Solved':'Scrambled';$('solvedflag').className=solved?'ok':'';
+}
+if(pc){
+  play=new CubeView(pc,{drag:true,scale:0.30,fast:true});
+  play.onChange=function(a){updateReadout()};
+  play.onIdle=function(){updateReadout()};
+  (function loop(){play.draw();requestAnimationFrame(loop)})();
+  if(!reduce){/* gentle idle spin until the visitor touches it */ play.spin=true;
+    (function spin(){if(play.spin)play.ay+=0.004;requestAnimationFrame(spin)})()}
+  else{play.spin=false}
+  updateReadout();
+}
+function stepsRun(steps,record){
+  if(record!==false)steps.forEach(function(s){history_.push(s)});
+  play.go(steps.map(function(s){return{l:s.l,q:s.q,n:s.n}}));
+}
+function resetCube(){play.queue=[];play.anim=null;play.m.reset();history_=[];updateReadout()}
+function runText(text,reset){
+  var err=$('seqerr2');
+  try{var steps=parseSeq(text);err.textContent='';
+    if(reset)resetCube();
+    stepsRun(steps)}catch(e){err.textContent=e.message}
+}
+if(pc){
+  [].forEach.call(document.querySelectorAll('.mv button'),function(b){b.addEventListener('click',function(){runText(b.dataset.m,false);play.spin=false})});
+  $('btnScramble').addEventListener('click',function(){
+    var ls=['U','R','F'],steps=[],last='';
+    for(var i=0;i<14;i++){var l;do{l=ls[Math.floor(Math.random()*3)]}while(l===last);last=l;
+      var r=Math.random();steps.push({l:l,q:r<.5?-1:1,n:r>.8?2:1})}
+    resetCube();stepsRun(steps);play.spin=false});
+  $('btnReset').addEventListener('click',function(){resetCube()});
+  $('btnUndo').addEventListener('click',function(){
+    if(!history_.length)return;var last=history_.pop();
+    play.go([{l:last.l,q:-last.q,n:last.n}]);});
+  $('btnRun').addEventListener('click',function(){runText($('seq2').value,false)});
+  $('seq2').addEventListener('keydown',function(e){if(e.key==='Enter')runText($('seq2').value,false)});
+  [].forEach.call(document.querySelectorAll('[data-seq]'),function(b){b.addEventListener('click',function(){
+    runText(b.dataset.seq,b.dataset.keep!=='1');$('seq2').value=b.dataset.seq;
+    var t=$('play');if(t&&!b.closest('#play'))t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});play.spin=false})});
+}
+/* undo should not be recorded twice: handled because history_.pop() above and go() bypasses stepsRun */
+
+/* ================= exact solver: every one of the 3,674,160 positions ================= */
+var SOLVER=null;
+function buildSolver(){
+  if(SOLVER)return SOLVER;
+  /* twist change when the cubie at position a goes through one clockwise quarter turn of face letter */
+  var movable=[0,1,2,3,5,6,7],mvIdx={};movable.forEach(function(p,i){mvIdx[p]=i});
+  var base=['U','R','F'],slot=[],dtw=[];
+  base.forEach(function(l){
+    var ax=AXIS[l],sl=[],dd=[];
+    for(var a=0;a<8;a++){
+      var P=HOMES[a];
+      if(P[ax]!==1){sl.push(a);dd.push(0);continue}
+      var b=posIndex(rotInt(P,ax,-1));sl.push(b);
+      var found=null;
+      for(var x0=0;x0<3;x0++){
+        var sx=P[0],sy=P[1],sz=P[2],p=sx*sy*sz,n;
+        if(x0===0)n=[0,sy,0];
+        else if(p<0)n=x0===1?[sx,0,0]:[0,0,sz];
+        else n=x0===1?[0,0,sz]:[sx,0,0];
+        var n2=rotInt(n,ax,-1),x1=twistFrom(HOMES[b],n2),d=((x1-x0)%3+3)%3;
+        if(found===null)found=d;else if(found!==d)throw new Error('twist change not constant');
+      }
+      dd.push(found);
+    }
+    slot.push(sl);dtw.push(dd);
+  });
+  /* all 5040 arrangements of the 7 movable cubies, as arrays of cubie ids 0..6 */
+  var perms=[],rankOf={};
+  (function gen(arr,rest){if(!rest.length){rankOf[arr.join('')]=perms.length;perms.push(arr.slice());return}
+    for(var i=0;i<rest.length;i++){var r=rest.slice();var v=r.splice(i,1)[0];arr.push(v);gen(arr,r);arr.pop()}})([],[0,1,2,3,4,5,6]);
+  /* moves: index = base*3 + (k-1), k quarter turns clockwise */
+  function applyQuarter(pos8,ori8,m){var np=pos8.slice(),no=ori8.slice();
+    for(var a=0;a<8;a++){var b=slot[m][a];np[b]=pos8[a];no[b]=(ori8[a]+dtw[m][a])%3}return[np,no]}
+  var NP=5040,NO=729,pm=new Uint16Array(NP*9),om=new Uint16Array(NO*9);
+  function full(permArr){ /* 7 ids -> 8 positions array with dlb (index 4) fixed */
+    var out=[],k=0;for(var a=0;a<8;a++){if(a===4)out.push(7);else out.push(permArr[k++])}return out}
+  function unfull(p8){var out=[];for(var a=0;a<8;a++)if(a!==4)out.push(p8[a]);return out}
+  /* cubie ids here: movable cubies 0..6 correspond to homes movable[i]; dlb is id 7 */
+  for(var r=0;r<NP;r++){
+    for(var b=0;b<3;b++){var cur=full(perms[r]),oo=[0,0,0,0,0,0,0,0];
+      for(var k=1;k<=3;k++){var res=applyQuarter(cur,oo,b);cur=res[0];
+        pm[r*9+b*3+k-1]=rankOf[unfull(cur).join('')]}}
+  }
+  function ori8(o){var x=[],s=0,d=o;for(var i=0;i<6;i++){x.push(d%3);s+=d%3;d=(d/3)|0}
+    x.push((3-s%3)%3); /* seventh movable twist forced by total=0 mod 3 */
+    var out=[0,0,0,0,0,0,0,0];for(i=0;i<7;i++)out[movable[i]]=x[i];return out}
+  function oriRank(o8){var r=0;for(var i=5;i>=0;i--)r=r*3+o8[movable[i]];return r}
+  for(var o=0;o<NO;o++){
+    for(var bb=0;bb<3;bb++){var cp=[0,1,2,3,4,5,6,7],co=ori8(o);
+      for(var k2=1;k2<=3;k2++){var rs=applyQuarter(cp,co,bb);cp=rs[0];co=rs[1];om[o*9+bb*3+k2-1]=oriRank(co)}}
+  }
+  function bfs(moves){
+    var N=NP*NO,dist=new Int8Array(N).fill(-1),q=new Uint32Array(N),h=0,t=0;
+    var start=rankOf['0123456']*NO+0;dist[start]=0;q[t++]=start;var counts=[1],maxd=0;
+    while(h<t){var s=q[h++],p=(s/NO)|0,o2=s-p*NO,d=dist[s];
+      for(var i=0;i<moves.length;i++){var m=moves[i],ns=pm[p*9+m]*NO+om[o2*9+m];
+        if(dist[ns]<0){dist[ns]=d+1;q[t++]=ns;if(d+1>maxd){maxd=d+1;counts[maxd]=0}counts[d+1]++}}}
+    return{dist:dist,counts:counts,total:t};
+  }
+  var htm=bfs([0,1,2,3,4,5,6,7,8]);
+  var qtm=bfs([0,2,3,5,6,8]);
+  SOLVER={pm:pm,om:om,perms:perms,rankOf:rankOf,htm:htm,qtm:qtm,NO:NO,movable:movable};
+  return SOLVER;
+}
+var MNAMES=['U',"U2","U'",'R','R2',"R'",'F','F2',"F'"];
+/* convert the live cube into solver coordinates */
+function modelIndex(model){
+  var S=SOLVER,st=model.state();
+  var ids=[];for(var a=0;a<8;a++){if(a!==4)ids.push(st.perm[a])}
+  /* cubie ids in the model are home indices 0..7 (dlb=4); the solver numbers movable cubies 0..6 and dlb as 7 */
+  var map=[0,1,2,3,7,4,5,6]; /* model id -> solver id */
+  var arr=ids.map(function(i){return map[i]});
+  var r=S.rankOf[arr.join('')],o=0;
+  for(var i=5;i>=0;i--)o=o*3+st.ori[S.movable[i]];
+  return{p:r,o:o,idx:r*S.NO+o};
+}
+function solveFromCube(){
+  var S=buildSolver(),cur=modelIndex(play.m),dist=S.htm.dist,path=[],p=cur.p,o=cur.o,d=dist[p*S.NO+o];
+  var qtmLen=S.qtm.dist[cur.idx];
+  while(d>0){var best=-1;
+    for(var m=0;m<9;m++){var np=S.pm[p*9+m],no=S.om[o*9+m];if(dist[np*S.NO+no]===d-1){best=m;p=np;o=no;break}}
+    if(best<0)throw new Error('solver lost the path');path.push(best);d--}
+  return{path:path,htm:path.length,qtm:qtmLen};
+}
+if(pc){
+  $('btnSolve').addEventListener('click',function(){
+    var out=$('solveOut');out.textContent='Mapping all 3,674,160 positions\u2026';
+    setTimeout(function(){
+      buildSolver();var t0=performance.now(),r;
+      try{r=solveFromCube()}catch(e){out.textContent=e.message;return}
+      if(r.htm===0){out.textContent='Already solved. Press Scramble first.';return}
+      var names=r.path.map(function(m){return MNAMES[m]});
+      out.innerHTML='Shortest solution: <b>'+names.join(' ')+'</b><br><span>'+r.htm+' moves counting a half turn as one, '+r.qtm+' counting it as two. Found in '+Math.round(performance.now()-t0)+' ms by looking it up in the full map.</span>';
+      var steps=names.map(function(n){return parseSeq(n)[0]});
+      history_=[];play.go(steps.map(function(s){return{l:s.l,q:s.q,n:s.n}}));
+    },30);
+  });
+}
+
+/* ================= distance histogram ================= */
+var histMode='htm';
+function drawHist(){
+  var S=SOLVER;if(!S)return;
+  var c=S[histMode].counts,max=Math.max.apply(null,c),box=$('histBars');box.innerHTML='';
+  c.forEach(function(n,i){var d=document.createElement('div');d.className='hb';
+    d.innerHTML='<span class="hl">'+i+'</span><i style="--h:'+Math.max(2,n/max*100)+'%"></i><span class="hn">'+fmt(n)+'</span>';box.appendChild(d)});
+  setTimeout(function(){box.classList.add('go')},30);
+  $('histTotal').textContent=fmt(S[histMode].total);
+  $('histMax').textContent=c.length-1;
+}
+if($('btnMap')){
+  $('btnMap').addEventListener('click',function(){
+    var st=$('mapStatus');st.textContent='Building the map\u2026';
+    setTimeout(function(){var t0=performance.now();buildSolver();
+      st.textContent='Done in '+((performance.now()-t0)/1000).toFixed(1)+' s. Every one of the '+fmt(SOLVER.htm.total)+' positions has been visited.';
+      $('histWrap').hidden=false;drawHist()},30)});
+  [].forEach.call(document.querySelectorAll('#histTabs button'),function(b){b.addEventListener('click',function(){
+    histMode=b.dataset.mode;[].forEach.call(document.querySelectorAll('#histTabs button'),function(x){x.classList.toggle('on',x===b)});
+    $('histBars').classList.remove('go');drawHist()})});
+}
+
+/* ================= clock (a group you can touch) ================= */
+var clk=$('clockSvg');
+if(clk){
+  var pos=0,NS='http://www.w3.org/2000/svg';
+  var cx=140,cy=140,R=100,nodes=[];
+  for(var i=0;i<6;i++){var a=-Math.PI/2+i*Math.PI/3,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);nodes.push([x,y]);
+    var a2=-Math.PI/2+((i+1)%6)*Math.PI/3,x2=cx+R*Math.cos(a2),y2=cy+R*Math.sin(a2);
+    var dx=x2-x,dy=y2-y,L=Math.sqrt(dx*dx+dy*dy),ux=dx/L,uy=dy/L,sx=x+ux*24,sy=y+uy*24,ex=x2-ux*24,ey=y2-uy*24;
+    var ln=document.createElementNS(NS,'line');ln.setAttribute('x1',sx);ln.setAttribute('y1',sy);ln.setAttribute('x2',ex);ln.setAttribute('y2',ey);ln.setAttribute('class','edge');ln.setAttribute('marker-end','url(#arr)');clk.appendChild(ln)}
+  var circles=[];
+  nodes.forEach(function(p,i){var g=document.createElementNS(NS,'g');
+    var c=document.createElementNS(NS,'circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',21);c.setAttribute('class','node');
+    var t=document.createElementNS(NS,'text');t.setAttribute('x',p[0]);t.setAttribute('y',p[1]+6);t.setAttribute('text-anchor','middle');t.textContent=i;
+    g.appendChild(c);g.appendChild(t);clk.appendChild(g);circles.push(c)});
+  function paint(msg){circles.forEach(function(c,i){c.classList.toggle('on',i===pos)});$('clockMsg').textContent=msg}
+  function step(k){var from=pos;pos=((pos+k)%6+6)%6;paint(from+' + '+((k%6+6)%6)+' = '+pos+' (mod 6)')}
+  $('clk1').addEventListener('click',function(){step(1)});
+  $('clk2').addEventListener('click',function(){step(2)});
+  $('clk3').addEventListener('click',function(){step(3)});
+  $('clkU').addEventListener('click',function(){step(-1)});
+  $('clk0').addEventListener('click',function(){pos=0;paint('Back to 0: the "do nothing" element')});
+  paint('Press a button to take a step on the clock');
+}
+
+/* ================= scale calculator ================= */
+function fmtDur(s){
+  if(s<1)return 'less than a second';
+  var m=60,h=3600,d=86400,y=31557600;
+  if(s<m)return Math.round(s)+' seconds';
+  if(s<h)return (s/m).toFixed(1)+' minutes';
+  if(s<d)return (s/h).toFixed(1)+' hours';
+  if(s<y)return (s/d).toFixed(1)+' days';
+  var yr=s/y;
+  if(yr<1e3)return yr.toFixed(1)+' years';
+  if(yr<1e6)return (yr/1e3).toFixed(1)+' thousand years';
+  if(yr<1e9)return (yr/1e6).toFixed(1)+' million years';
+  if(yr<1e12)return (yr/1e9).toFixed(1)+' billion years';
+  return (yr/1e12).toFixed(2)+' trillion years';
+}
+var spd=$('speed');
+if(spd){
+  function calc(){var v=+spd.value;
+    $('t222').textContent=fmtDur(3674160/v);$('t333').textContent=fmtDur(43252003274489856000/v);
+  }
+  spd.addEventListener('change',calc);calc();
+}
+
+/* ================= move-order lab (all six faces) ================= */
+var cubies=[];[-1,1].forEach(function(x){[-1,1].forEach(function(y){[-1,1].forEach(function(z){cubies.push([x,y,z])})})});
+var stickers=[],idx={};
+cubies.forEach(function(c){for(var a=0;a<3;a++){var n=[0,0,0];n[a]=c[a];stickers.push([c,n])}});
+function key(c,n){return c.join(',')+'|'+n.join(',')}
+stickers.forEach(function(s,i){idx[key(s[0],s[1])]=i});
+var FACES={R:[0,1],L:[0,-1],U:[1,1],D:[1,-1],F:[2,1],B:[2,-1]};
+function movePerm(f,times){var ax=FACES[f][0],ly=FACES[f][1],sg=-ly,p=[];
+  for(var i=0;i<stickers.length;i++){var c=stickers[i][0],n=stickers[i][1];
+    if(c[ax]===ly){for(var t2=0;t2<times%4;t2++){c=rotInt(c,ax,sg);n=rotInt(n,ax,sg)}}
+    p.push(idx[key(c,n)])}return p}
+function compose(p,q){return p.map(function(_,i){return q[p[i]]})}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function lcm(a,b){return a/gcd(a,b)*b}
+function cycles(p){var seen={},out=[];for(var i=0;i<p.length;i++){if(seen[i])continue;var l=0,j=i;while(!seen[j]){seen[j]=1;j=p[j];l++}out.push(l)}return out}
+function orderOf(cs){return cs.reduce(lcm,1)}
+function analyse(text){
+  var toks=text.replace(/[\u2019\u2032`]/g,"'").trim().split(/\s+/).filter(Boolean),perm=stickers.map(function(_,i){return i});
+  for(var i=0;i<toks.length;i++){var m=/^([UDLRFB])(['2]?)$/.exec(toks[i]);if(!m)throw new Error('Unrecognised move "'+toks[i]+'". Use U, D, L, R, F, B with \' or 2.');
+    perm=compose(perm,movePerm(m[1],m[2]===''?1:(m[2]==='2'?2:3)))}
+  var cid={};cubies.forEach(function(c,i){cid[c.join(',')]=i});
+  var q=[0,1,2,3,4,5,6,7];
+  stickers.forEach(function(s,i){q[cid[s[0].join(',')]]=cid[stickers[perm[i]][0].join(',')]});
+  var cc=cycles(q).sort(function(a,b){return b-a});
+  return{move:orderOf(cycles(perm)),perm:orderOf(cc),cyc:cc}}
+var seq=$('seq');
+if(seq){
+  function run(){var err=$('seqerr');
+    try{var r=analyse(seq.value);err.textContent='';$('mo').textContent=r.move;$('po').textContent=r.perm;$('cy').textContent=r.cyc.join(' + ')}
+    catch(e){err.textContent=e.message;['mo','po','cy'].forEach(function(id){$(id).textContent='\u2013'})}}
+  seq.addEventListener('input',run);
+  [].forEach.call(document.querySelectorAll('#examples button'),function(b){b.addEventListener('click',function(){seq.value=b.textContent;run()})});
+  run();
+}
+
+/* ================= count-up, bars, reveal ================= */
+function countUp(el,to,ms){if(reduce){el.textContent=fmt(to);return}var t0=null;
+  (function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/ms,1),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(to*e));if(p<1)requestAnimationFrame(step)})(performance.now())}
+function onView(el,fn,th){if(!('IntersectionObserver' in window)){fn();return}
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fn();o.disconnect()}})},{threshold:th||.3});o.observe(el)}
+var cnt=$('count');
+if(cnt){cnt.textContent='0';onView($('formula'),function(){countUp(cnt,+cnt.dataset.to,1800)})}
+[].forEach.call(document.querySelectorAll('.lbar'),function(b,i){onView($('logchart'),function(){setTimeout(function(){b.classList.add('go')},i*260)})});
+[].forEach.call(document.querySelectorAll('.pj-stat strong'),function(s){var to=+s.dataset.to;s.textContent='0';
+  onView(s,function(){if(reduce){s.textContent=to;return}var t0=null;(function st(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1100,1);s.textContent=Math.round(to*p);if(p<1)requestAnimationFrame(st)})(performance.now())})});
+
+/* table of contents highlight */
+var links=[].slice.call(document.querySelectorAll('.pj-toc a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-20% 0px -65% 0px'});
+  secs.forEach(function(s){s&&io.observe(s)})}
+
+/* lightbox */
+var lb=$('lightbox'),li=lb.querySelector('img');
+[].forEach.call(document.querySelectorAll('.pj-fig'),function(f){f.addEventListener('click',function(e){if(e.target.closest('button'))return;var im=f.querySelector('img');li.src=im.src;li.alt=im.alt;lb.classList.add('open')})});
+lb.addEventListener('click',function(){lb.classList.remove('open')});
+addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open')});
+
+window.__pocketCube={buildSolver:buildSolver,Model:Model,modelIndex:modelIndex,play:function(){return play},solve:solveFromCube,parseSeq:parseSeq};
+})();
+
+</script>
+    </main>
+
+    <footer class="border-t border-gray-200 py-10 text-center mt-20">
+        <p class="text-sm text-gray-500"> 
+            &copy; <span id="currentYear"></span> Riddhiman Bhattacharya. All rights reserved.
+        </p>
+        <p class="text-xs text-gray-400 mt-2">
+            Built with <a href="https://tailwindcss.com/" class="hover:text-[#00AFFF]">Tailwind CSS</a>.
+            Last updated: June, 2025.
+        </p>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        const menuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuButton.addEventListener('click', () => {
+            const expanded = menuButton.getAttribute('aria-expanded') === 'true' || false;
+            menuButton.setAttribute('aria-expanded', !expanded);
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
